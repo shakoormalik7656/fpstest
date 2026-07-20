@@ -31,6 +31,9 @@ export const metadata: Metadata = {
   verification: {
     google: 'V5n9v8b_RUGdY7hpCNKVXt6s4oWPRuVxyP8mnAk6O2M',
   },
+  other: {
+    'google-adsense-account': 'ca-pub-3049754600765037',
+  },
   icons: {
     icon: [
       { url: '/favicon-512x512.png', sizes: '512x512', type: 'image/png' },

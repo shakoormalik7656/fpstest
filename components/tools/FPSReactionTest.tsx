@@ -7,11 +7,11 @@ type GameState = 'idle' | 'waiting' | 'ready' | 'clicked' | 'finished'
 const ROUNDS = 5
 
 function getRating(avg: number): { label: string; color: string } {
-  if (avg < 150) return { label: 'Inhuman — Are you cheating?',  color: '#ff4444' }
-  if (avg < 200) return { label: 'Pro Gamer Reflexes',            color: '#00ff88' }
-  if (avg < 250) return { label: 'Above Average',                 color: '#aaff00' }
-  if (avg < 300) return { label: 'Average',                       color: '#ffaa00' }
-  return           { label: 'Keep Practicing',                   color: '#888888' }
+  if (avg < 150) return { label: 'Inhuman — pro esports territory', color: '#00ff88' }
+  if (avg < 200) return { label: 'Excellent — competitive level',    color: '#00ff88' }
+  if (avg < 250) return { label: 'Above Average',                    color: '#aaff00' }
+  if (avg < 300) return { label: 'Average',                          color: '#ffaa00' }
+  return           { label: 'Keep Practicing',                      color: '#888888' }
 }
 
 export default function FPSReactionTest() {
@@ -117,7 +117,7 @@ export default function FPSReactionTest() {
 
       {(gameState === 'waiting' || gameState === 'clicked') && (
         <div
-          onClick={handleClick}
+          onPointerDown={handleClick}
           style={{
             width: '100%', maxWidth: '500px', height: '260px',
             backgroundColor: tooEarly ? '#ff444433' : 'var(--bg-secondary)',
@@ -134,7 +134,13 @@ export default function FPSReactionTest() {
                 <div style={{ textAlign: 'center' }}>
                   <p style={{ color: 'var(--accent)', fontSize: '2.5rem', fontWeight: 800, marginBottom: '0.5rem' }}>{lastTime}ms</p>
                   <p style={{ color: 'var(--text-muted)', marginBottom: '1.5rem' }}>Round {round - 1} of {ROUNDS}</p>
-                  <button onClick={e => { e.stopPropagation(); nextRound() }} style={BTN}>Next Round</button>
+                  <button
+                    onPointerDown={e => e.stopPropagation()}
+                    onClick={e => { e.stopPropagation(); nextRound() }}
+                    style={BTN}
+                  >
+                    Next Round
+                  </button>
                 </div>
               )
               : <p style={{ color: 'var(--text-muted)', fontSize: '1.125rem' }}>Get Ready... Round {round} of {ROUNDS}</p>
@@ -144,7 +150,7 @@ export default function FPSReactionTest() {
 
       {gameState === 'ready' && (
         <div
-          onClick={handleClick}
+          onPointerDown={handleClick}
           style={{
             width: '100%', maxWidth: '500px', height: '260px',
             backgroundColor: '#00ff88',
@@ -169,7 +175,7 @@ export default function FPSReactionTest() {
             <span style={{ color: rating.color, fontSize: '0.875rem', fontWeight: 600 }}>{rating.label}</span>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '0.5rem', marginBottom: '2rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '0.5rem', marginBottom: '1.5rem' }}>
             {times.map((t, i) => (
               <div key={i} style={CARD}>
                 <p style={{ color: 'var(--text-muted)', fontSize: '0.6rem', textTransform: 'uppercase', marginBottom: '0.25rem' }}>R{i + 1}</p>
@@ -177,6 +183,11 @@ export default function FPSReactionTest() {
               </div>
             ))}
           </div>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem', lineHeight: 1.6, maxWidth: '420px', margin: '0 auto 1.5rem' }}>
+            Measured in your browser, this result includes your display and input device
+            latency, which typically adds 20-50ms compared to lab equipment. Compare results
+            on the same setup, not across different devices.
+          </p>
           <button onClick={reset} style={BTN}>Test Again</button>
         </div>
       )}

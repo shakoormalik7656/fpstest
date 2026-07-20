@@ -20,14 +20,15 @@ export default function FAQAccordion({ items }: FAQAccordionProps) {
         <div
           key={i}
           style={{
-            backgroundColor: '#111111',
-            border: '1px solid #222222',
+            backgroundColor: 'var(--bg-card)',
+            border: '1px solid var(--border-color)',
             borderRadius: '0.625rem',
             overflow: 'hidden',
           }}
         >
           <button
             onClick={() => setOpenIndex(openIndex === i ? null : i)}
+            aria-expanded={openIndex === i}
             style={{
               width: '100%',
               textAlign: 'left',
@@ -41,12 +42,12 @@ export default function FAQAccordion({ items }: FAQAccordionProps) {
               gap: '1rem',
             }}
           >
-            <span style={{ color: '#ffffff', fontSize: '0.9375rem', fontWeight: 600, lineHeight: 1.4 }}>
+            <span style={{ color: 'var(--text-primary)', fontSize: '0.9375rem', fontWeight: 600, lineHeight: 1.4 }}>
               {item.question}
             </span>
             <span
               style={{
-                color: '#00ff88',
+                color: 'var(--accent)',
                 fontSize: '1.375rem',
                 fontWeight: 300,
                 flexShrink: 0,
@@ -59,18 +60,19 @@ export default function FAQAccordion({ items }: FAQAccordionProps) {
               +
             </span>
           </button>
-          {openIndex === i && (
-            <div
-              style={{
-                padding: '0 1.25rem 1.125rem',
-                color: '#aaaaaa',
-                fontSize: '0.9375rem',
-                lineHeight: 1.65,
-              }}
-            >
-              {item.answer}
-            </div>
-          )}
+          {/* Answers stay in the DOM so page content always matches the FAQ
+              structured data; visibility is toggled with CSS only. */}
+          <div
+            style={{
+              display: openIndex === i ? 'block' : 'none',
+              padding: '0 1.25rem 1.125rem',
+              color: 'var(--text-secondary)',
+              fontSize: '0.9375rem',
+              lineHeight: 1.65,
+            }}
+          >
+            {item.answer}
+          </div>
         </div>
       ))}
     </div>

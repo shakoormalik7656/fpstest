@@ -27,18 +27,10 @@ interface CustomTooltipProps {
 }
 
 const MAX_POINTS = 30
-const BASE_FPS = 144
-const FLUCTUATION = 8
-const DIP_FPS_MIN = 60
-const DIP_FPS_MAX = 80
-const DIP_DURATION_MIN = 4
-const DIP_DURATION_MAX = 6
-const DIP_INTERVAL_MIN = 16
-const DIP_INTERVAL_MAX = 20
-
-function rand(min: number, max: number) {
-  return Math.floor(Math.random() * (max - min + 1)) + min
-}
+const SAMPLE_INTERVAL_MS = 500
+// Intervals much longer than the sample window mean the tab was hidden or the
+// browser paused rAF; those samples are discarded rather than shown as dips.
+const MAX_VALID_INTERVAL_MS = 1500
 
 function calcStability(readings: number[]): number {
   if (readings.length < 2) return 100
@@ -65,51 +57,50 @@ function CustomTooltip({ active, payload }: CustomTooltipProps) {
 
 export default function FPSGraph() {
   const [data, setData] = useState<DataPoint[]>([])
+
+  const rafRef           = useRef<number | null>(null)
+  const frameCountRef    = useRef(0)
+  const intervalStartRef = useRef(0)
   const tickRef          = useRef(0)
-  const dipRemainingRef  = useRef(0)
-  const intervalCountRef = useRef(0)
-  const nextDipAtRef     = useRef(rand(DIP_INTERVAL_MIN, DIP_INTERVAL_MAX))
 
   useEffect(() => {
-    // Seed with initial data so chart renders immediately
-    const seed: DataPoint[] = Array.from({ length: 10 }, (_, i) => ({
-      t: i,
-      fps: BASE_FPS + rand(-FLUCTUATION, FLUCTUATION),
-    }))
-    setData(seed)
-    tickRef.current = 10
+    const loop = (ts: number) => {
+      rafRef.current = requestAnimationFrame(loop)
 
-    const interval = setInterval(() => {
-      let fps: number
-
-      if (dipRemainingRef.current > 0) {
-        fps = rand(DIP_FPS_MIN, DIP_FPS_MAX)
-        dipRemainingRef.current--
-      } else {
-        intervalCountRef.current++
-        if (intervalCountRef.current >= nextDipAtRef.current) {
-          // Trigger a dip
-          dipRemainingRef.current = rand(DIP_DURATION_MIN, DIP_DURATION_MAX)
-          nextDipAtRef.current    = rand(DIP_INTERVAL_MIN, DIP_INTERVAL_MAX)
-          intervalCountRef.current = 0
-          fps = rand(DIP_FPS_MIN, DIP_FPS_MAX)
-        } else {
-          fps = BASE_FPS + rand(-FLUCTUATION, FLUCTUATION)
-        }
+      if (intervalStartRef.current === 0) {
+        intervalStartRef.current = ts
+        return
       }
+
+      frameCountRef.current++
+      const elapsed = ts - intervalStartRef.current
+      if (elapsed < SAMPLE_INTERVAL_MS) return
+
+      const frames = frameCountRef.current
+      frameCountRef.current = 0
+      intervalStartRef.current = ts
+
+      // Discard samples from hidden/paused tabs instead of charting them.
+      if (elapsed > MAX_VALID_INTERVAL_MS) return
+
+      const fps = Math.round((frames / elapsed) * 1000)
+      if (fps <= 0) return
 
       const t = tickRef.current++
       setData(prev => {
         const next = [...prev, { t, fps }]
         return next.length > MAX_POINTS ? next.slice(next.length - MAX_POINTS) : next
       })
-    }, 500)
+    }
 
-    return () => clearInterval(interval)
+    rafRef.current = requestAnimationFrame(loop)
+    return () => {
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current)
+    }
   }, [])
 
-  const currentFps = data.length > 0 ? data[data.length - 1].fps : BASE_FPS
-  const avgFps     = data.length > 0 ? Math.round(data.reduce((a, b) => a + b.fps, 0) / data.length) : BASE_FPS
+  const currentFps = data.length > 0 ? data[data.length - 1].fps : 0
+  const avgFps     = data.length > 0 ? Math.round(data.reduce((a, b) => a + b.fps, 0) / data.length) : 0
   const stability  = calcStability(data.map(d => d.fps))
 
   return (
@@ -128,7 +119,9 @@ export default function FPSGraph() {
             animation: 'fps-pulse-dot 1s ease-in-out infinite',
           }} />
           <span style={{ color: 'var(--text-muted)', fontSize: '0.6875rem', textTransform: 'uppercase', letterSpacing: '0.08em', marginRight: '0.25rem' }}>Live</span>
-          <span style={{ color: 'var(--text-primary)', fontSize: '0.875rem', fontWeight: 600 }}>{currentFps} FPS</span>
+          <span style={{ color: 'var(--text-primary)', fontSize: '0.875rem', fontWeight: 600 }}>
+            {currentFps > 0 ? `${currentFps} FPS` : 'measuring…'}
+          </span>
         </div>
         {/* Avg */}
         <div style={{
@@ -137,7 +130,9 @@ export default function FPSGraph() {
           borderRadius: '999px', padding: '0.3rem 0.875rem',
         }}>
           <span style={{ color: 'var(--text-muted)', fontSize: '0.6875rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Avg</span>
-          <span style={{ color: 'var(--text-primary)', fontSize: '0.875rem', fontWeight: 600 }}>{avgFps} FPS</span>
+          <span style={{ color: 'var(--text-primary)', fontSize: '0.875rem', fontWeight: 600 }}>
+            {avgFps > 0 ? `${avgFps} FPS` : '--'}
+          </span>
         </div>
         {/* Stability */}
         <div style={{
@@ -192,7 +187,9 @@ export default function FPSGraph() {
       </ResponsiveContainer>
 
       <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem', marginTop: '0.75rem' }}>
-        Green line = your frame rate. Yellow reference = 60 FPS minimum. Green reference = 144 FPS target.
+        Green line = your browser&apos;s frame rate, measured live on this page and sampled every
+        half second. It is capped by your display&apos;s refresh rate. Yellow reference = 60 FPS.
+        Green reference = 144 FPS.
       </p>
     </div>
   )

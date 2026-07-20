@@ -37,7 +37,7 @@ const FAQ_ITEMS = [
   {
     question: 'How accurate is this online Hz test?',
     answer:
-      'Very accurate for confirming your real refresh rate. It counts actual rendered frames over 3 seconds and snaps to the nearest standard rate (60, 90, 120, 144, 165, 240, 360Hz). For the best reading, keep the tab active, close heavy apps, and plug in your laptop.',
+      'It is usually accurate to within a few Hz on a healthy, unthrottled system, and it shows you both the raw measurement and the matched standard rate so you can judge for yourself. It measures how fast your browser renders frames, which normally equals your refresh rate but can read lower if your laptop is on battery saver, the browser is throttling, or variable refresh rate is active. For the best reading, keep the tab active, close heavy apps, and plug in your laptop.',
   },
   {
     question: 'Why does the refresh rate test show 60Hz on my 144Hz monitor?',
@@ -112,7 +112,7 @@ export default function HzDetectorPage() {
               Refresh Rate Test (Monitor Hz Test)
             </h1>
             <p style={{ ...BODY, fontSize: '1rem', marginBottom: '2rem' }}>
-              Run a free refresh rate test to detect your real monitor Hz in 3 seconds. This online Hz test counts your screen&apos;s actual refresh cycles and works on any monitor, laptop, or phone. No software, no download.
+              Run a free refresh rate test to detect your monitor Hz in 3 seconds. This online Hz test counts the frames your browser renders, which normally matches your screen&apos;s refresh rate, and works on any monitor, laptop, or phone. No software, no download.
             </p>
           </div>
           <div style={{ backgroundColor: 'var(--bg-secondary)' }}>

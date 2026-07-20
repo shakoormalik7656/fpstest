@@ -27,7 +27,7 @@ const FAQ_ITEMS = [
   {
     question: 'Is 120 FPS better than 60 FPS?',
     answer:
-      'Yes. 120 FPS is exactly twice as smooth as 60 FPS. Each frame is displayed for 8.3ms instead of 16.7ms, which reduces motion blur and makes fast movement look much cleaner.',
+      'Yes, as long as your monitor can display it. At 120 FPS each frame is shown for 8.3ms instead of 16.7ms, which reduces motion blur and makes fast movement look cleaner. You need at least a 120Hz display to see the benefit; on a 60Hz screen both render identically.',
   },
   {
     question: 'Can my monitor show 144 FPS?',
@@ -117,7 +117,7 @@ export default function FrameComparisonPage() {
           <div style={WRAP}>
             <h2 style={H2}>What Is a Frame Rate Comparison?</h2>
             <p style={BODY}>
-              Frame rate comparison lets you view two different FPS settings side by side at the same time. You pick a frame rate for the left panel and a different one for the right panel, then watch how the motion differs. This makes the smoothness gap between 60 and 144 FPS much easier to understand than reading about it.
+              Frame rate comparison lets you view two different FPS settings side by side at the same time. You pick a frame rate for the left panel and a different one for the right panel, then watch how the motion differs. Both balls travel at the same speed; the only difference is how often each panel updates, which is exactly what frame rate changes in a real game. One honest limitation: this is a simulation on your single screen, so panels set above your monitor&apos;s refresh rate are capped at what your display can physically show. The tool detects your refresh rate and warns you when a panel is capped.
             </p>
           </div>
         </section>

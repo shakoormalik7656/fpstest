@@ -18,12 +18,12 @@ const post: BlogPost = {
     {
       heading: 'What Is the UFO FPS Test?',
       content:
-        'The UFO FPS test is a web-based display testing tool created by Blur Busters, the research team behind over 50 scientific papers on display technology. Its purpose is simple: show you how your monitor actually handles motion by animating objects across the screen at different frame rates simultaneously. Unlike software FPS counters that tell you what your GPU produces, the UFO test shows you what your eyes actually see. That is a crucial difference. You can have a GPU pushing 200 FPS but if your monitor is set to 60Hz, every track on the UFO test will look identical because your screen physically cannot show more than 60 unique frames per second.',
+        'A UFO FPS test is a motion test that animates objects across the screen at several frame rates simultaneously, so you can see with your own eyes how much smoother high FPS looks. The format was popularized by Blur Busters, whose TestUFO site made it the internet standard for display motion testing. Our free UFO motion test uses the same idea: four tracks running at 30, 60, 120, and 144 FPS, plus live detection of your real refresh rate. Unlike software FPS counters that tell you what your GPU produces, a UFO test shows you what your eyes actually see. That is a crucial difference. You can have a GPU pushing 200 FPS, but if your monitor is set to 60Hz, every track will look identical because your screen physically cannot show more than 60 unique frames per second.',
     },
     {
       heading: 'The Science Behind the Test',
       content:
-        'The UFO moves at exactly 960 pixels per second across your screen. At 30 FPS each frame is visible for 33 milliseconds, which creates roughly 16 pixels of motion blur as your eyes track the object. At 144 FPS that drops to 6.9 milliseconds per frame and only about 4 pixels of blur. The science involves three concepts working together.',
+        'On our UFO test the objects move at the same on-screen speed on every track (720 pixels per second by default, adjustable from 240 to 1920), while each track commits position updates at its own frame rate. At 30 FPS each update is visible for 33 milliseconds, which creates clearly visible steps and blur as your eyes track the object. At 144 FPS updates arrive every 6.9 milliseconds and the motion looks far cleaner. The science involves three concepts working together.',
       subSections: [
         {
           heading: 'Sample and Hold',
@@ -38,7 +38,7 @@ const post: BlogPost = {
         {
           heading: 'Motion Picture Response Time',
           content:
-            'Blur Busters pioneered MPRT measurement, which directly measures how much blur a human eye perceives during motion. This is different from the GtG (Gray-to-Gray) response time you see on monitor spec sheets. MPRT is what actually matters for gaming feel and the UFO test makes it visible.',
+            'MPRT, a measurement pioneered by Blur Busters, describes how much blur a human eye perceives during motion. This is different from the GtG (Gray-to-Gray) response time you see on monitor spec sheets. MPRT is what actually matters for gaming feel, and watching a moving object on a UFO-style test is the easiest way to see the effect it describes, even though a browser test cannot measure MPRT numerically.',
         },
       ],
     },
@@ -47,13 +47,13 @@ const post: BlogPost = {
       content:
         'FPS measures how many frames your GPU generates per second. Hz measures how many times your monitor physically refreshes per second. Your monitor is the final gatekeeper. A 60Hz monitor can only show 60 unique frames per second no matter how powerful your GPU is. This is why the UFO test caps at 60 on a 60Hz monitor even if your PC is producing 300 FPS. The GPU frames queue up but the monitor can only display 60 of them each second. The other 240 are wasted.',
       table: {
-        headers: ['Refresh Rate', 'Max Visible FPS', 'Frame Time', 'Blur at 960px/s'],
+        headers: ['Refresh Rate', 'Max Visible FPS', 'Frame Time', 'Perceived Motion'],
         rows: [
-          ['60Hz', '60 FPS', '16.7ms', '~16 pixels'],
-          ['120Hz', '120 FPS', '8.3ms', '~8 pixels'],
-          ['144Hz', '144 FPS', '6.9ms', '~4 pixels'],
-          ['240Hz', '240 FPS', '4.2ms', '~2 pixels'],
-          ['360Hz', '360 FPS', '2.8ms', '~1 pixel'],
+          ['60Hz', '60 FPS', '16.7ms', 'Noticeable blur and stepping'],
+          ['120Hz', '120 FPS', '8.3ms', 'Much sharper'],
+          ['144Hz', '144 FPS', '6.9ms', 'Very sharp'],
+          ['240Hz', '240 FPS', '4.2ms', 'Near-perfect clarity'],
+          ['360Hz', '360 FPS', '2.8ms', 'Elite clarity'],
         ],
       },
     },
@@ -138,7 +138,7 @@ const post: BlogPost = {
     {
       question: 'What is the UFO FPS test?',
       answer:
-        'The UFO FPS test is a web-based tool created by Blur Busters that shows animated objects moving at different frame rates simultaneously. It lets you visually compare how smooth 30, 60, 120, and 144 FPS look on your actual monitor.',
+        'A UFO FPS test shows animated objects moving at different frame rates simultaneously, so you can visually compare how smooth 30, 60, 120, and 144 FPS look on your actual monitor. The format was popularized by Blur Busters, and our free browser version adds live refresh rate detection.',
     },
     {
       question: 'Why does my UFO test show only 60 FPS on a 144Hz monitor?',

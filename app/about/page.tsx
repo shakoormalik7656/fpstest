@@ -34,7 +34,6 @@ const ORG_SCHEMA = {
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'customer support',
-    email: 'contact@toolsbracker.com',
     url: 'https://fpstest.pro/contact',
   },
 }
@@ -54,7 +53,12 @@ export default function AboutPage() {
 
         <h2 style={H2}>What Is FPS Test?</h2>
         <p style={P}>
-          FPS Test is a free collection of six browser-based gaming performance tools. No download, no signup, no ads. Every tool runs directly in your browser so you can check your frame rate, reaction time, monitor refresh rate, and input lag in seconds.
+          FPS Test is a free collection of six browser-based gaming performance tools. No download and no signup required. Every tool runs directly in your browser so you can check your frame rate, reaction time, monitor refresh rate, and input lag in seconds.
+        </p>
+
+        <h2 style={H2}>How Our Tools Measure</h2>
+        <p style={P}>
+          Every tool on this site measures what your browser renders, using standard web APIs like requestAnimationFrame. That means results reflect your browser and display working together, not a direct hardware benchmark of your GPU. We say so on every tool page, because a measurement site should be honest about what it can and cannot measure. All results are computed locally in your browser and never uploaded.
         </p>
 
         <h2 style={H2}>Our Tools</h2>
@@ -80,6 +84,11 @@ export default function AboutPage() {
         <h2 style={H2}>Why We Built This</h2>
         <p style={P}>
           Gamers needed a fast, free way to check their FPS and monitor performance without downloading software. Most FPS counters require installing apps or hooking into games. We built tools that work instantly in any browser so anyone can test their setup in seconds.
+        </p>
+
+        <h2 style={H2}>Who Runs This Site</h2>
+        <p style={P}>
+          fpstest.pro is independently built and operated by a small team of web developers and PC gaming enthusiasts. We are not affiliated with any monitor or GPU manufacturer, and no vendor pays for placement in our content. The fastest way to reach us is the contact form below.
         </p>
 
         <h2 style={H2}>Contact Us</h2>

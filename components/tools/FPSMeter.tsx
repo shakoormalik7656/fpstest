@@ -11,7 +11,7 @@ interface FPSStats {
   min: number
   max: number
   onePercentLow: number
-  pointOneLow: number
+  worstFrame: number
   frameTime: number
   jitter: number
   stability: number
@@ -26,13 +26,14 @@ interface Rating {
   bg: string
 }
 
-const TEST_DURATION_MS   = 10_000
-const UPDATE_INTERVAL_MS = 500
-const MAX_FRAME_GAP_MS   = 1000 // ignore gaps from an inactive/backgrounded tab
+const TEST_DURATION_MS      = 10_000
+const UPDATE_INTERVAL_MS    = 500
+const MAX_FRAME_GAP_MS      = 1000 // ignore gaps from an inactive/backgrounded tab
+const MAX_VALID_INTERVAL_MS = 1500 // a 500ms interval that took much longer means the tab was paused
 
 const DEFAULT_STATS: FPSStats = {
   current: 0, average: 0, min: 0, max: 0,
-  onePercentLow: 0, pointOneLow: 0,
+  onePercentLow: 0, worstFrame: 0,
   frameTime: 0, jitter: 0, stability: 100, score: 0,
   totalFrames: 0, timeLeft: 10,
 }
@@ -45,7 +46,7 @@ function calcStability(readings: number[]): number {
   return Math.max(0, Math.round(100 - (Math.sqrt(variance) / mean) * 100))
 }
 
-// Average FPS of the slowest `fraction` of frames (the standard "1% low" / "0.1% low" metric).
+// Average FPS of the slowest `fraction` of frames (the standard "1% low" metric).
 function lowFps(frameTimes: number[], fraction: number): number {
   if (frameTimes.length === 0) return 0
   const sorted = [...frameTimes].sort((a, b) => b - a) // slowest (largest frame time) first
@@ -53,6 +54,22 @@ function lowFps(frameTimes: number[], fraction: number): number {
   const worst = sorted.slice(0, count)
   const avgMs = worst.reduce((a, b) => a + b, 0) / worst.length
   return avgMs > 0 ? Math.round(1000 / avgMs) : 0
+}
+
+// Instantaneous FPS of the single slowest frame. A 10-second run does not
+// collect enough samples for a statistically meaningful 0.1% low, so we report
+// the worst frame honestly instead of dressing it up as a percentile.
+function worstFrameFps(frameTimes: number[]): number {
+  if (frameTimes.length === 0) return 0
+  const worstMs = Math.max(...frameTimes)
+  return worstMs > 0 ? Math.round(1000 / worstMs) : 0
+}
+
+// Measured mean frame time in milliseconds.
+function meanFrameTime(frameTimes: number[]): number {
+  if (frameTimes.length === 0) return 0
+  const avg = frameTimes.reduce((a, b) => a + b, 0) / frameTimes.length
+  return Math.round(avg * 10) / 10
 }
 
 // Mean absolute frame-to-frame variation in milliseconds (lower = smoother pacing).
@@ -114,9 +131,10 @@ const BTN_STYLE: React.CSSProperties = {
 }
 
 export default function FPSMeter() {
-  const [gameState, setGameState] = useState<GameState>('idle')
-  const [stats, setStats]         = useState<FPSStats>(DEFAULT_STATS)
-  const [pulseKey, setPulseKey]   = useState(0)
+  const [gameState, setGameState]     = useState<GameState>('idle')
+  const [stats, setStats]             = useState<FPSStats>(DEFAULT_STATS)
+  const [pulseKey, setPulseKey]       = useState(0)
+  const [interrupted, setInterrupted] = useState(false)
 
   const rafIdRef          = useRef<number | null>(null)
   const frameCountRef     = useRef(0)
@@ -138,8 +156,25 @@ export default function FPSMeter() {
 
   useEffect(() => () => cancelLoop(), [cancelLoop])
 
+  // Abort the test if the tab is hidden mid-run: rAF pauses in background tabs,
+  // so a completed run would report contaminated numbers.
+  useEffect(() => {
+    if (gameState !== 'running') return
+    const onVisibility = () => {
+      if (document.hidden) {
+        cancelLoop()
+        setStats(DEFAULT_STATS)
+        setInterrupted(true)
+        setGameState('idle')
+      }
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => document.removeEventListener('visibilitychange', onVisibility)
+  }, [gameState, cancelLoop])
+
   const startTest = useCallback(() => {
     cancelLoop()
+    setInterrupted(false)
     frameCountRef.current     = 0
     intervalFramesRef.current = 0
     readingsRef.current       = []
@@ -177,12 +212,12 @@ export default function FPSMeter() {
         const min = minRef.current === Infinity ? safeAvg : Math.round(minRef.current)
         const max = maxRef.current > 0 ? Math.round(maxRef.current) : safeAvg
         const onePercentLow = lowFps(frameTimes, 0.01)
-        const pointOneLow   = lowFps(frameTimes, 0.001)
 
         setStats({
           current: safeAvg, average: safeAvg, min, max,
-          onePercentLow, pointOneLow,
-          frameTime:   avg > 0 ? Math.round((1000 / avg) * 10) / 10 : 0,
+          onePercentLow,
+          worstFrame:  worstFrameFps(frameTimes),
+          frameTime:   meanFrameTime(frameTimes),
           jitter:      calcJitter(frameTimes),
           stability:   calcStability(readings),
           score:       calcScore(safeAvg, onePercentLow),
@@ -198,7 +233,9 @@ export default function FPSMeter() {
         intervalFramesRef.current = 0
         lastUpdateRef.current     = ts
 
-        if (fps > 0) {
+        // Only keep readings from intervals that ran at normal cadence; a
+        // stretched interval means the browser paused or throttled the tab.
+        if (fps > 0 && intervalElapsed <= MAX_VALID_INTERVAL_MS) {
           readingsRef.current.push(fps)
           if (fps < minRef.current) minRef.current = fps
           if (fps > maxRef.current) maxRef.current = fps
@@ -218,7 +255,7 @@ export default function FPSMeter() {
           min:           minRef.current === Infinity ? fps : Math.round(minRef.current),
           max:           Math.round(maxRef.current),
           onePercentLow,
-          pointOneLow:   lowFps(frameTimes, 0.001),
+          worstFrame:    worstFrameFps(frameTimes),
           frameTime:     fps > 0 ? Math.round((1000 / fps) * 10) / 10 : 0,
           jitter:        calcJitter(frameTimes),
           stability:     calcStability(readings),
@@ -255,7 +292,7 @@ export default function FPSMeter() {
 
   const finishedCards = [
     { label: '1% Low FPS',   value: String(stats.onePercentLow) },
-    { label: '0.1% Low FPS', value: String(stats.pointOneLow) },
+    { label: 'Worst Frame',  value: String(stats.worstFrame) },
     { label: 'Min FPS',      value: String(stats.min) },
     { label: 'Max FPS',      value: String(stats.max) },
     { label: 'Frame Time',   value: `${stats.frameTime}ms` },
@@ -290,9 +327,16 @@ export default function FPSMeter() {
           </h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.9375rem', lineHeight: 1.65, marginBottom: '2rem' }}>
             Measures your actual browser frame rate using requestAnimationFrame.
-            The test runs for 10 seconds and reports average FPS, 1% low, 0.1% low,
-            frame time, jitter, and a performance score.
+            The test runs for 10 seconds and reports average FPS, 1% low, worst frame,
+            frame time, jitter, and a performance score. Results are capped by your
+            display&apos;s refresh rate and reflect browser rendering, not in-game FPS.
           </p>
+          {interrupted && (
+            <p style={{ color: '#ffaa00', fontSize: '0.875rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>
+              The last test was cancelled because this tab lost focus. Keep the tab
+              visible for the full 10 seconds and try again.
+            </p>
+          )}
           <button
             onClick={startTest}
             style={BTN_STYLE}
@@ -385,6 +429,13 @@ export default function FPSMeter() {
               </div>
             ))}
           </div>
+
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.8125rem', lineHeight: 1.65, textAlign: 'center', maxWidth: '520px', margin: '0 auto 1.5rem' }}>
+            Your browser rendered an average of {stats.average} frames per second during this
+            10 second test. This measures browser rendering, not FPS inside a specific game,
+            and it cannot exceed your display&apos;s refresh rate. Browser load, background
+            apps, and power saving can all affect the result.
+          </p>
 
           <div style={{ textAlign: 'center' }}>
             <button

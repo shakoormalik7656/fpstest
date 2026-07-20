@@ -20,9 +20,9 @@ export const metadata: Metadata = {
 
 const FAQ_ITEMS = [
   {
-    question: 'What is good input lag for gaming?',
+    question: 'What does this input lag test actually measure?',
     answer:
-      'Under 10ms browser latency is excellent. Total system input lag under 20ms is considered good for competitive gaming. Professional setups aim for under 10ms total.',
+      'It measures the delay between your click event reaching the browser and the next animation frame the browser schedules. That is one small slice of total input lag. It does not include mouse hardware delay, USB polling, operating system processing, or your monitor response time. The result mostly depends on your display refresh rate: values up to one frame time (16.7ms at 60Hz, 6.9ms at 144Hz) are completely normal.',
   },
   {
     question: 'Does input lag affect FPS games?',
@@ -67,11 +67,10 @@ const BREADCRUMB_SCHEMA = {
 }
 
 const LAG_TABLE = [
-  { lag: 'Under 5ms', rating: 'Excellent',      impact: 'No noticeable impact' },
-  { lag: '5-10ms',    rating: 'Good',            impact: 'Minimal impact' },
-  { lag: '10-20ms',   rating: 'Average',         impact: 'Slight delay in fast games' },
-  { lag: '20-35ms',   rating: 'Below average',   impact: 'Noticeable in FPS games' },
-  { lag: '35ms+',     rating: 'High',            impact: 'Clear delay, affects aim' },
+  { lag: '60Hz display',  frame: '16.7ms per frame', expect: 'Results from 0-17ms are normal' },
+  { lag: '120Hz display', frame: '8.3ms per frame',  expect: 'Results from 0-9ms are normal' },
+  { lag: '144Hz display', frame: '6.9ms per frame',  expect: 'Results from 0-7ms are normal' },
+  { lag: '240Hz display', frame: '4.2ms per frame',  expect: 'Results from 0-5ms are normal' },
 ]
 
 const REDUCTION_TIPS = [
@@ -115,7 +114,7 @@ export default function InputLagTestPage() {
               Input Lag Test
             </h1>
             <p style={{ ...BODY, fontSize: '1rem', marginBottom: '2rem' }}>
-              Measure your browser response latency in milliseconds. Click the target, get your results. No download needed.
+              Measure how quickly your browser schedules a new frame after your click, in milliseconds. This is one component of input lag, not your total system latency. Click the target, get your results. No download needed.
             </p>
           </div>
           <div style={{ backgroundColor: 'var(--bg-secondary)' }}>
@@ -160,18 +159,25 @@ export default function InputLagTestPage() {
         {/* Benchmarks + tips */}
         <section style={SEC}>
           <div style={WRAP}>
-            <h2 style={H2}>Input Lag Benchmarks</h2>
+            <h2 style={H2}>How to Read Your Result</h2>
+            <p style={{ ...BODY, maxWidth: '720px', marginBottom: '1.5rem' }}>
+              Your result mainly reflects your display&apos;s refresh rate, because the browser
+              schedules a new frame once per refresh cycle. A click can land anywhere inside
+              that cycle, so individual rounds vary by chance and anything up to one frame time
+              is a normal result, not a problem. Consistently higher numbers suggest your
+              browser is under load.
+            </p>
             <div style={{ overflowX: 'auto', marginBottom: '2.5rem' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem', minWidth: '380px' }}>
                 <thead>
-                  <tr>{['Input Lag', 'Rating', 'Impact on Gaming'].map(h => <th key={h} style={TH}>{h}</th>)}</tr>
+                  <tr>{['Your Display', 'Frame Time', 'Expected Result'].map(h => <th key={h} style={TH}>{h}</th>)}</tr>
                 </thead>
                 <tbody>
                   {LAG_TABLE.map((row, i) => (
                     <tr key={row.lag} style={{ backgroundColor: i % 2 === 0 ? 'var(--bg-primary)' : 'var(--bg-card)' }}>
                       <td style={TD_A}>{row.lag}</td>
-                      <td style={{ ...TD, color: 'var(--text-primary)', fontWeight: 600 }}>{row.rating}</td>
-                      <td style={TD}>{row.impact}</td>
+                      <td style={{ ...TD, color: 'var(--text-primary)', fontWeight: 600 }}>{row.frame}</td>
+                      <td style={TD}>{row.expect}</td>
                     </tr>
                   ))}
                 </tbody>

@@ -161,9 +161,10 @@ export default function UFOTest() {
             }}>
               <div style={{
                 position: 'absolute',
-                left: positions[i],
+                left: 0,
                 top: '50%',
-                transform: 'translateY(-50%)',
+                transform: `translate(${positions[i]}px, -50%)`,
+                willChange: 'transform',
                 width: BALL_SIZE,
                 height: BALL_SIZE,
                 borderRadius: '50%',

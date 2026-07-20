@@ -7,10 +7,10 @@ type GameState = 'idle' | 'running' | 'finished'
 const ROUNDS = 5
 
 function getRating(avg: number): { label: string; color: string } {
-  if (avg < 5)  return { label: 'Excellent browser response',                       color: '#00ff88' }
-  if (avg < 10) return { label: 'Good',                                              color: '#aaff00' }
-  if (avg < 20) return { label: 'Average',                                           color: '#ffaa00' }
-  return          { label: 'High latency — try closing other tabs',                 color: '#ff4444' }
+  if (avg < 5)  return { label: 'Very fast frame scheduling',                          color: '#00ff88' }
+  if (avg < 10) return { label: 'Fast — typical for high refresh displays',            color: '#aaff00' }
+  if (avg < 20) return { label: 'Normal — typical for 60-75Hz displays',               color: '#ffaa00' }
+  return          { label: 'Slow — your browser may be under load',                    color: '#ff4444' }
 }
 
 export default function InputLagTest() {
@@ -21,7 +21,7 @@ export default function InputLagTest() {
 
   const clickedRef = useRef(false)
 
-  const handleMouseDown = useCallback(() => {
+  const handlePointerDown = useCallback(() => {
     if (gameState !== 'running' || clickedRef.current) return
     clickedRef.current = true
     const t = performance.now()
@@ -71,7 +71,7 @@ export default function InputLagTest() {
         <div style={{ textAlign: 'center', maxWidth: '480px' }}>
           <h2 style={{ color: 'var(--text-primary)', fontSize: '1.5rem', fontWeight: 700, marginBottom: '0.75rem' }}>Input Lag Test</h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.9375rem', lineHeight: 1.65, marginBottom: '2rem' }}>
-            Click the target {ROUNDS} times. We measure the time between your mousedown and the visual response to detect browser rendering latency.
+            Click the target {ROUNDS} times. We measure the delay between your click event and the next frame your browser schedules. This reflects browser frame scheduling only, not your total hardware input lag, and the result depends on your display&apos;s refresh rate.
           </p>
           <button onClick={start} style={BTN}>Start Test</button>
         </div>
@@ -83,7 +83,7 @@ export default function InputLagTest() {
             Round {round} of {ROUNDS} — click the target below
           </p>
           <div
-            onMouseDown={handleMouseDown}
+            onPointerDown={handlePointerDown}
             style={{
               width: '160px', height: '160px', borderRadius: '50%',
               backgroundColor: active ? '#00ff88' : 'var(--bg-secondary)',
@@ -132,8 +132,8 @@ export default function InputLagTest() {
               </div>
             ))}
           </div>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem', marginBottom: '1.5rem', maxWidth: '380px', lineHeight: 1.6 }}>
-            This measures browser rendering latency, not hardware input lag. For hardware input lag testing use a high speed camera.
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem', marginBottom: '1.5rem', maxWidth: '420px', lineHeight: 1.6, marginLeft: 'auto', marginRight: 'auto' }}>
+            This measures the gap between your click and the next browser animation frame, not hardware input lag. The value depends heavily on your refresh rate: anything up to one frame (16.7ms at 60Hz, 6.9ms at 144Hz) is normal, and individual rounds vary by chance depending on where in the refresh cycle your click lands. For true end-to-end input lag testing you need a high speed camera.
           </p>
           <button onClick={reset} style={BTN}>Test Again</button>
         </div>

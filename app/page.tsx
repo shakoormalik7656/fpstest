@@ -52,14 +52,14 @@ const FAQ_ITEMS: FaqItem[] = [
       'Yes. Higher FPS means your system produces frames more frequently, which reduces the time between your input and the visual response on screen. At 144 FPS the theoretical input lag from frame timing alone drops to under 7ms versus 16.7ms at 60 FPS.',
   },
   {
-    question: 'What is the UFO FPS test?',
+    question: 'Where can I see the difference between 30, 60 and 144 FPS?',
     answer:
-      'The UFO FPS test shows objects moving at 30, 60, 120, and 144 frames per second simultaneously so you can see exactly how much smoother high FPS looks. Try our free UFO Motion Test at fpstest.pro/tools/ufo-test.',
+      'Our free UFO Motion Test animates objects at 30, 60, 120, and 144 frames per second on parallel tracks, so the smoothness gap between low and high frame rates is visible at a glance. Find it at fpstest.pro/tools/ufo-test.',
   },
   {
     question: 'What is 1% low FPS and why does it matter?',
     answer:
-      'The 1% low is the average frame rate of your slowest 1% of frames, and the 0.1% low is the average of your slowest 0.1%. They capture the dips and micro-stutters you actually feel while gaming. A high average FPS means little if your 1% low keeps crashing. Our FPS tester reports both so you can spot frame pacing problems.',
+      'The 1% low averages your slowest 1% of frames, capturing the dips and micro-stutters you actually feel while gaming. A high average FPS means little if your 1% low keeps crashing. Our FPS tester reports the 1% low plus your single worst frame so you can spot frame pacing problems.',
   },
   {
     question: 'Is this a free FPS checker with no download?',
@@ -126,11 +126,6 @@ const WEBSITE_SCHEMA = {
   '@type': 'WebSite',
   name: 'FPS Test',
   url: 'https://fpstest.pro',
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: { '@type': 'EntryPoint', urlTemplate: 'https://fpstest.pro/blog?q={search_term_string}' },
-    'query-input': 'required name=search_term_string',
-  },
 }
 
 // ── Metadata ──────────────────────────────────────────────────────
@@ -170,7 +165,7 @@ export default function HomePage() {
               FPS Test: Check Your Real Browser Frame Rate Free
             </h1>
             <p style={{ ...BODY_S, fontSize: '1.0625rem', maxWidth: '640px', marginBottom: '2rem' }}>
-              The most accurate browser-based FPS tester. See your live frame rate, frame time, min/max FPS, and stability score. No download, no signup, works on any device.
+              A free browser-based FPS tester. See your live frame rate, frame time, min/max FPS, and stability score. No download, no signup, works on any device.
             </p>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1.75rem' }}>
@@ -227,7 +222,7 @@ export default function HomePage() {
               <FPSMeter />
             </div>
             <p style={{ ...BODY_S, maxWidth: '680px', marginTop: '1.25rem', fontSize: '0.875rem' }}>
-              This fps test uses requestAnimationFrame to measure your actual browser rendering speed. Results update in real time and include average fps, 1% low, 0.1% low, minimum fps, maximum fps, frame time in milliseconds, jitter, and a stability percentage. The full test runs for 10 seconds and gives you a final performance score. Want the deep version with every metric explained? Open the full <Link href="/tools/fps-test" style={{ color: 'var(--accent)' }}>FPS tester and benchmark</Link>.
+              This fps test uses requestAnimationFrame to measure your actual browser rendering speed. Results update in real time and include average fps, 1% low, worst frame, minimum fps, maximum fps, frame time in milliseconds, jitter, and a stability percentage. The full test runs for 10 seconds and gives you a final performance score. Because browsers sync rendering to your screen, the result is capped at your display&apos;s refresh rate. Want the deep version with every metric explained? Open the full <Link href="/tools/fps-test" style={{ color: 'var(--accent)' }}>FPS tester and benchmark</Link>.
             </p>
           </div>
         </section>
@@ -291,7 +286,7 @@ export default function HomePage() {
                 'Click the Run FPS Test button above',
                 'Wait 10 seconds while the tool measures your frame rate',
                 'See your live FPS, frame time, min, max, and stability score',
-                'Get your performance rating and share your result',
+                'Get your performance rating and score out of 100',
               ].map((step, i) => (
                 <div key={i} style={{ ...CARD, padding: '1.25rem' }}>
                   <div style={{
@@ -331,9 +326,9 @@ export default function HomePage() {
         {/* ── S4.5: FPS GRAPH ───────────────────────────────── */}
         <section className="section-pad">
           <div style={WRAP}>
-            <h2 style={H2_S}>What Real FPS Data Looks Like</h2>
+            <h2 style={H2_S}>Your Browser&apos;s Frame Rate, Live</h2>
             <p style={{ ...BODY_S, maxWidth: '680px', marginBottom: '1.5rem' }}>
-              This is how frame rate behaves during a real gaming session. Notice the occasional dips when the system is under load.
+              This graph measures your browser&apos;s real frame rate right now, while you read this page. Scroll, switch tabs, or open other apps and watch how the line reacts. It is capped by your display&apos;s refresh rate, so a flat line at 60 or 144 is a healthy result.
             </p>
             <div style={{ ...CARD, padding: '1.5rem' }}>
               <FPSGraph />

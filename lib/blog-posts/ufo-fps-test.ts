@@ -12,6 +12,8 @@ const post: BlogPost = {
   heroAlt: 'UFO FPS test showing motion blur difference at 30, 60, 120 and 144 FPS',
   showInlineTool: false,
   toolId: 'ufo-test',
+  quickAnswer:
+    'If your UFO test is stuck at 60 FPS on a faster monitor, your refresh rate is set to 60Hz somewhere. Fix it in Windows Advanced Display settings, switch to a DisplayPort cable, plug in your laptop, and update your GPU drivers. Then retest and the higher tracks will unlock.',
   excerpt:
     'Stuck at 60 FPS on a monitor you know is faster? Here is why the UFO test caps out, how to fix it, and how to read your results once it runs right.',
   sections: [

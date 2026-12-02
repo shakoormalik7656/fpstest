@@ -12,13 +12,15 @@ const post: BlogPost = {
   heroAlt: 'FPS reaction time test for measuring Valorant reflexes and aim',
   showInlineTool: false,
   toolId: 'fps-test',
+  quickAnswer:
+    'A good FPS for Valorant is at least 144 to match a 144Hz monitor, with competitive players aiming for 240 or more. Valorant is lightweight, so most PCs clear 144 easily. Higher stable FPS lowers input lag and makes your aim and flick shots more consistent.',
   excerpt:
     'Valorant is built to run fast, so frame rate is about responsiveness and aim, not graphics. Here is the FPS you should target and how to hit it.',
   sections: [
     {
       heading: 'What Is a Good FPS for Valorant?',
       content:
-        'A good FPS for Valorant is at least 144 FPS for competitive play, with 240 FPS or higher being ideal for serious ranked and pro-level aim. Valorant is deliberately lightweight so it runs well on almost any hardware, which means the goal is not pretty visuals but maximum responsiveness. Riot even recommends running well above your monitor refresh rate to lower input lag. If you are below 60 FPS, fix that first, because anything under 60 will hurt your aim and game sense.',
+        'A good FPS for Valorant is at least 144 FPS for competitive play, with 240 FPS or higher being ideal for serious ranked and pro-level aim. Valorant is deliberately lightweight so it runs well on almost any hardware, which means the goal is not pretty visuals but maximum responsiveness. [Riot](https://support-valorant.riotgames.com) even recommends running well above your monitor refresh rate to lower input lag. If you are below 60 FPS, fix that first, because anything under 60 will hurt your aim and game sense.',
     },
     {
       heading: 'Valorant FPS Targets by Monitor',
@@ -54,7 +56,7 @@ const post: BlogPost = {
     {
       heading: 'How to Boost Your Valorant FPS',
       content:
-        'If you are not hitting your target, work through the basics. Update your GPU drivers for game-ready optimizations. Close background apps, browsers, and overlays that steal CPU. Make sure Valorant uses your dedicated GPU and not integrated graphics. On a laptop, plug in and switch to the high performance power plan. Turn on your GPU low latency mode (Nvidia Reflex is supported in Valorant and directly reduces input lag). Finally, confirm your monitor is set to its full refresh rate in Windows.',
+        'If you are not hitting your target, work through the basics. Update your GPU drivers for game-ready optimizations. Close background apps, browsers, and overlays that steal CPU. Make sure Valorant uses your dedicated GPU and not integrated graphics. On a laptop, plug in and switch to the high performance power plan. Turn on your GPU low latency mode ([Nvidia Reflex](https://www.nvidia.com/en-us/geforce/technologies/reflex/) is supported in Valorant and directly reduces input lag). Finally, confirm your monitor is set to its full refresh rate in Windows.',
     },
     {
       heading: 'Why 1% Low Matters for Aim',

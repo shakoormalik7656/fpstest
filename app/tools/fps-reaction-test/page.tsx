@@ -3,7 +3,21 @@ import type { CSSProperties } from 'react'
 import Link from 'next/link'
 import FPSReactionTest from '@/components/tools/FPSReactionTest'
 import RelatedTools from '@/components/ui/RelatedTools'
-import { buildWebApplicationSchema } from '@/lib/schema'
+import QuickAnswer from '@/components/ui/QuickAnswer'
+import { buildWebApplicationSchema, buildHowToSchema } from '@/lib/schema'
+
+const HOW_TO_STEPS = [
+  'Click Start Test',
+  'Wait for the screen to turn green',
+  'Click as fast as you can when it changes',
+  'Complete all 5 rounds',
+  'See your average reaction time and rating',
+]
+
+const HOWTO_SCHEMA = buildHowToSchema(
+  'How to Take the FPS Reaction Test',
+  HOW_TO_STEPS.map(s => ({ name: s, text: s })),
+)
 
 const META_TITLE = 'FPS Reaction Test: How Fast Are Your Reflexes?'
 const META_DESC =
@@ -140,6 +154,7 @@ export default function FPSReactionTestPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(WEB_APP_SCHEMA) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(BREADCRUMB_SCHEMA) }} />
 
@@ -151,9 +166,14 @@ export default function FPSReactionTestPage() {
             <h1 style={{ color: 'var(--text-primary)', fontSize: 'clamp(1.5rem, 4vw, 2.25rem)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.2, margin: '0 0 0.625rem' }}>
               FPS Reaction Test
             </h1>
-            <p style={{ ...BODY, fontSize: '1rem', marginBottom: '2rem' }}>
+            <p style={{ ...BODY, fontSize: '1rem', marginBottom: '1.5rem' }}>
               Test your gaming reflexes. Click when the screen turns green. Five rounds, average result in milliseconds.
             </p>
+            <div style={{ marginBottom: '2rem' }}>
+              <QuickAnswer>
+                How fast are your reflexes? This FPS reaction test measures your visual reaction time in milliseconds across five rounds. Click the moment the screen turns green, and you get an average score. Most people land around 250 ms, competitive gamers under 200 ms, and pros under 180 ms.
+              </QuickAnswer>
+            </div>
           </div>
           <div style={{ backgroundColor: 'var(--bg-secondary)' }}>
             <div style={{ maxWidth: '860px', margin: '0 auto', padding: '0 1.25rem 2.5rem' }}>
@@ -178,20 +198,14 @@ export default function FPSReactionTestPage() {
         <section style={{ ...SEC, backgroundColor: 'var(--bg-secondary)' }}>
           <div style={WRAP}>
             <h2 style={H2}>How to Take the FPS Reaction Test</h2>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem', maxWidth: '640px' }}>
-              {[
-                'Click Start Test',
-                'Wait for the screen to turn green',
-                'Click as fast as you can when it changes',
-                'Complete all 5 rounds',
-                'See your average reaction time and rating',
-              ].map((step, i) => (
-                <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.875rem' }}>
+            <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.875rem', maxWidth: '640px' }}>
+              {HOW_TO_STEPS.map((step, i) => (
+                <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.875rem' }}>
                   <div style={STEP_NUM}>{i + 1}</div>
                   <p style={{ ...BODY, marginTop: '0.25rem' }}>{step}</p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
 
@@ -302,7 +316,7 @@ export default function FPSReactionTestPage() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', maxWidth: '720px' }}>
               {FAQ_ITEMS.map(item => (
                 <div key={item.question} style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '0.625rem', padding: '1.125rem 1.25rem' }}>
-                  <p style={{ color: 'var(--text-primary)', fontWeight: 600, fontSize: '0.9375rem', margin: '0 0 0.5rem' }}>{item.question}</p>
+                  <h3 style={{ color: 'var(--text-primary)', fontWeight: 600, fontSize: '0.9375rem', margin: '0 0 0.5rem' }}>{item.question}</h3>
                   <p style={{ ...BODY, fontSize: '0.875rem' }}>{item.answer}</p>
                 </div>
               ))}

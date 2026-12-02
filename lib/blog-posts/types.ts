@@ -27,6 +27,11 @@ export interface BlogPostFaq {
   answer: string
 }
 
+export interface BlogPostStep {
+  name: string
+  text: string
+}
+
 export interface BlogPost {
   slug: string
   title: string
@@ -39,6 +44,8 @@ export interface BlogPost {
   excerpt: string
   toolId?: string
   showInlineTool: boolean
+  quickAnswer?: string
+  steps?: BlogPostStep[]
   sections: BlogPostSection[]
   faqs: BlogPostFaq[]
   relatedToolIds?: string[]

@@ -8,6 +8,7 @@ import FPSGraph from '@/components/ui/FPSGraph'
 import FAQAccordion from '@/components/ui/FAQAccordion'
 import { TOOLS } from '@/lib/constants'
 import ScrollToButton from '@/components/ui/ScrollToButton'
+import { buildHowToSchema } from '@/lib/schema'
 
 // ── Types ──────────────────────────────────────────────────────────
 interface FaqItem {
@@ -128,6 +129,18 @@ const WEBSITE_SCHEMA = {
   url: 'https://fpstest.pro',
 }
 
+const HOME_STEPS = [
+  'Click the Run FPS Test button above',
+  'Wait 10 seconds while the tool measures your frame rate',
+  'See your live FPS, frame time, min, max, and stability score',
+  'Get your performance rating and score out of 100',
+]
+
+const HOWTO_SCHEMA = buildHowToSchema(
+  'How to Test Your FPS Online',
+  HOME_STEPS.map(s => ({ name: s, text: s })),
+)
+
 // ── Metadata ──────────────────────────────────────────────────────
 const HOME_TITLE = 'FPS Test: Free Online Frame Rate Test for PC & Browser'
 const HOME_DESC =
@@ -165,6 +178,7 @@ export default function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(WEB_APP_SCHEMA) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE_SCHEMA) }} />
 
@@ -293,14 +307,9 @@ export default function HomePage() {
           <div style={WRAP}>
             <h2 style={H2_S}>How to Test Your FPS Online</h2>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', marginBottom: '2.5rem' }}>
-              {[
-                'Click the Run FPS Test button above',
-                'Wait 10 seconds while the tool measures your frame rate',
-                'See your live FPS, frame time, min, max, and stability score',
-                'Get your performance rating and score out of 100',
-              ].map((step, i) => (
-                <div key={i} style={{ ...CARD, padding: '1.25rem' }}>
+            <ol style={{ listStyle: 'none', margin: '0 0 2.5rem', padding: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
+              {HOME_STEPS.map((step, i) => (
+                <li key={i} style={{ ...CARD, padding: '1.25rem' }}>
                   <div style={{
                     width: '2rem', height: '2rem', borderRadius: '50%',
                     backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--accent)',
@@ -309,9 +318,9 @@ export default function HomePage() {
                     <span style={{ color: 'var(--accent)', fontSize: '0.8125rem', fontWeight: 700 }}>{i + 1}</span>
                   </div>
                   <p style={BODY_S}>{step}</p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ol>
 
             <h3 style={H3_S}>How to Test FPS in Games</h3>
             <p style={{ ...BODY_S, maxWidth: '760px' }}>

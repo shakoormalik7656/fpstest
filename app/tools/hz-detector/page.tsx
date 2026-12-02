@@ -3,7 +3,20 @@ import type { CSSProperties } from 'react'
 import Link from 'next/link'
 import HzDetector from '@/components/tools/HzDetector'
 import RelatedTools from '@/components/ui/RelatedTools'
-import { buildWebApplicationSchema } from '@/lib/schema'
+import QuickAnswer from '@/components/ui/QuickAnswer'
+import { buildWebApplicationSchema, buildHowToSchema } from '@/lib/schema'
+
+const HOW_TO_STEPS = [
+  'Click Detect My Hz',
+  'Wait 3 seconds while the tool counts your screen refresh cycles',
+  'See your detected refresh rate',
+  "Compare it to your monitor's advertised spec",
+]
+
+const HOWTO_SCHEMA = buildHowToSchema(
+  'How to Use the Monitor Hz Detector',
+  HOW_TO_STEPS.map(s => ({ name: s, text: s })),
+)
 
 const META_TITLE = 'Refresh Rate Test: Check Your Monitor Hz Online'
 const META_DESC =
@@ -118,6 +131,7 @@ export default function HzDetectorPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(WEB_APP_SCHEMA) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(BREADCRUMB_SCHEMA) }} />
 
@@ -132,6 +146,11 @@ export default function HzDetectorPage() {
             <p style={{ ...BODY, fontSize: '1rem', marginBottom: '2rem' }}>
               Run a free refresh rate test to detect your monitor Hz in 3 seconds. This online Hz test counts the frames your browser renders, which normally matches your screen&apos;s refresh rate, and works on any monitor, laptop, or phone. No software, no download.
             </p>
+            <div style={{ marginBottom: '2rem' }}>
+              <QuickAnswer>
+                How do I check my monitor refresh rate? This refresh rate test counts the frames your browser renders over a few seconds and matches them to a standard Hz value. It works on any monitor, laptop, or phone, with no download, and shows both the raw reading and the matched rate.
+              </QuickAnswer>
+            </div>
           </div>
           <div style={{ backgroundColor: 'var(--bg-secondary)' }}>
             <div style={{ maxWidth: '860px', margin: '0 auto', padding: '0 1.25rem 2.5rem' }}>
@@ -147,7 +166,7 @@ export default function HzDetectorPage() {
           <div style={WRAP}>
             <h2 style={H2}>What Is Monitor Hz?</h2>
             <p style={BODY}>
-              Hz (hertz) is your monitor's refresh rate, meaning how many times per second your screen updates the image. A 60Hz monitor refreshes 60 times per second. A 144Hz monitor refreshes 144 times per second. Higher Hz means smoother motion, lower input lag, and a more responsive feel in games.
+              Hz (hertz) is your monitor&apos;s refresh rate, meaning how many times per second your screen updates the image. A 60Hz monitor refreshes 60 times per second. A 144Hz monitor refreshes 144 times per second. Higher Hz means smoother motion, lower input lag, and a more responsive feel in games.
             </p>
           </div>
         </section>
@@ -156,19 +175,14 @@ export default function HzDetectorPage() {
         <section style={{ ...SEC, backgroundColor: 'var(--bg-secondary)' }}>
           <div style={WRAP}>
             <h2 style={H2}>How to Use the Monitor Hz Detector</h2>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem', maxWidth: '640px' }}>
-              {[
-                'Click Detect My Hz',
-                'Wait 3 seconds while the tool counts your screen refresh cycles',
-                'See your detected refresh rate',
-                "Compare it to your monitor's advertised spec",
-              ].map((step, i) => (
-                <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.875rem' }}>
+            <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.875rem', maxWidth: '640px' }}>
+              {HOW_TO_STEPS.map((step, i) => (
+                <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.875rem' }}>
                   <div style={STEP_NUM}>{i + 1}</div>
                   <p style={{ ...BODY, marginTop: '0.25rem' }}>{step}</p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
 
@@ -226,7 +240,7 @@ export default function HzDetectorPage() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', maxWidth: '720px' }}>
               {FAQ_ITEMS.map(item => (
                 <div key={item.question} style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '0.625rem', padding: '1.125rem 1.25rem' }}>
-                  <p style={{ color: 'var(--text-primary)', fontWeight: 600, fontSize: '0.9375rem', margin: '0 0 0.5rem' }}>{item.question}</p>
+                  <h3 style={{ color: 'var(--text-primary)', fontWeight: 600, fontSize: '0.9375rem', margin: '0 0 0.5rem' }}>{item.question}</h3>
                   <p style={{ ...BODY, fontSize: '0.875rem' }}>{item.answer}</p>
                 </div>
               ))}

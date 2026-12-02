@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react'
 import Link from 'next/link'
 import FPSMeter from '@/components/tools/FPSMeter'
 import RelatedTools from '@/components/ui/RelatedTools'
+import QuickAnswer from '@/components/ui/QuickAnswer'
 import { buildWebApplicationSchema } from '@/lib/schema'
 
 const META_TITLE = 'FPS Tester: Online FPS Benchmark with 1% Low'
@@ -142,6 +143,11 @@ export default function FPSTestPage() {
             <p style={{ ...BODY, fontSize: '1rem', marginBottom: '2rem' }}>
               A full browser FPS benchmark. Measure average FPS plus the metrics that actually matter for smoothness: 1% low, worst frame, frame time, jitter, stability, and an overall performance score. No download needed. Just want the quick version? Run the <Link href="/" style={{ color: 'var(--accent)' }}>FPS test on our home page</Link>.
             </p>
+            <div style={{ marginBottom: '2rem' }}>
+              <QuickAnswer>
+                What is an FPS test? An FPS test measures how many frames per second your browser renders, using requestAnimationFrame. This tool reports your average FPS, 1% low, frame time, and a stability score in about ten seconds. Your result is capped at your monitor&apos;s refresh rate, so 60Hz reads near 60.
+              </QuickAnswer>
+            </div>
           </div>
           <div style={{ backgroundColor: 'var(--bg-secondary)' }}>
             <div style={{ maxWidth: '860px', margin: '0 auto', padding: '0 1.25rem 2.5rem' }}>
@@ -249,7 +255,7 @@ export default function FPSTestPage() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', maxWidth: '720px' }}>
               {FAQ_ITEMS.map(item => (
                 <div key={item.question} style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '0.625rem', padding: '1.125rem 1.25rem' }}>
-                  <p style={{ color: 'var(--text-primary)', fontWeight: 600, fontSize: '0.9375rem', margin: '0 0 0.5rem' }}>{item.question}</p>
+                  <h3 style={{ color: 'var(--text-primary)', fontWeight: 600, fontSize: '0.9375rem', margin: '0 0 0.5rem' }}>{item.question}</h3>
                   <p style={{ ...BODY, fontSize: '0.875rem' }}>{item.answer}</p>
                 </div>
               ))}

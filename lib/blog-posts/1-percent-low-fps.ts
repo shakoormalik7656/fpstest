@@ -12,6 +12,8 @@ const post: BlogPost = {
   heroAlt: 'Frame time graph highlighting 1% low and 0.1% low FPS dips',
   showInlineTool: false,
   toolId: 'fps-test',
+  quickAnswer:
+    "1% low FPS is the average frame rate of your slowest 1% of frames. It shows stutter that average FPS hides. If your average is 144 FPS but your 1% low is 60, you'll feel hitches. Aim for a 1% low that's at least half your average.",
   excerpt:
     'Average FPS hides your worst moments. The 1% low and 0.1% low reveal the stutters you actually feel. Here is what they mean and how to test yours.',
   sections: [
@@ -70,7 +72,7 @@ const post: BlogPost = {
     {
       heading: 'How to Test Your 1% Low FPS',
       content:
-        'You do not need heavy software to see your lows. The free FPS test on this site records every frame in your browser and reports your average FPS, 1% low, 0.1% low, frame time, jitter, and a performance score, all in about ten seconds with no download. For in-game measurement, tools like CapFrameX, MSI Afterburner with RivaTuner, or the built-in benchmarks in many games will report 1% and 0.1% lows over a longer session. Whichever you use, the goal is the same: get your 1% low as close to your average as possible.',
+        'You do not need heavy software to see your lows. The free FPS test on this site records every frame in your browser and reports your average FPS, 1% low, 0.1% low, frame time, jitter, and a performance score, all in about ten seconds with no download. For in-game measurement, tools like [CapFrameX](https://www.capframex.com), [MSI Afterburner](https://www.msi.com/Landing/afterburner/graphics-cards) with RivaTuner, or the built-in benchmarks in many games will report 1% and 0.1% lows over a longer session. Whichever you use, the goal is the same: get your 1% low as close to your average as possible.',
     },
   ],
   faqs: [

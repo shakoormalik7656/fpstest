@@ -5,8 +5,9 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import FAQAccordion from '@/components/ui/FAQAccordion'
 import RelatedTools from '@/components/ui/RelatedTools'
+import QuickAnswer from '@/components/ui/QuickAnswer'
 import { getBlogPost, BLOG_POSTS } from '@/lib/blog-posts/index'
-import { ARTICLE_AUTHOR, ORGANIZATION_ID } from '@/lib/schema'
+import { ARTICLE_AUTHOR, ORGANIZATION_ID, buildHowToSchema } from '@/lib/schema'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -147,6 +148,9 @@ export default async function BlogPostPage({ params }: Props) {
     day: 'numeric',
   })
 
+  const howToSchema =
+    post.steps && post.steps.length > 0 ? buildHowToSchema(post.title, post.steps) : null
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
@@ -158,6 +162,12 @@ export default async function BlogPostPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
+      {howToSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
+        />
+      )}
 
       <article style={{ backgroundColor: 'var(--bg-primary)' }}>
         {/* Hero image */}
@@ -206,6 +216,11 @@ export default async function BlogPostPage({ params }: Props) {
             </Link>
             {' '}· Updated {formattedModified}
           </p>
+          {post.quickAnswer && (
+            <div style={{ margin: '0 0 1.75rem' }}>
+              <QuickAnswer>{post.quickAnswer}</QuickAnswer>
+            </div>
+          )}
           <p
             style={{
               color: 'var(--text-secondary)',
@@ -332,6 +347,22 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
           </section>
         ))}
+
+        {/* Step by step */}
+        {post.steps && post.steps.length > 0 && (
+          <section style={{ padding: '2.5rem 0', borderBottom: '1px solid var(--border-color)' }}>
+            <div style={WRAP}>
+              <h2 style={H2_S}>Step by Step: {post.title}</h2>
+              <ol style={{ margin: 0, paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.875rem' }}>
+                {post.steps.map((step, i) => (
+                  <li key={i} style={{ color: 'var(--text-secondary)', lineHeight: 1.7, fontSize: '0.9375rem', paddingLeft: '0.25rem' }}>
+                    <strong style={{ color: 'var(--text-primary)' }}>{step.name}.</strong> {step.text}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+        )}
 
         {/* FAQ section */}
         <section

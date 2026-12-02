@@ -42,9 +42,9 @@ export default function FAQAccordion({ items }: FAQAccordionProps) {
               gap: '1rem',
             }}
           >
-            <span style={{ color: 'var(--text-primary)', fontSize: '0.9375rem', fontWeight: 600, lineHeight: 1.4 }}>
+            <h3 style={{ color: 'var(--text-primary)', fontSize: '0.9375rem', fontWeight: 600, lineHeight: 1.4, margin: 0 }}>
               {item.question}
-            </span>
+            </h3>
             <span
               style={{
                 color: 'var(--accent)',

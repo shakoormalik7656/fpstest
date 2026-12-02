@@ -3,7 +3,20 @@ import type { CSSProperties } from 'react'
 import Link from 'next/link'
 import InputLagTest from '@/components/tools/InputLagTest'
 import RelatedTools from '@/components/ui/RelatedTools'
-import { buildWebApplicationSchema } from '@/lib/schema'
+import QuickAnswer from '@/components/ui/QuickAnswer'
+import { buildWebApplicationSchema, buildHowToSchema } from '@/lib/schema'
+
+const HOW_TO_STEPS = [
+  'Click Start Test',
+  'Click the target as soon as you see it appear',
+  'Complete all 5 rounds',
+  'See your average browser response latency',
+]
+
+const HOWTO_SCHEMA = buildHowToSchema(
+  'How to Use the Input Lag Test',
+  HOW_TO_STEPS.map(s => ({ name: s, text: s })),
+)
 
 const META_TITLE = 'Input Lag Test: Measure Browser Response Latency'
 const META_DESC =
@@ -120,6 +133,7 @@ export default function InputLagTestPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(WEB_APP_SCHEMA) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(BREADCRUMB_SCHEMA) }} />
 
@@ -134,6 +148,11 @@ export default function InputLagTestPage() {
             <p style={{ ...BODY, fontSize: '1rem', marginBottom: '2rem' }}>
               Measure how quickly your browser schedules a new frame after your click, in milliseconds. This is one component of input lag, not your total system latency. Click the target, get your results. No download needed.
             </p>
+            <div style={{ marginBottom: '2rem' }}>
+              <QuickAnswer>
+                This input lag test measures the delay between your click and the next frame your browser draws, in milliseconds. It is one slice of total system latency, not the whole chain. Results up to one frame time (16.7 ms at 60Hz, 6.9 ms at 144Hz) are completely normal.
+              </QuickAnswer>
+            </div>
           </div>
           <div style={{ backgroundColor: 'var(--bg-secondary)' }}>
             <div style={{ maxWidth: '860px', margin: '0 auto', padding: '0 1.25rem 2.5rem' }}>
@@ -158,19 +177,14 @@ export default function InputLagTestPage() {
         <section style={{ ...SEC, backgroundColor: 'var(--bg-secondary)' }}>
           <div style={WRAP}>
             <h2 style={H2}>How to Use the Input Lag Test</h2>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem', maxWidth: '640px' }}>
-              {[
-                'Click Start Test',
-                'Click the target as soon as you see it appear',
-                'Complete all 5 rounds',
-                'See your average browser response latency',
-              ].map((step, i) => (
-                <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.875rem' }}>
+            <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.875rem', maxWidth: '640px' }}>
+              {HOW_TO_STEPS.map((step, i) => (
+                <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.875rem' }}>
                   <div style={STEP_NUM}>{i + 1}</div>
                   <p style={{ ...BODY, marginTop: '0.25rem' }}>{step}</p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
 
@@ -226,7 +240,7 @@ export default function InputLagTestPage() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', maxWidth: '720px' }}>
               {FAQ_ITEMS.map(item => (
                 <div key={item.question} style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '0.625rem', padding: '1.125rem 1.25rem' }}>
-                  <p style={{ color: 'var(--text-primary)', fontWeight: 600, fontSize: '0.9375rem', margin: '0 0 0.5rem' }}>{item.question}</p>
+                  <h3 style={{ color: 'var(--text-primary)', fontWeight: 600, fontSize: '0.9375rem', margin: '0 0 0.5rem' }}>{item.question}</h3>
                   <p style={{ ...BODY, fontSize: '0.875rem' }}>{item.answer}</p>
                 </div>
               ))}

@@ -54,6 +54,27 @@ export const ARTICLE_AUTHOR = {
   url: 'https://fpstest.pro/about',
 }
 
+export interface HowToStepInput {
+  name: string
+  text: string
+}
+
+// Shared builder for HowTo JSON-LD. Tool pages and the homepage pass plain step
+// strings mapped to { name, text }; blog posts pass their { name, text } steps.
+export function buildHowToSchema(name: string, steps: HowToStepInput[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name,
+    step: steps.map((s, i) => ({
+      '@type': 'HowToStep',
+      position: i + 1,
+      name: s.name,
+      text: s.text,
+    })),
+  }
+}
+
 export interface WebApplicationInput {
   name: string
   url: string

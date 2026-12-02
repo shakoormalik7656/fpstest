@@ -12,6 +12,18 @@ const post: BlogPost = {
   heroAlt: 'FPS comparison tool to check your Fortnite frame rate side by side',
   showInlineTool: false,
   toolId: 'fps-test',
+  quickAnswer:
+    'To increase FPS in Fortnite, switch Rendering Mode to Performance Mode, turn off shadows, anti-aliasing, and motion blur, lower textures and effects, cap your frame rate near your refresh rate, and update your GPU drivers. Performance Mode alone can double FPS on low-end PCs.',
+  steps: [
+    { name: 'Enable Performance Mode', text: 'Open Settings, Video, set Rendering Mode to Performance Mode, then restart the game.' },
+    { name: 'Turn down heavy effects', text: 'Set Shadows off, Anti-Aliasing off, Textures low, and Effects low.' },
+    { name: 'Keep view distance usable', text: 'Leave View Distance at Medium or Far so you can still spot distant enemies.' },
+    { name: 'Cap your frame rate', text: 'Turn VSync off and set a frame rate limit at or just above your monitor refresh rate.' },
+    { name: 'Update GPU drivers', text: 'Install the latest game-ready Nvidia or AMD driver.' },
+    { name: 'Set GPU and low latency', text: 'In your GPU control panel, assign Fortnite to the dedicated GPU and enable low latency mode.' },
+    { name: 'Free up system resources', text: 'Close background apps and browser tabs, and on a laptop plug in and use the high performance power plan.' },
+    { name: 'Check your result', text: 'Enable Show FPS in Settings and retest, watching your 1% low during builds and fights.' },
+  ],
   excerpt:
     'Fortnite is a competitive game where frame rate wins fights. Here is how to squeeze the most FPS out of your setup with the right settings.',
   sections: [
@@ -23,7 +35,7 @@ const post: BlogPost = {
     {
       heading: 'Turn On Performance Mode',
       content:
-        'Performance Mode (Alpha) is Epic built-in low-end rendering mode and it is the biggest FPS boost available in Fortnite. It strips out heavy visual effects and dramatically lowers CPU and GPU load, often doubling frame rates and cutting memory use. Go to Settings, then Video, set Rendering Mode to Performance Mode, and restart the game. Most competitive players use it even on strong PCs because the FPS gain outweighs the visual downgrade.',
+        'Performance Mode (Alpha) is [Epic](https://www.fortnite.com) built-in low-end rendering mode and it is the biggest FPS boost available in Fortnite. It strips out heavy visual effects and dramatically lowers CPU and GPU load, often doubling frame rates and cutting memory use. Go to Settings, then Video, set Rendering Mode to Performance Mode, and restart the game. Most competitive players use it even on strong PCs because the FPS gain outweighs the visual downgrade.',
     },
     {
       heading: 'Best Fortnite Video Settings for FPS',
@@ -46,7 +58,7 @@ const post: BlogPost = {
     {
       heading: 'System and Driver Fixes',
       content:
-        'Settings are only half the battle. Update your GPU drivers, since Nvidia and AMD ship game-ready updates that boost Fortnite directly. Close background apps and browser tabs that steal CPU and RAM. In your GPU control panel, set Fortnite to use the dedicated graphics card and enable low latency mode. On a laptop, always plug in and use the high performance power plan. Set your monitor to its full refresh rate so the extra frames are actually shown.',
+        'Settings are only half the battle. Update your GPU drivers, since Nvidia and AMD ship game-ready updates that boost Fortnite directly. Close background apps and browser tabs that steal CPU and RAM. In your GPU control panel, set Fortnite to use the dedicated graphics card and enable low latency mode ([Nvidia Reflex](https://www.nvidia.com/en-us/geforce/technologies/reflex/)). On a laptop, always plug in and use the high performance power plan. Set your monitor to its full refresh rate so the extra frames are actually shown.',
     },
     {
       heading: 'Set the Right Frame Rate Limit',

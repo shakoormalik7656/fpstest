@@ -3,7 +3,21 @@ import type { CSSProperties } from 'react'
 import Link from 'next/link'
 import FrameComparison from '@/components/tools/FrameComparison'
 import RelatedTools from '@/components/ui/RelatedTools'
-import { buildWebApplicationSchema } from '@/lib/schema'
+import QuickAnswer from '@/components/ui/QuickAnswer'
+import { buildWebApplicationSchema, buildHowToSchema } from '@/lib/schema'
+
+const HOW_TO_STEPS = [
+  'Select a frame rate for the left panel (try 60 FPS)',
+  'Select a frame rate for the right panel (try 144 FPS)',
+  'Watch both panels and notice the difference in motion smoothness',
+  'Try 30 vs 60 to see a dramatic difference',
+  'Try 144 vs 240 to see a subtle difference',
+]
+
+const HOWTO_SCHEMA = buildHowToSchema(
+  'How to Compare Frame Rates',
+  HOW_TO_STEPS.map(s => ({ name: s, text: s })),
+)
 
 const META_TITLE = 'FPS Comparison: 60 vs 120 vs 144 FPS Side by Side'
 const META_DESC =
@@ -106,6 +120,7 @@ export default function FrameComparisonPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(WEB_APP_SCHEMA) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(BREADCRUMB_SCHEMA) }} />
 
@@ -117,9 +132,14 @@ export default function FrameComparisonPage() {
             <h1 style={{ color: 'var(--text-primary)', fontSize: 'clamp(1.5rem, 4vw, 2.25rem)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.2, margin: '0 0 0.625rem' }}>
               Frame Rate Comparison
             </h1>
-            <p style={{ ...BODY, fontSize: '1rem', marginBottom: '2rem' }}>
+            <p style={{ ...BODY, fontSize: '1rem', marginBottom: '1.5rem' }}>
               Compare any two frame rates side by side. Pick your FPS settings and watch the motion difference in real time.
             </p>
+            <div style={{ marginBottom: '2rem' }}>
+              <QuickAnswer>
+                This frame rate comparison shows two FPS settings side by side at once, so you can see the difference in motion directly. Pick a rate for each panel, like 60 and 144, and watch them move together. If both look identical, your monitor is capped at the lower refresh rate.
+              </QuickAnswer>
+            </div>
           </div>
           <div style={{ backgroundColor: 'var(--bg-secondary)' }}>
             <div style={{ maxWidth: '860px', margin: '0 auto', padding: '0 1.25rem 2.5rem' }}>
@@ -144,20 +164,14 @@ export default function FrameComparisonPage() {
         <section style={{ ...SEC, backgroundColor: 'var(--bg-secondary)' }}>
           <div style={WRAP}>
             <h2 style={H2}>How to Compare Frame Rates</h2>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem', maxWidth: '640px' }}>
-              {[
-                'Select a frame rate for the left panel (try 60 FPS)',
-                'Select a frame rate for the right panel (try 144 FPS)',
-                'Watch both panels and notice the difference in motion smoothness',
-                'Try 30 vs 60 to see a dramatic difference',
-                'Try 144 vs 240 to see a subtle difference',
-              ].map((step, i) => (
-                <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.875rem' }}>
+            <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.875rem', maxWidth: '640px' }}>
+              {HOW_TO_STEPS.map((step, i) => (
+                <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.875rem' }}>
                   <div style={STEP_NUM}>{i + 1}</div>
                   <p style={{ ...BODY, marginTop: '0.25rem' }}>{step}</p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
 
@@ -196,7 +210,7 @@ export default function FrameComparisonPage() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', maxWidth: '720px' }}>
               {FAQ_ITEMS.map(item => (
                 <div key={item.question} style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '0.625rem', padding: '1.125rem 1.25rem' }}>
-                  <p style={{ color: 'var(--text-primary)', fontWeight: 600, fontSize: '0.9375rem', margin: '0 0 0.5rem' }}>{item.question}</p>
+                  <h3 style={{ color: 'var(--text-primary)', fontWeight: 600, fontSize: '0.9375rem', margin: '0 0 0.5rem' }}>{item.question}</h3>
                   <p style={{ ...BODY, fontSize: '0.875rem' }}>{item.answer}</p>
                 </div>
               ))}

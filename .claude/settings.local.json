@@ -33,7 +33,16 @@
       "Bash(dir \"E:\\\\WEBSITE\\\\fpstest\")",
       "Bash(npx create-next-app@latest *)",
       "Bash(dir public\\\\og-image.png public\\\\favicon-512x512.png)",
-      "Bash(git commit --amend -m 'seo: full SEO audit fixes, static assets, and GSC verification *)"
+      "Bash(git commit --amend -m 'seo: full SEO audit fixes, static assets, and GSC verification *)",
+      "Bash(npm run *)",
+      "Bash(break)",
+      "Bash(git commit *)",
+      "Bash(RESEND_API_KEY=re_dummy_local_build npm run build)",
+      "Bash(git diff *)",
+      "Bash(git stash *)",
+      "Bash(npx eslint *)",
+      "PowerShell(npm run *)",
+      "PowerShell(git *)"
     ]
   }
 }

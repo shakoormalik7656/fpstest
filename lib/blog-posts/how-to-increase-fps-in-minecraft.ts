@@ -12,6 +12,18 @@ const post: BlogPost = {
   heroAlt: 'Free FPS testing tools to measure your Minecraft frame rate',
   showInlineTool: false,
   toolId: 'fps-test',
+  quickAnswer:
+    'To increase FPS in Minecraft, install Sodium or OptiFine, lower render distance to 8 to 12 chunks, set graphics to Fast, turn off VSync, allocate 4 to 6 GB of RAM, and update your GPU drivers. Together these changes can double or triple your frame rate on most PCs.',
+  steps: [
+    { name: 'Lower render distance', text: 'Open Video Settings and drop render distance to 8 to 12 chunks, the single biggest FPS factor in Minecraft.' },
+    { name: 'Set lighter graphics', text: 'Set Graphics to Fast, Smooth Lighting off, Particles minimal, and Clouds off.' },
+    { name: 'Turn off VSync', text: 'Disable VSync to cut input lag and free up frames.' },
+    { name: 'Install a performance mod', text: 'Add Sodium for raw FPS, or OptiFine if you want shaders and fine-grained options.' },
+    { name: 'Allocate the right RAM', text: 'Set 4 to 6 GB of RAM in your launcher and make sure you are running 64-bit Java.' },
+    { name: 'Use your dedicated GPU', text: 'Confirm Minecraft runs on your dedicated GPU, not integrated graphics, in your Nvidia or AMD control panel.' },
+    { name: 'Update drivers and close apps', text: 'Update your GPU drivers and close background apps like browsers and Discord overlays.' },
+    { name: 'Measure your gains', text: 'Press F3 to watch your live FPS, then change one setting at a time and retest.' },
+  ],
   excerpt:
     'Minecraft runs on the CPU more than most games, so a few smart tweaks can double your FPS. Here is the fastest way to boost your frame rate.',
   sections: [
@@ -40,7 +52,7 @@ const post: BlogPost = {
     {
       heading: 'Install Optifine or Sodium',
       content:
-        'The single best upgrade for Java Edition FPS is a performance mod. Optifine is the classic choice and adds dozens of fine-grained options plus support for shaders and resource packs. Sodium is the modern alternative that rewrites the game rendering engine and often doubles frame rates on its own, especially on lower-end hardware. Pair Sodium with Lithium and Starlight for even bigger gains. Pick one path: Optifine for features and shader support, or Sodium for raw performance.',
+        'The single best upgrade for Java Edition FPS is a performance mod. [OptiFine](https://optifine.net) is the classic choice and adds dozens of fine-grained options plus support for shaders and resource packs. [Sodium](https://modrinth.com/mod/sodium) is the modern alternative that rewrites the game rendering engine and often doubles frame rates on its own, especially on lower-end hardware. Pair Sodium with Lithium and Starlight for even bigger gains. Pick one path: OptiFine for features and shader support, or Sodium for raw performance.',
     },
     {
       heading: 'Allocate the Right Amount of RAM',

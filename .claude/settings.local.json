@@ -43,7 +43,14 @@
       "Bash(npx eslint *)",
       "PowerShell(npm run *)",
       "PowerShell(git *)",
-      "Bash(git rm *)"
+      "Bash(git rm *)",
+      "Bash(RESEND_API_KEY=dummy_build_key npx next *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3210/)",
+      "Bash(curl -s -X POST http://localhost:3210/__shutdown)",
+      "Bash(kill %1)",
+      "PowerShell($c = Get-NetTCPConnection -LocalPort 3210 -State Listen -ErrorAction SilentlyContinue; if \\($c\\) { Stop-Process -Id $c.OwningProcess -Force; \"stopped PID $\\($c.OwningProcess\\)\" } else { \"no listener on 3210\" })",
+      "PowerShell(foreach \\($c in @\\(\"09ce795\",\"c4c2acc\",\"7669baf\",\"846136f\",\"decd66e\"\\)\\) { Write-Output \"===== $c =====\"; git show --stat --oneline $c | Select-Object -Skip 1 })",
+      "Bash(npm uninstall *)"
     ]
   }
 }

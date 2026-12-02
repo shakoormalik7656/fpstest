@@ -70,10 +70,10 @@ export default function PrivacyPolicyPage() {
         <h2 style={H2}>Contact Form</h2>
         <p style={P}>
           If you use our contact form, we collect the name, email address, subject, and message
-          you submit. This is sent to our inbox via Resend, a transactional email provider, so
-          we can reply to you. We use this information only to respond to your message and do
-          not add you to any mailing list. To limit abuse, our contact endpoint applies
-          rate limiting based on your IP address; the IP is not stored beyond that.
+          you submit. The form is handled by Web3Forms, a third-party form delivery service, which
+          forwards your message to our inbox so we can reply to you. We use this information only to
+          respond to your message and do not add you to any mailing list. To limit abuse, the form
+          applies a simple rate limit in your browser.
         </p>
 
         <h2 style={H2}>Advertising</h2>

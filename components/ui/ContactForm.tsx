@@ -14,6 +14,39 @@ const SUBJECTS = [
   'Other',
 ]
 
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit'
+const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
+const RATE_KEY = 'fps_contact_sends'
+const RATE_LIMIT = 3
+const RATE_WINDOW = 60_000
+
+// In-memory timestamps, mirrored to sessionStorage so the limit survives reloads.
+const sendTimestamps: number[] = []
+
+function getRecentSends(): number[] {
+  const now = Date.now()
+  let stored: number[] = []
+  try {
+    const raw = sessionStorage.getItem(RATE_KEY)
+    if (raw) {
+      const parsed = JSON.parse(raw)
+      if (Array.isArray(parsed)) stored = parsed.filter((n): n is number => typeof n === 'number')
+    }
+  } catch {
+    // sessionStorage can be unavailable (private mode, blocked); fall back to memory only
+  }
+  return Array.from(new Set([...sendTimestamps, ...stored])).filter(t => now - t < RATE_WINDOW)
+}
+
+function recordSend(ts: number) {
+  sendTimestamps.push(ts)
+  try {
+    sessionStorage.setItem(RATE_KEY, JSON.stringify(getRecentSends()))
+  } catch {
+    // ignore storage errors
+  }
+}
+
 const FAQ_ITEMS = [
   {
     question: 'How do I report a bug with one of the tools?',
@@ -115,6 +148,7 @@ export default function ContactForm() {
   const [formState, setFormState] = useState<FormState>('idle')
   const [errorMsg, setErrorMsg] = useState('')
   const [isMobile, setIsMobile] = useState(false)
+  const formAvailable = Boolean(ACCESS_KEY)
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 1023px)')
@@ -124,16 +158,27 @@ export default function ContactForm() {
     return () => mq.removeEventListener('change', handler)
   }, [])
 
+  useEffect(() => {
+    if (!ACCESS_KEY) {
+      console.warn('NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY is not set. Contact form submit is disabled.')
+    }
+  }, [])
+
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    setFormState('submitting')
-    setErrorMsg('')
 
     const form = e.currentTarget
     const name = (form.elements.namedItem('name') as HTMLInputElement).value.trim()
     const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim()
     const subject = (form.elements.namedItem('subject') as HTMLSelectElement).value
     const message = (form.elements.namedItem('message') as HTMLTextAreaElement).value.trim()
+    const botcheck = (form.elements.namedItem('botcheck') as HTMLInputElement)?.value ?? ''
+
+    // Honeypot: real users never fill this. Pretend success so bots do not probe.
+    if (botcheck) {
+      setFormState('success')
+      return
+    }
 
     if (!name || !email || !subject || !message) {
       setFormState('error')
@@ -151,18 +196,40 @@ export default function ContactForm() {
       return
     }
 
+    if (getRecentSends().length >= RATE_LIMIT) {
+      setFormState('error')
+      setErrorMsg('You are sending messages too fast. Please wait a minute and try again.')
+      return
+    }
+
+    setFormState('submitting')
+    setErrorMsg('')
+    recordSend(Date.now())
+
     try {
-      const res = await fetch('/api/contact', {
+      const res = await fetch(WEB3FORMS_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, subject, message }),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: ACCESS_KEY,
+          name,
+          email,
+          subject: `[FPS Test] ${subject}`,
+          message,
+          from_name: 'FPS Test Contact Form',
+          botcheck: '',
+        }),
       })
       const data = await res.json()
-      if (!res.ok) throw new Error(data.error ?? 'Failed to send')
+      if (!data.success) throw new Error(data.message ?? 'Failed to send')
       setFormState('success')
-    } catch {
+    } catch (err) {
       setFormState('error')
-      setErrorMsg('Something went wrong. Please try again or email us directly at hello@fpstest.pro')
+      setErrorMsg(
+        err instanceof Error && err.message
+          ? err.message
+          : 'Something went wrong. Please try again or email us directly at hello@fpstest.pro',
+      )
     }
   }
 
@@ -341,42 +408,62 @@ export default function ContactForm() {
                 />
               </div>
 
-              <button
-                type="submit"
-                disabled={formState === 'submitting'}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '0.5rem',
-                  width: '100%',
-                  padding: '0.875rem',
-                  borderRadius: '0.75rem',
-                  border: 'none',
-                  cursor: formState === 'submitting' ? 'not-allowed' : 'pointer',
-                  backgroundColor: 'var(--accent)',
-                  color: '#000000',
-                  fontWeight: 700,
-                  fontSize: '1rem',
-                  opacity: formState === 'submitting' ? 0.7 : 1,
-                  transition: 'opacity 0.15s',
-                }}
-              >
-                {formState === 'submitting' ? (
-                  <>
-                    <Loader2
-                      size={18}
-                      style={{ animation: 'contact-spin 1s linear infinite' }}
-                    />
-                    Sending...
-                  </>
-                ) : (
-                  <>
-                    <Send size={18} />
-                    Send Message
-                  </>
-                )}
-              </button>
+              {/* Honeypot: hidden from real users, catches bots */}
+              <input
+                type="text"
+                name="botcheck"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
+              />
+
+              {formAvailable ? (
+                <button
+                  type="submit"
+                  disabled={formState === 'submitting'}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '0.5rem',
+                    width: '100%',
+                    padding: '0.875rem',
+                    borderRadius: '0.75rem',
+                    border: 'none',
+                    cursor: formState === 'submitting' ? 'not-allowed' : 'pointer',
+                    backgroundColor: 'var(--accent)',
+                    color: '#000000',
+                    fontWeight: 700,
+                    fontSize: '1rem',
+                    opacity: formState === 'submitting' ? 0.7 : 1,
+                    transition: 'opacity 0.15s',
+                  }}
+                >
+                  {formState === 'submitting' ? (
+                    <>
+                      <Loader2
+                        size={18}
+                        style={{ animation: 'contact-spin 1s linear infinite' }}
+                      />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      <Send size={18} />
+                      Send Message
+                    </>
+                  )}
+                </button>
+              ) : (
+                <p style={{ color: 'var(--text-secondary)', fontSize: '0.9375rem', lineHeight: 1.7, margin: 0 }}>
+                  The form is temporarily unavailable. Email us at{' '}
+                  <a href="mailto:hello@fpstest.pro" style={{ color: 'var(--accent)', fontWeight: 600 }}>
+                    hello@fpstest.pro
+                  </a>
+                  .
+                </p>
+              )}
             </form>
           </div>
 

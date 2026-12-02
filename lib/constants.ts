@@ -12,6 +12,28 @@ export const SITE_CONFIG = {
     'https://chromewebstore.google.com/detail/cddobdpopdcfekelmgjnbdegmgkbfonn',
 } as const
 
+// ISO date each route was last meaningfully updated, used by app/sitemap.ts.
+// Routes touched in the 2026-12-02 SEO pass carry that date; pages left
+// untouched keep their earlier date. Blog posts use their own post.lastModified.
+const UPDATED = '2026-12-02'
+const LEGACY = '2026-05-26'
+
+export const ROUTE_LAST_MODIFIED: Record<string, string> = {
+  '/': UPDATED,
+  '/tools': UPDATED,
+  '/blog': UPDATED,
+  '/about': UPDATED,
+  '/contact': UPDATED,
+  '/privacy-policy': LEGACY,
+  '/terms-of-service': LEGACY,
+  '/tools/fps-test': UPDATED,
+  '/tools/ufo-test': UPDATED,
+  '/tools/frame-comparison': UPDATED,
+  '/tools/fps-reaction-test': UPDATED,
+  '/tools/hz-detector': UPDATED,
+  '/tools/input-lag-test': UPDATED,
+}
+
 export const TOOLS: Tool[] = [
   {
     id: 'fps-test',

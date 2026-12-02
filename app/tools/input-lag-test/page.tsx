@@ -3,20 +3,37 @@ import type { CSSProperties } from 'react'
 import Link from 'next/link'
 import InputLagTest from '@/components/tools/InputLagTest'
 import RelatedTools from '@/components/ui/RelatedTools'
+import { buildWebApplicationSchema } from '@/lib/schema'
+
+const META_TITLE = 'Input Lag Test: Measure Browser Response Latency'
+const META_DESC =
+  'Free input lag test. Measure your browser response latency in milliseconds. Find out how fast your system responds to mouse clicks.'
+const CANONICAL = 'https://fpstest.pro/tools/input-lag-test'
 
 export const metadata: Metadata = {
-  title: 'Input Lag Test - Measure Your Browser Response Latency',
-  description:
-    'Free input lag test. Measure your browser response latency in milliseconds. Find out how fast your system responds to mouse clicks.',
-  alternates: { canonical: 'https://fpstest.pro/tools/input-lag-test' },
+  title: META_TITLE,
+  description: META_DESC,
+  alternates: { canonical: CANONICAL },
   openGraph: {
-    title: 'Input Lag Test - Measure Your Browser Response Latency',
-    description:
-      'Free input lag test. Measure your browser response latency in milliseconds. Find out how fast your system responds to mouse clicks.',
-    url: 'https://fpstest.pro/tools/input-lag-test',
+    title: META_TITLE,
+    description: META_DESC,
+    url: CANONICAL,
+    siteName: 'FPS Test',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'FPS Test - Free Online FPS Tester' }],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: META_TITLE,
+    description: META_DESC,
+    images: ['/og-image.png'],
+  },
 }
+
+const WEB_APP_SCHEMA = buildWebApplicationSchema({
+  name: 'Input Lag Test',
+  url: CANONICAL,
+  description: META_DESC,
+})
 
 const FAQ_ITEMS = [
   {
@@ -102,6 +119,7 @@ const STEP_NUM: CSSProperties = {
 export default function InputLagTestPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(WEB_APP_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(BREADCRUMB_SCHEMA) }} />
 

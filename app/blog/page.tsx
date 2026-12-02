@@ -14,6 +14,15 @@ export const metadata: Metadata = {
     description:
       'Free guides on FPS testing, monitor refresh rates, reaction time, and gaming performance. Written for gamers by gamers.',
     url: 'https://fpstest.pro/blog',
+    siteName: 'FPS Test',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'FPS Test - Free Online FPS Tester' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'FPS Gaming Blog — Tips, Tests and Benchmarks',
+    description:
+      'Free guides on FPS testing, monitor refresh rates, reaction time, and gaming performance. Written for gamers by gamers.',
+    images: ['/og-image.png'],
   },
 }
 

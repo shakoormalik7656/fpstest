@@ -129,15 +129,27 @@ const WEBSITE_SCHEMA = {
 }
 
 // ── Metadata ──────────────────────────────────────────────────────
+const HOME_TITLE = 'FPS Test: Free Online Frame Rate Test for PC & Browser'
+const HOME_DESC =
+  'Run a free FPS test in your browser. Check live frame rate, 1% low, frame time and stability with a performance score. No download, no signup.'
+
 export const metadata: Metadata = {
-  title: 'FPS Test: Free Online Frame Rate Test for PC & Browser',
-  description:
-    'Run a free FPS test in your browser. Check live frame rate, 1% low, frame time, stability and a performance score. No download, no signup. Works on PC, laptop, and mobile.',
+  title: HOME_TITLE,
+  description: HOME_DESC,
   alternates: { canonical: 'https://fpstest.pro' },
   openGraph: {
-    title: 'FPS Test: Free Online Frame Rate Test for PC & Browser',
-    description: 'Run a free FPS test in your browser. Check live frame rate, 1% low, frame time, stability and a performance score. No download, no signup.',
+    title: HOME_TITLE,
+    description: HOME_DESC,
     url: 'https://fpstest.pro',
+    type: 'website',
+    siteName: 'FPS Test',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'FPS Test: free online FPS tester' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: HOME_TITLE,
+    description: HOME_DESC,
+    images: ['/og-image.png'],
   },
 }
 

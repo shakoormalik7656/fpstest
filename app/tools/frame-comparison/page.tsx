@@ -3,20 +3,37 @@ import type { CSSProperties } from 'react'
 import Link from 'next/link'
 import FrameComparison from '@/components/tools/FrameComparison'
 import RelatedTools from '@/components/ui/RelatedTools'
+import { buildWebApplicationSchema } from '@/lib/schema'
+
+const META_TITLE = 'FPS Comparison: 60 vs 120 vs 144 FPS Side by Side'
+const META_DESC =
+  'Compare any two frame rates side by side. See exactly how 60 FPS, 120 FPS, and 144 FPS look different in real time. Free online frame rate comparison tool.'
+const CANONICAL = 'https://fpstest.pro/tools/frame-comparison'
 
 export const metadata: Metadata = {
-  title: 'FPS Comparison Tool - 60 vs 120 vs 144 FPS Side by Side',
-  description:
-    'Compare any two frame rates side by side. See exactly how 60 FPS, 120 FPS, and 144 FPS look different in real time. Free online frame rate comparison tool.',
-  alternates: { canonical: 'https://fpstest.pro/tools/frame-comparison' },
+  title: META_TITLE,
+  description: META_DESC,
+  alternates: { canonical: CANONICAL },
   openGraph: {
-    title: 'FPS Comparison Tool - 60 vs 120 vs 144 FPS Side by Side',
-    description:
-      'Compare any two frame rates side by side. See exactly how 60 FPS, 120 FPS, and 144 FPS look different in real time. Free online frame rate comparison tool.',
-    url: 'https://fpstest.pro/tools/frame-comparison',
+    title: META_TITLE,
+    description: META_DESC,
+    url: CANONICAL,
+    siteName: 'FPS Test',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'FPS Test - Free Online FPS Tester' }],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: META_TITLE,
+    description: META_DESC,
+    images: ['/og-image.png'],
+  },
 }
+
+const WEB_APP_SCHEMA = buildWebApplicationSchema({
+  name: 'FPS Comparison Tool',
+  url: CANONICAL,
+  description: META_DESC,
+})
 
 const FAQ_ITEMS = [
   {
@@ -88,6 +105,7 @@ const STEP_NUM: CSSProperties = {
 export default function FrameComparisonPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(WEB_APP_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(BREADCRUMB_SCHEMA) }} />
 

@@ -3,20 +3,37 @@ import type { CSSProperties } from 'react'
 import Link from 'next/link'
 import UFOTest from '@/components/tools/UFOTest'
 import RelatedTools from '@/components/ui/RelatedTools'
+import { buildWebApplicationSchema } from '@/lib/schema'
+
+const META_TITLE = 'UFO FPS Test: See 30 vs 60 vs 144 FPS'
+const META_DESC =
+  'Free UFO FPS test. Watch objects move at 30, 60, 120 and 144 FPS, detect your real refresh rate, and check for ghosting and motion blur. No download needed.'
+const CANONICAL = 'https://fpstest.pro/tools/ufo-test'
 
 export const metadata: Metadata = {
-  title: 'UFO FPS Test - See 30, 60, 120 and 144 FPS Difference',
-  description:
-    'Free UFO FPS test. Watch objects move at 30, 60, 120 and 144 FPS, detect your real refresh rate, and check for ghosting and motion blur. No download needed.',
-  alternates: { canonical: 'https://fpstest.pro/tools/ufo-test' },
+  title: META_TITLE,
+  description: META_DESC,
+  alternates: { canonical: CANONICAL },
   openGraph: {
-    title: 'UFO FPS Test - See 30, 60, 120 and 144 FPS Difference',
-    description:
-      'Free UFO FPS test. Watch objects move at 30, 60, 120 and 144 FPS, detect your real refresh rate, and check for ghosting and motion blur. No download needed.',
-    url: 'https://fpstest.pro/tools/ufo-test',
+    title: META_TITLE,
+    description: META_DESC,
+    url: CANONICAL,
+    siteName: 'FPS Test',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'FPS Test - Free Online FPS Tester' }],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: META_TITLE,
+    description: META_DESC,
+    images: ['/og-image.png'],
+  },
 }
+
+const WEB_APP_SCHEMA = buildWebApplicationSchema({
+  name: 'UFO FPS Test',
+  url: CANONICAL,
+  description: META_DESC,
+})
 
 const FAQ_ITEMS = [
   {
@@ -102,6 +119,7 @@ const STEP_NUM: CSSProperties = {
 export default function UFOTestPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(WEB_APP_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(BREADCRUMB_SCHEMA) }} />
 

@@ -1,0 +1,23 @@
+# FPS Test
+
+> Free browser-based FPS and gaming performance tests by Abdul Shakoor. No download, no signup.
+
+## Tools
+- [FPS Test](https://fpstest.pro/tools/fps-test): Online FPS tester and benchmark that measures average FPS, 1% low, frame time and stability in your browser.
+- [UFO FPS Test](https://fpstest.pro/tools/ufo-test): Watch objects move at 30, 60, 120 and 144 FPS to see the smoothness difference and detect your real refresh rate.
+- [FPS Comparison](https://fpstest.pro/tools/frame-comparison): Compare any two frame rates side by side in real time.
+- [FPS Reaction Test](https://fpstest.pro/tools/fps-reaction-test): Measure your gaming reaction time in milliseconds across five rounds.
+- [Monitor Hz Detector](https://fpstest.pro/tools/hz-detector): Detect your real monitor refresh rate in seconds, in any browser.
+- [Input Lag Test](https://fpstest.pro/tools/input-lag-test): Measure your browser response latency in milliseconds.
+
+## Guides
+- [What Is a Good FPS for Gaming?](https://fpstest.pro/blog/what-is-a-good-fps-for-gaming): 60 FPS is the smooth baseline and 144 FPS the competitive sweet spot, with what each frame rate feels like.
+- [What Is 1% Low FPS and Why It Matters](https://fpstest.pro/blog/1-percent-low-fps): 1% low FPS averages your slowest frames and predicts stutter better than average FPS.
+- [How to Increase FPS in Minecraft](https://fpstest.pro/blog/how-to-increase-fps-in-minecraft): Boost Minecraft frame rate with the best video settings, Sodium or Optifine, allocated RAM and driver fixes.
+- [How to Increase FPS in Fortnite](https://fpstest.pro/blog/how-to-increase-fps-in-fortnite): Boost Fortnite FPS with the best video settings, Performance Mode and driver fixes.
+- [What Is a Good FPS for Valorant?](https://fpstest.pro/blog/good-fps-for-valorant): Aim for 144+ FPS in Valorant, with target frame rates and the best settings for crisp aim.
+- [UFO FPS Test: What It Is and How to Use It](https://fpstest.pro/blog/ufo-fps-test): The UFO FPS test shows moving objects at 30, 60, 120 and 144 FPS so you can see how smooth your monitor really is.
+
+## About
+- [About](https://fpstest.pro/about)
+- [Contact](https://fpstest.pro/contact)

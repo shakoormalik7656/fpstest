@@ -3,20 +3,37 @@ import type { CSSProperties } from 'react'
 import Link from 'next/link'
 import HzDetector from '@/components/tools/HzDetector'
 import RelatedTools from '@/components/ui/RelatedTools'
+import { buildWebApplicationSchema } from '@/lib/schema'
+
+const META_TITLE = 'Refresh Rate Test: Check Your Monitor Hz Online'
+const META_DESC =
+  'Free refresh rate test and monitor Hz test. Detect your real screen refresh rate (60, 120, 144, 240, 360Hz) in seconds. Works in any browser, no download needed.'
+const CANONICAL = 'https://fpstest.pro/tools/hz-detector'
 
 export const metadata: Metadata = {
-  title: 'Refresh Rate Test — Check Your Monitor Hz Online (Free)',
-  description:
-    'Free refresh rate test and monitor Hz test. Detect your real screen refresh rate (60, 120, 144, 240, 360Hz) in seconds. Works in any browser, no download needed.',
-  alternates: { canonical: 'https://fpstest.pro/tools/hz-detector' },
+  title: META_TITLE,
+  description: META_DESC,
+  alternates: { canonical: CANONICAL },
   openGraph: {
-    title: 'Refresh Rate Test — Check Your Monitor Hz Online (Free)',
-    description:
-      'Free refresh rate test and monitor Hz test. Detect your real screen refresh rate (60, 120, 144, 240, 360Hz) in seconds. Works in any browser, no download needed.',
-    url: 'https://fpstest.pro/tools/hz-detector',
+    title: META_TITLE,
+    description: META_DESC,
+    url: CANONICAL,
+    siteName: 'FPS Test',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'FPS Test - Free Online FPS Tester' }],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: META_TITLE,
+    description: META_DESC,
+    images: ['/og-image.png'],
+  },
 }
+
+const WEB_APP_SCHEMA = buildWebApplicationSchema({
+  name: 'Monitor Refresh Rate Test',
+  url: CANONICAL,
+  description: META_DESC,
+})
 
 const FAQ_ITEMS = [
   {
@@ -100,6 +117,7 @@ const STEP_NUM: CSSProperties = {
 export default function HzDetectorPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(WEB_APP_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(BREADCRUMB_SCHEMA) }} />
 

@@ -2,20 +2,37 @@ import type { Metadata } from 'next'
 import type { CSSProperties } from 'react'
 import FPSReactionTest from '@/components/tools/FPSReactionTest'
 import RelatedTools from '@/components/ui/RelatedTools'
+import { buildWebApplicationSchema } from '@/lib/schema'
+
+const META_TITLE = 'FPS Reaction Test: How Fast Are Your Reflexes?'
+const META_DESC =
+  'Free FPS reaction test. Measure your gaming reaction time in milliseconds. See if your reflexes are fast enough for competitive FPS games.'
+const CANONICAL = 'https://fpstest.pro/tools/fps-reaction-test'
 
 export const metadata: Metadata = {
-  title: 'FPS Reaction Test - How Fast Are Your Gaming Reflexes?',
-  description:
-    'Free FPS reaction test. Measure your gaming reaction time in milliseconds. See if your reflexes are fast enough for competitive FPS games.',
-  alternates: { canonical: 'https://fpstest.pro/tools/fps-reaction-test' },
+  title: META_TITLE,
+  description: META_DESC,
+  alternates: { canonical: CANONICAL },
   openGraph: {
-    title: 'FPS Reaction Test — How Fast Are Your Gaming Reflexes?',
-    description:
-      'Free FPS reaction test. Measure your gaming reaction time in milliseconds. See if your reflexes are fast enough for competitive FPS games.',
-    url: 'https://fpstest.pro/tools/fps-reaction-test',
+    title: META_TITLE,
+    description: META_DESC,
+    url: CANONICAL,
+    siteName: 'FPS Test',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'FPS Test - Free Online FPS Tester' }],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: META_TITLE,
+    description: META_DESC,
+    images: ['/og-image.png'],
+  },
 }
+
+const WEB_APP_SCHEMA = buildWebApplicationSchema({
+  name: 'FPS Reaction Test',
+  url: CANONICAL,
+  description: META_DESC,
+})
 
 const FAQ_ITEMS = [
   {
@@ -83,6 +100,7 @@ const STEP_NUM: CSSProperties = {
 export default function FPSReactionTestPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(WEB_APP_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(BREADCRUMB_SCHEMA) }} />
 

@@ -27,8 +27,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: post.metaDescription,
       url: `https://fpstest.pro/blog/${post.slug}`,
       type: 'article',
+      siteName: 'FPS Test',
       publishedTime: post.publishedAt,
       modifiedTime: post.lastModified,
+      authors: ['Abdul Shakoor'],
       images: [
         {
           url: `https://fpstest.pro${post.heroImage}`,
@@ -37,6 +39,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           alt: post.heroAlt,
         },
       ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: post.metaTitle,
+      description: post.metaDescription,
+      images: [`https://fpstest.pro${post.heroImage}`],
     },
   }
 }

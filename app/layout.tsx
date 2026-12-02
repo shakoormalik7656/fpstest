@@ -4,6 +4,7 @@ import './globals.css'
 import Header from '@/components/ui/Header'
 import Footer from '@/components/ui/Footer'
 import ConsentManager from '@/components/ui/ConsentManager'
+import { SITE_GRAPH } from '@/lib/schema'
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
   description:
     'Free browser-based FPS and gaming performance tests. No download, no signup. Test your frame rate, monitor Hz, input lag, and more instantly.',
   keywords: ['fps test', 'fps meter', 'frame rate test', 'monitor hz test', 'gaming performance'],
-  authors: [{ name: 'FPS Test' }],
+  authors: [{ name: 'Abdul Shakoor', url: 'https://fpstest.pro/about' }],
   creator: 'FPS Test',
   verification: {
     google: 'V5n9v8b_RUGdY7hpCNKVXt6s4oWPRuVxyP8mnAk6O2M',
@@ -104,6 +105,10 @@ export default function RootLayout({
         className="min-h-screen flex flex-col antialiased"
         style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_GRAPH) }}
+        />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

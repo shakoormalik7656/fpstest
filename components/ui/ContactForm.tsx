@@ -162,7 +162,7 @@ export default function ContactForm() {
       setFormState('success')
     } catch {
       setFormState('error')
-      setErrorMsg('Something went wrong. Please try again or email us directly at contact@fpstest.pro')
+      setErrorMsg('Something went wrong. Please try again or email us directly at hello@fpstest.pro')
     }
   }
 
@@ -411,10 +411,10 @@ export default function ContactForm() {
                 note="For direct contact and bug reports"
               >
                 <a
-                  href="mailto:contact@toolsbracker.com"
+                  href="mailto:hello@fpstest.pro"
                   style={{ color: 'var(--accent)', fontWeight: 600, fontSize: '0.875rem', textDecoration: 'none', display: 'block' }}
                 >
-                  contact@toolsbracker.com
+                  hello@fpstest.pro
                 </a>
               </InfoCard>
 

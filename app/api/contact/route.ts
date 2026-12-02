@@ -56,6 +56,7 @@ export async function POST(req: Request) {
 
     await resend.emails.send({
       from: 'FPS Test Contact <contact@fpstest.pro>',
+      // TODO: switch to hello@fpstest.pro once forwarding is live
       to: 'contact@toolsbracker.com',
       replyTo: email,
       subject: `[FPS Test Contact] ${subject}`,

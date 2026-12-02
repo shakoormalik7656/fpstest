@@ -6,6 +6,10 @@ export const SITE_CONFIG = {
   description: 'Free FPS & Gaming Performance Tests — no download, no signup.',
   twitterHandle: '@fpstestpro',
   ogImage: 'https://fpstest.pro/og-image.png',
+  email: 'hello@fpstest.pro',
+  // FPS Test Chrome extension on the Web Store. Change the ID here if it ever moves.
+  chromeExtensionUrl:
+    'https://chromewebstore.google.com/detail/cddobdpopdcfekelmgjnbdegmgkbfonn',
 } as const
 
 export const TOOLS: Tool[] = [

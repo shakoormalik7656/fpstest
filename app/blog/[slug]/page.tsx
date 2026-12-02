@@ -2,9 +2,11 @@ import type { Metadata } from 'next'
 import type { CSSProperties } from 'react'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
+import Link from 'next/link'
 import FAQAccordion from '@/components/ui/FAQAccordion'
 import RelatedTools from '@/components/ui/RelatedTools'
 import { getBlogPost, BLOG_POSTS } from '@/lib/blog-posts/index'
+import { ARTICLE_AUTHOR, ORGANIZATION_ID } from '@/lib/schema'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -95,9 +97,15 @@ export default async function BlogPostPage({ params }: Props) {
     image: `https://fpstest.pro${post.heroImage}`,
     datePublished: post.publishedAt,
     dateModified: post.lastModified,
-    author: { '@type': 'Organization', name: 'FPS Test', url: 'https://fpstest.pro' },
-    publisher: { '@type': 'Organization', name: 'FPS Test', url: 'https://fpstest.pro' },
+    author: ARTICLE_AUTHOR,
+    publisher: { '@id': ORGANIZATION_ID },
   }
+
+  const formattedModified = new Date(post.lastModified).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  })
 
   return (
     <>
@@ -151,6 +159,13 @@ export default async function BlogPostPage({ params }: Props) {
           >
             {post.title}
           </h1>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.8125rem', margin: '0 0 2rem' }}>
+            By{' '}
+            <Link href="/about" style={{ color: 'var(--accent)', textDecoration: 'none' }}>
+              Abdul Shakoor
+            </Link>
+            {' '}· Updated {formattedModified}
+          </p>
           <p
             style={{
               color: 'var(--text-secondary)',

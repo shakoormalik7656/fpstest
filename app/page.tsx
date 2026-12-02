@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Shield, UserX, Globe, Gauge, Monitor, BarChart2, Zap, Tv, MousePointer } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import FPSMeter from '@/components/tools/FPSMeter'
+import ToolStage from '@/components/ui/ToolStage'
 import FPSGraph from '@/components/ui/FPSGraph'
 import FAQAccordion from '@/components/ui/FAQAccordion'
 import { TOOLS } from '@/lib/constants'
@@ -242,12 +243,16 @@ export default function HomePage() {
 
         {/* ── S2: TOOL EMBED ────────────────────────────────── */}
         <section className="section-pad" style={{ backgroundColor: 'var(--bg-secondary)' }}>
-          <div style={WRAP}>
+          <div style={{ ...WRAP, marginBottom: '1rem' }}>
             <h2 style={H2_S}>Free FPS Tester - Live Results</h2>
+          </div>
+          <ToolStage fullscreen>
             <div style={{ ...CARD, overflow: 'hidden' }}>
               <FPSMeter />
             </div>
-            <p style={{ ...BODY_S, maxWidth: '680px', marginTop: '1.25rem', fontSize: '0.875rem' }}>
+          </ToolStage>
+          <div style={{ ...WRAP, marginTop: '1.25rem' }}>
+            <p style={{ ...BODY_S, maxWidth: '680px', fontSize: '0.875rem' }}>
               This fps test uses requestAnimationFrame to measure your actual browser rendering speed. Results update in real time and include average fps, 1% low, worst frame, minimum fps, maximum fps, frame time in milliseconds, jitter, and a stability percentage. The full test runs for 10 seconds and gives you a final performance score. Because browsers sync rendering to your screen, the result is capped at your display&apos;s refresh rate. Want the deep version with every metric explained? Open the full <Link href="/tools/fps-test" style={{ color: 'var(--accent)' }}>FPS tester and benchmark</Link>.
             </p>
           </div>

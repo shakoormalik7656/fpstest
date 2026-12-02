@@ -67,7 +67,7 @@ const post: BlogPost = {
     {
       heading: 'Your Monitor Sets the Ceiling',
       content:
-        'A good FPS is only useful if your monitor can display it. Frame rate is how many frames your GPU produces, and refresh rate (Hz) is how many your monitor can show each second. A 60Hz monitor displays at most 60 of them, so 200 FPS on a 60Hz screen mostly goes to waste. Match your FPS target to your refresh rate: aim for around 60 FPS on a 60Hz panel, 144 FPS on a 144Hz panel, and so on. If you are not sure what your screen runs at, the monitor Hz detector on this site measures it in a few seconds.',
+        'A good FPS is only useful if your monitor can display it. Frame rate is how many frames your GPU produces, and refresh rate (Hz) is how many your monitor can show each second. A 60Hz monitor displays at most 60 of them, so 200 FPS on a 60Hz screen mostly goes to waste. Match your FPS target to your refresh rate: aim for around 60 FPS on a 60Hz panel, 144 FPS on a 144Hz panel, and so on. If you are not sure what your screen runs at, the [monitor Hz detector](/tools/hz-detector) on this site measures it in a few seconds.',
     },
     {
       heading: 'Average FPS Is Not the Whole Story',
@@ -77,7 +77,7 @@ const post: BlogPost = {
     {
       heading: 'How to Check Your FPS',
       content:
-        'You can check your frame rate in seconds without installing anything. Run the free FPS test on this site to measure your browser frame rate, 1% low, frame time, jitter, and a performance score. For in-game FPS, most titles have a built-in counter: enable the Steam overlay with Shift+Tab, type /fps in the Valorant console, or turn on Show FPS in Fortnite video settings. Tools like [MSI Afterburner](https://www.msi.com/Landing/afterburner/graphics-cards) and the Windows Xbox Game Bar (Win+G) also overlay FPS on any game. Test, compare against the targets above, then tweak your settings to close the gap.',
+        'You can check your frame rate in seconds without installing anything. Run the free [FPS test](/tools/fps-test) on this site to measure your browser frame rate, 1% low, frame time, jitter, and a performance score. For in-game FPS, most titles have a built-in counter: enable the Steam overlay with Shift+Tab, type /fps in the Valorant console, or turn on Show FPS in Fortnite video settings. Tools like [MSI Afterburner](https://www.msi.com/Landing/afterburner/graphics-cards) and the Windows Xbox Game Bar (Win+G) also overlay FPS on any game. Test, compare against the targets above, then tweak your settings to close the gap.',
       image: {
         src: '/images/blog/fps-test-tool.webp',
         alt: 'Free online FPS tester and benchmark tool measuring frame rate in the browser',

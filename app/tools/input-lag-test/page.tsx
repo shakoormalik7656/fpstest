@@ -4,6 +4,7 @@ import Link from 'next/link'
 import InputLagTest from '@/components/tools/InputLagTest'
 import RelatedTools from '@/components/ui/RelatedTools'
 import QuickAnswer from '@/components/ui/QuickAnswer'
+import ToolStage from '@/components/ui/ToolStage'
 import { buildWebApplicationSchema, buildHowToSchema } from '@/lib/schema'
 
 const HOW_TO_STEPS = [
@@ -140,26 +141,24 @@ export default function InputLagTestPage() {
       <div style={{ backgroundColor: 'var(--bg-primary)' }}>
 
         {/* Hero + tool */}
-        <section style={{ borderBottom: '1px solid var(--border-color)', padding: '2.5rem 0 0' }}>
-          <div style={WRAP}>
-            <h1 style={{ color: 'var(--text-primary)', fontSize: 'clamp(1.5rem, 4vw, 2.25rem)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.2, margin: '0 0 0.625rem' }}>
+        <section style={{ borderBottom: '1px solid var(--border-color)', padding: '1.5rem 0 2rem' }}>
+          <div style={{ ...WRAP, marginBottom: '1.25rem' }}>
+            <h1 style={{ color: 'var(--text-primary)', fontSize: 'clamp(1.5rem, 4vw, 2.25rem)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.2, margin: '0 0 0.5rem' }}>
               Input Lag Test
             </h1>
-            <p style={{ ...BODY, fontSize: '1rem', marginBottom: '2rem' }}>
-              Measure how quickly your browser schedules a new frame after your click, in milliseconds. This is one component of input lag, not your total system latency. Click the target, get your results. No download needed.
+            <p style={{ ...BODY, fontSize: '1rem', margin: 0 }}>
+              Measure how fast your browser draws a new frame after your click, in milliseconds. Click the target to get your result.
             </p>
-            <div style={{ marginBottom: '2rem' }}>
-              <QuickAnswer>
-                This input lag test measures the delay between your click and the next frame your browser draws, in milliseconds. It is one slice of total system latency, not the whole chain. Results up to one frame time (16.7 ms at 60Hz, 6.9 ms at 144Hz) are completely normal.
-              </QuickAnswer>
-            </div>
           </div>
-          <div style={{ backgroundColor: 'var(--bg-secondary)' }}>
-            <div style={{ maxWidth: '860px', margin: '0 auto', padding: '0 1.25rem 2.5rem' }}>
-              <div style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '0.75rem', overflow: 'hidden' }}>
-                <InputLagTest />
-              </div>
+          <ToolStage>
+            <div style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '0.75rem', overflow: 'hidden' }}>
+              <InputLagTest />
             </div>
+          </ToolStage>
+          <div style={{ ...WRAP, marginTop: '1.5rem' }}>
+            <QuickAnswer>
+              This input lag test measures the delay between your click and the next frame your browser draws, in milliseconds. It is one slice of total system latency, not the whole chain. Results up to one frame time (16.7 ms at 60Hz, 6.9 ms at 144Hz) are completely normal.
+            </QuickAnswer>
           </div>
         </section>
 

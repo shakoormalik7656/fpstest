@@ -4,6 +4,7 @@ import Link from 'next/link'
 import UFOTest from '@/components/tools/UFOTest'
 import RelatedTools from '@/components/ui/RelatedTools'
 import QuickAnswer from '@/components/ui/QuickAnswer'
+import ToolStage from '@/components/ui/ToolStage'
 import { buildWebApplicationSchema, buildHowToSchema } from '@/lib/schema'
 
 const HOW_TO_STEPS = [
@@ -140,26 +141,24 @@ export default function UFOTestPage() {
       <div style={{ backgroundColor: 'var(--bg-primary)' }}>
 
         {/* Hero + tool */}
-        <section style={{ borderBottom: '1px solid var(--border-color)', padding: '2.5rem 0 0' }}>
-          <div style={WRAP}>
-            <h1 style={{ color: 'var(--text-primary)', fontSize: 'clamp(1.5rem, 4vw, 2.25rem)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.2, margin: '0 0 0.625rem' }}>
+        <section style={{ borderBottom: '1px solid var(--border-color)', padding: '1.5rem 0 2rem' }}>
+          <div style={{ ...WRAP, marginBottom: '1.25rem' }}>
+            <h1 style={{ color: 'var(--text-primary)', fontSize: 'clamp(1.5rem, 4vw, 2.25rem)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.2, margin: '0 0 0.5rem' }}>
               UFO FPS Test — See 30, 60, 120 and 144 FPS
             </h1>
-            <p style={{ ...BODY, fontSize: '1rem', marginBottom: '1.5rem' }}>
-              Watch objects move at 30, 60, 120, and 144 FPS simultaneously. See exactly how much smoother high frame rates look in real time.
+            <p style={{ ...BODY, fontSize: '1rem', margin: 0 }}>
+              Watch objects move at 30, 60, 120 and 144 FPS at once and see how much smoother high frame rates really look.
             </p>
-            <div style={{ marginBottom: '2rem' }}>
-              <QuickAnswer>
-                A UFO FPS test animates objects at 30, 60, 120, and 144 FPS at the same time so you can see how much smoother high frame rates look. It also detects your real refresh rate and reveals ghosting, so you can tell whether your monitor shows every frame your GPU sends.
-              </QuickAnswer>
-            </div>
           </div>
-          <div style={{ backgroundColor: 'var(--bg-secondary)' }}>
-            <div style={{ maxWidth: '860px', margin: '0 auto', padding: '0 1.25rem 2.5rem' }}>
-              <div style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '0.75rem', overflow: 'hidden' }}>
-                <UFOTest />
-              </div>
+          <ToolStage fullscreen>
+            <div style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '0.75rem', overflow: 'hidden' }}>
+              <UFOTest />
             </div>
+          </ToolStage>
+          <div style={{ ...WRAP, marginTop: '1.5rem' }}>
+            <QuickAnswer>
+              A UFO FPS test animates objects at 30, 60, 120, and 144 FPS at the same time so you can see how much smoother high frame rates look. It also detects your real refresh rate and reveals ghosting, so you can tell whether your monitor shows every frame your GPU sends.
+            </QuickAnswer>
           </div>
         </section>
 

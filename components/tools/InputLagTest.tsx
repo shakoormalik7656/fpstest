@@ -69,7 +69,7 @@ export default function InputLagTest() {
 
       {gameState === 'idle' && (
         <div style={{ textAlign: 'center', maxWidth: '480px' }}>
-          <h2 style={{ color: 'var(--text-primary)', fontSize: '1.5rem', fontWeight: 700, marginBottom: '0.75rem' }}>Input Lag Test</h2>
+          <p style={{ color: 'var(--text-primary)', fontSize: '1.5rem', fontWeight: 700, marginBottom: '0.75rem' }}>Input Lag Test</p>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.9375rem', lineHeight: 1.65, marginBottom: '2rem' }}>
             Click the target {ROUNDS} times. We measure the delay between your click event and the next frame your browser schedules. This reflects browser frame scheduling only, not your total hardware input lag, and the result depends on your display&apos;s refresh rate.
           </p>
@@ -78,14 +78,14 @@ export default function InputLagTest() {
       )}
 
       {gameState === 'running' && (
-        <div style={{ textAlign: 'center', width: '100%', maxWidth: '480px' }}>
+        <div style={{ textAlign: 'center', width: '100%', maxWidth: '640px' }}>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.8125rem', marginBottom: '1.25rem' }}>
             Round {round} of {ROUNDS} — click the target below
           </p>
           <div
             onPointerDown={handlePointerDown}
             style={{
-              width: '160px', height: '160px', borderRadius: '50%',
+              width: 'clamp(220px, 45vw, 360px)', height: 'clamp(220px, 45vw, 360px)', borderRadius: '50%',
               backgroundColor: active ? '#00ff88' : 'var(--bg-secondary)',
               border: `3px solid ${active ? '#00ff88' : 'var(--border-color)'}`,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -95,7 +95,7 @@ export default function InputLagTest() {
               userSelect: 'none',
             }}
           >
-            <span style={{ color: active ? '#0a0a0a' : 'var(--text-muted)', fontWeight: 700, fontSize: '0.9rem' }}>
+            <span style={{ color: active ? '#0a0a0a' : 'var(--text-muted)', fontWeight: 700, fontSize: '1.125rem' }}>
               {active ? 'CLICKED' : 'CLICK ME'}
             </span>
           </div>

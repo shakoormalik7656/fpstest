@@ -14,8 +14,9 @@ const TRACKS: TrackDef[] = [
   { label: '144 FPS', fps: 144 },
 ]
 
-const BALL_SIZE   = 20
+const BALL_SIZE   = 28
 const TRACK_W_PCT = 0.92
+const TRACK_H     = 56
 const STD_RATES   = [50, 60, 75, 90, 100, 120, 144, 165, 200, 240, 280, 360, 480]
 
 // Snap a measured Hz value to the closest standard refresh rate when it is within ~6%.
@@ -153,7 +154,7 @@ export default function UFOTest() {
               {track.label}
             </p>
             <div style={{
-              position: 'relative', height: '36px',
+              position: 'relative', height: `${TRACK_H}px`,
               backgroundColor: 'var(--bg-secondary)',
               borderRadius: '0.375rem',
               overflow: 'hidden',

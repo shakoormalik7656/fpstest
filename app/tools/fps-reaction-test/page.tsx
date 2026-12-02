@@ -4,6 +4,7 @@ import Link from 'next/link'
 import FPSReactionTest from '@/components/tools/FPSReactionTest'
 import RelatedTools from '@/components/ui/RelatedTools'
 import QuickAnswer from '@/components/ui/QuickAnswer'
+import ToolStage from '@/components/ui/ToolStage'
 import { buildWebApplicationSchema, buildHowToSchema } from '@/lib/schema'
 
 const HOW_TO_STEPS = [
@@ -161,26 +162,24 @@ export default function FPSReactionTestPage() {
       <div style={{ backgroundColor: 'var(--bg-primary)' }}>
 
         {/* Hero + tool */}
-        <section style={{ borderBottom: '1px solid var(--border-color)', padding: '2.5rem 0 0' }}>
-          <div style={WRAP}>
-            <h1 style={{ color: 'var(--text-primary)', fontSize: 'clamp(1.5rem, 4vw, 2.25rem)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.2, margin: '0 0 0.625rem' }}>
+        <section style={{ borderBottom: '1px solid var(--border-color)', padding: '1.5rem 0 2rem' }}>
+          <div style={{ ...WRAP, marginBottom: '1.25rem' }}>
+            <h1 style={{ color: 'var(--text-primary)', fontSize: 'clamp(1.5rem, 4vw, 2.25rem)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.2, margin: '0 0 0.5rem' }}>
               FPS Reaction Test
             </h1>
-            <p style={{ ...BODY, fontSize: '1rem', marginBottom: '1.5rem' }}>
+            <p style={{ ...BODY, fontSize: '1rem', margin: 0 }}>
               Test your gaming reflexes. Click when the screen turns green. Five rounds, average result in milliseconds.
             </p>
-            <div style={{ marginBottom: '2rem' }}>
-              <QuickAnswer>
-                How fast are your reflexes? This FPS reaction test measures your visual reaction time in milliseconds across five rounds. Click the moment the screen turns green, and you get an average score. Most people land around 250 ms, competitive gamers under 200 ms, and pros under 180 ms.
-              </QuickAnswer>
-            </div>
           </div>
-          <div style={{ backgroundColor: 'var(--bg-secondary)' }}>
-            <div style={{ maxWidth: '860px', margin: '0 auto', padding: '0 1.25rem 2.5rem' }}>
-              <div style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '0.75rem', overflow: 'hidden' }}>
-                <FPSReactionTest />
-              </div>
+          <ToolStage>
+            <div style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '0.75rem', overflow: 'hidden' }}>
+              <FPSReactionTest />
             </div>
+          </ToolStage>
+          <div style={{ ...WRAP, marginTop: '1.5rem' }}>
+            <QuickAnswer>
+              How fast are your reflexes? This FPS reaction test measures your visual reaction time in milliseconds across five rounds. Click the moment the screen turns green, and you get an average score. Most people land around 250 ms, competitive gamers under 200 ms, and pros under 180 ms.
+            </QuickAnswer>
           </div>
         </section>
 

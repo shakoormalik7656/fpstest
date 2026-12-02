@@ -72,7 +72,7 @@ const post: BlogPost = {
     {
       heading: 'How to Test Your 1% Low FPS',
       content:
-        'You do not need heavy software to see your lows. The free FPS test on this site records every frame in your browser and reports your average FPS, 1% low, 0.1% low, frame time, jitter, and a performance score, all in about ten seconds with no download. For in-game measurement, tools like [CapFrameX](https://www.capframex.com), [MSI Afterburner](https://www.msi.com/Landing/afterburner/graphics-cards) with RivaTuner, or the built-in benchmarks in many games will report 1% and 0.1% lows over a longer session. Whichever you use, the goal is the same: get your 1% low as close to your average as possible.',
+        'You do not need heavy software to see your lows. The free [FPS test](/tools/fps-test) on this site records every frame in your browser and reports your average FPS, 1% low, 0.1% low, frame time, jitter, and a performance score, all in about ten seconds with no download. For in-game measurement, tools like [CapFrameX](https://www.capframex.com), [MSI Afterburner](https://www.msi.com/Landing/afterburner/graphics-cards) with RivaTuner, or the built-in benchmarks in many games will report 1% and 0.1% lows over a longer session. Whichever you use, the goal is the same: get your 1% low as close to your average as possible.',
     },
   ],
   faqs: [

@@ -94,7 +94,7 @@ export default function HzDetector() {
 
       {gameState === 'idle' && (
         <div style={{ textAlign: 'center', maxWidth: '480px' }}>
-          <h2 style={{ color: 'var(--text-primary)', fontSize: '1.5rem', fontWeight: 700, marginBottom: '0.75rem' }}>Refresh Rate Test</h2>
+          <p style={{ color: 'var(--text-primary)', fontSize: '1.5rem', fontWeight: 700, marginBottom: '0.75rem' }}>Refresh Rate Test</p>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.9375rem', lineHeight: 1.65, marginBottom: '2rem' }}>
             Counts the frames your browser renders over 3 seconds using requestAnimationFrame. Because browsers sync rendering to your screen, this normally matches your display&apos;s refresh rate. No software needed.
           </p>

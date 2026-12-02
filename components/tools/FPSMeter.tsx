@@ -322,9 +322,9 @@ export default function FPSMeter() {
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1rem', color: 'var(--accent)' }}>
             <Target size={48} strokeWidth={1.5} />
           </div>
-          <h2 style={{ color: 'var(--text-primary)', fontSize: '1.5rem', fontWeight: 700, margin: '0 0 0.75rem' }}>
+          <p style={{ color: 'var(--text-primary)', fontSize: '1.5rem', fontWeight: 700, margin: '0 0 0.75rem' }}>
             FPS Meter
-          </h2>
+          </p>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.9375rem', lineHeight: 1.65, marginBottom: '2rem' }}>
             Measures your actual browser frame rate using requestAnimationFrame.
             The test runs for 10 seconds and reports average FPS, 1% low, worst frame,
@@ -350,7 +350,7 @@ export default function FPSMeter() {
 
       {/* RUNNING */}
       {gameState === 'running' && (
-        <div style={{ width: '100%', maxWidth: '640px' }}>
+        <div style={{ width: '100%', maxWidth: '1100px' }}>
           <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '0.5rem' }}>
               Current FPS
@@ -370,7 +370,7 @@ export default function FPSMeter() {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '0.625rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '0.625rem' }}>
             {runningCards.map(({ label, value }) => (
               <div key={label} style={CARD_STYLE}>
                 <p style={LABEL_STYLE}>{label}</p>
@@ -387,7 +387,7 @@ export default function FPSMeter() {
 
       {/* FINISHED */}
       {gameState === 'finished' && (
-        <div style={{ width: '100%', maxWidth: '640px' }}>
+        <div style={{ width: '100%', maxWidth: '1100px' }}>
           <div style={{ textAlign: 'center', marginBottom: '1.75rem' }}>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '0.5rem' }}>
               Your Average FPS
@@ -421,7 +421,7 @@ export default function FPSMeter() {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.625rem', marginBottom: '2rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '0.625rem', marginBottom: '2rem' }}>
             {finishedCards.map(({ label, value }) => (
               <div key={label} style={CARD_STYLE}>
                 <p style={LABEL_STYLE}>{label}</p>

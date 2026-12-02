@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import type { CSSProperties } from 'react'
-import Link from 'next/link'
 import FPSMeter from '@/components/tools/FPSMeter'
 import RelatedTools from '@/components/ui/RelatedTools'
 import QuickAnswer from '@/components/ui/QuickAnswer'
+import ToolStage from '@/components/ui/ToolStage'
 import { buildWebApplicationSchema } from '@/lib/schema'
 
 const META_TITLE = 'FPS Tester: Online FPS Benchmark with 1% Low'
@@ -135,26 +135,24 @@ export default function FPSTestPage() {
       <div style={{ backgroundColor: 'var(--bg-primary)' }}>
 
         {/* Hero + tool */}
-        <section style={{ borderBottom: '1px solid var(--border-color)', padding: '2.5rem 0 0' }}>
-          <div style={WRAP}>
-            <h1 style={{ color: 'var(--text-primary)', fontSize: 'clamp(1.5rem, 4vw, 2.25rem)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.2, margin: '0 0 0.625rem' }}>
+        <section style={{ borderBottom: '1px solid var(--border-color)', padding: '1.5rem 0 2rem' }}>
+          <div style={{ ...WRAP, marginBottom: '1.25rem' }}>
+            <h1 style={{ color: 'var(--text-primary)', fontSize: 'clamp(1.5rem, 4vw, 2.25rem)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.2, margin: '0 0 0.5rem' }}>
               FPS Tester &amp; Benchmark
             </h1>
-            <p style={{ ...BODY, fontSize: '1rem', marginBottom: '2rem' }}>
-              A full browser FPS benchmark. Measure average FPS plus the metrics that actually matter for smoothness: 1% low, worst frame, frame time, jitter, stability, and an overall performance score. No download needed. Just want the quick version? Run the <Link href="/" style={{ color: 'var(--accent)' }}>FPS test on our home page</Link>.
+            <p style={{ ...BODY, fontSize: '1rem', margin: 0 }}>
+              Benchmark your browser frame rate: average FPS, 1% low, worst frame, frame time, jitter and a stability score. No download.
             </p>
-            <div style={{ marginBottom: '2rem' }}>
-              <QuickAnswer>
-                What is an FPS test? An FPS test measures how many frames per second your browser renders, using requestAnimationFrame. This tool reports your average FPS, 1% low, frame time, and a stability score in about ten seconds. Your result is capped at your monitor&apos;s refresh rate, so 60Hz reads near 60.
-              </QuickAnswer>
-            </div>
           </div>
-          <div style={{ backgroundColor: 'var(--bg-secondary)' }}>
-            <div style={{ maxWidth: '860px', margin: '0 auto', padding: '0 1.25rem 2.5rem' }}>
-              <div style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '0.75rem', overflow: 'hidden' }}>
-                <FPSMeter />
-              </div>
+          <ToolStage fullscreen>
+            <div style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '0.75rem', overflow: 'hidden' }}>
+              <FPSMeter />
             </div>
+          </ToolStage>
+          <div style={{ ...WRAP, marginTop: '1.5rem' }}>
+            <QuickAnswer>
+              What is an FPS test? An FPS test measures how many frames per second your browser renders, using requestAnimationFrame. This tool reports your average FPS, 1% low, frame time, and a stability score in about ten seconds. Your result is capped at your monitor&apos;s refresh rate, so 60Hz reads near 60.
+            </QuickAnswer>
           </div>
         </section>
 

@@ -107,7 +107,7 @@ export default function FPSReactionTest() {
 
       {gameState === 'idle' && (
         <div style={{ textAlign: 'center', maxWidth: '480px' }}>
-          <h2 style={{ color: 'var(--text-primary)', fontSize: '1.5rem', fontWeight: 700, marginBottom: '0.75rem' }}>FPS Reaction Test</h2>
+          <p style={{ color: 'var(--text-primary)', fontSize: '1.5rem', fontWeight: 700, marginBottom: '0.75rem' }}>FPS Reaction Test</p>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.9375rem', lineHeight: 1.65, marginBottom: '2rem' }}>
             When the screen turns green, click as fast as you can. 5 rounds. We measure your average reaction time in milliseconds.
           </p>
@@ -119,7 +119,7 @@ export default function FPSReactionTest() {
         <div
           onPointerDown={handleClick}
           style={{
-            width: '100%', maxWidth: '500px', height: '260px',
+            width: '100%', maxWidth: '760px', height: 'clamp(260px, 42vw, 420px)',
             backgroundColor: tooEarly ? '#ff444433' : 'var(--bg-secondary)',
             border: `2px solid ${tooEarly ? '#ff4444' : 'var(--border-color)'}`,
             borderRadius: '1rem', display: 'flex', flexDirection: 'column',
@@ -152,7 +152,7 @@ export default function FPSReactionTest() {
         <div
           onPointerDown={handleClick}
           style={{
-            width: '100%', maxWidth: '500px', height: '260px',
+            width: '100%', maxWidth: '760px', height: 'clamp(260px, 42vw, 420px)',
             backgroundColor: '#00ff88',
             borderRadius: '1rem', display: 'flex', alignItems: 'center',
             justifyContent: 'center', cursor: 'pointer', userSelect: 'none',

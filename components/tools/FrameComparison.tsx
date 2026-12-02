@@ -71,7 +71,7 @@ function Panel({ fps, label, detectedHz }: PanelProps) {
       b.x += b.vx * dt
       b.y += b.vy * dt
 
-      const r = 12
+      const r = 18
       if (b.x - r <= 0 || b.x + r >= width)  b.vx *= -1
       if (b.y - r <= 0 || b.y + r >= height) b.vy *= -1
       b.x = Math.max(r, Math.min(width - r, b.x))
@@ -96,17 +96,17 @@ function Panel({ fps, label, detectedHz }: PanelProps) {
   const capped = detectedHz !== null && fps > detectedHz
 
   return (
-    <div style={{ flex: 1 }}>
+    <div style={{ minWidth: 0 }}>
       <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem', textAlign: 'center', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
         {label}
       </p>
-      <div style={{ color: 'var(--accent)', fontSize: '2rem', fontWeight: 800, textAlign: 'center', lineHeight: 1, marginBottom: '0.75rem', fontFamily: 'var(--font-space-grotesk, monospace)' }}>
+      <div style={{ color: 'var(--accent)', fontSize: 'clamp(2rem, 4vw, 2.75rem)', fontWeight: 800, textAlign: 'center', lineHeight: 1, marginBottom: '0.75rem', fontFamily: 'var(--font-space-grotesk, monospace)' }}>
         {fps} FPS
       </div>
       <canvas
         ref={canvasRef}
-        width={260}
-        height={180}
+        width={600}
+        height={380}
         style={{ width: '100%', height: 'auto', borderRadius: '0.5rem', border: '1px solid var(--border-color)', display: 'block' }}
       />
       <p style={{
@@ -173,14 +173,14 @@ export default function FrameComparison() {
         </p>
       </div>
 
-      <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
-        <div style={{ flex: 1, minWidth: '140px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '1.5rem', marginBottom: '1.5rem' }}>
+        <div style={{ minWidth: 0 }}>
           <label style={{ color: 'var(--text-muted)', fontSize: '0.75rem', display: 'block', marginBottom: '0.375rem' }}>Left Panel</label>
           <select style={SEL} value={leftFps} onChange={e => setLeftFps(Number(e.target.value))}>
             {FPS_OPTIONS.map(f => <option key={f} value={f}>{f} FPS</option>)}
           </select>
         </div>
-        <div style={{ flex: 1, minWidth: '140px' }}>
+        <div style={{ minWidth: 0 }}>
           <label style={{ color: 'var(--text-muted)', fontSize: '0.75rem', display: 'block', marginBottom: '0.375rem' }}>Right Panel</label>
           <select style={SEL} value={rightFps} onChange={e => setRightFps(Number(e.target.value))}>
             {FPS_OPTIONS.map(f => <option key={f} value={f}>{f} FPS</option>)}
@@ -188,7 +188,7 @@ export default function FrameComparison() {
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', marginBottom: '1rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '1.5rem', marginBottom: '1rem' }}>
         <Panel fps={leftFps}  label="Left"  detectedHz={detectedHz} />
         <Panel fps={rightFps} label="Right" detectedHz={detectedHz} />
       </div>

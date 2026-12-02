@@ -4,6 +4,7 @@ import Link from 'next/link'
 import HzDetector from '@/components/tools/HzDetector'
 import RelatedTools from '@/components/ui/RelatedTools'
 import QuickAnswer from '@/components/ui/QuickAnswer'
+import ToolStage from '@/components/ui/ToolStage'
 import { buildWebApplicationSchema, buildHowToSchema } from '@/lib/schema'
 
 const HOW_TO_STEPS = [
@@ -138,26 +139,24 @@ export default function HzDetectorPage() {
       <div style={{ backgroundColor: 'var(--bg-primary)' }}>
 
         {/* Hero + tool */}
-        <section style={{ borderBottom: '1px solid var(--border-color)', padding: '2.5rem 0 0' }}>
-          <div style={WRAP}>
-            <h1 style={{ color: 'var(--text-primary)', fontSize: 'clamp(1.5rem, 4vw, 2.25rem)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.2, margin: '0 0 0.625rem' }}>
+        <section style={{ borderBottom: '1px solid var(--border-color)', padding: '1.5rem 0 2rem' }}>
+          <div style={{ ...WRAP, marginBottom: '1.25rem' }}>
+            <h1 style={{ color: 'var(--text-primary)', fontSize: 'clamp(1.5rem, 4vw, 2.25rem)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.2, margin: '0 0 0.5rem' }}>
               Refresh Rate Test (Monitor Hz Test)
             </h1>
-            <p style={{ ...BODY, fontSize: '1rem', marginBottom: '2rem' }}>
-              Run a free refresh rate test to detect your monitor Hz in 3 seconds. This online Hz test counts the frames your browser renders, which normally matches your screen&apos;s refresh rate, and works on any monitor, laptop, or phone. No software, no download.
+            <p style={{ ...BODY, fontSize: '1rem', margin: 0 }}>
+              Detect your monitor Hz in 3 seconds. Works on any monitor, laptop or phone. No software, no download.
             </p>
-            <div style={{ marginBottom: '2rem' }}>
-              <QuickAnswer>
-                How do I check my monitor refresh rate? This refresh rate test counts the frames your browser renders over a few seconds and matches them to a standard Hz value. It works on any monitor, laptop, or phone, with no download, and shows both the raw reading and the matched rate.
-              </QuickAnswer>
-            </div>
           </div>
-          <div style={{ backgroundColor: 'var(--bg-secondary)' }}>
-            <div style={{ maxWidth: '860px', margin: '0 auto', padding: '0 1.25rem 2.5rem' }}>
-              <div style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '0.75rem', overflow: 'hidden' }}>
-                <HzDetector />
-              </div>
+          <ToolStage>
+            <div style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '0.75rem', overflow: 'hidden' }}>
+              <HzDetector />
             </div>
+          </ToolStage>
+          <div style={{ ...WRAP, marginTop: '1.5rem' }}>
+            <QuickAnswer>
+              How do I check my monitor refresh rate? This refresh rate test counts the frames your browser renders over a few seconds and matches them to a standard Hz value. It works on any monitor, laptop, or phone, with no download, and shows both the raw reading and the matched rate.
+            </QuickAnswer>
           </div>
         </section>
 

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import FrameComparison from '@/components/tools/FrameComparison'
 import RelatedTools from '@/components/ui/RelatedTools'
 import QuickAnswer from '@/components/ui/QuickAnswer'
+import ToolStage from '@/components/ui/ToolStage'
 import { buildWebApplicationSchema, buildHowToSchema } from '@/lib/schema'
 
 const HOW_TO_STEPS = [
@@ -127,26 +128,24 @@ export default function FrameComparisonPage() {
       <div style={{ backgroundColor: 'var(--bg-primary)' }}>
 
         {/* Hero + tool */}
-        <section style={{ borderBottom: '1px solid var(--border-color)', padding: '2.5rem 0 0' }}>
-          <div style={WRAP}>
-            <h1 style={{ color: 'var(--text-primary)', fontSize: 'clamp(1.5rem, 4vw, 2.25rem)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.2, margin: '0 0 0.625rem' }}>
+        <section style={{ borderBottom: '1px solid var(--border-color)', padding: '1.5rem 0 2rem' }}>
+          <div style={{ ...WRAP, marginBottom: '1.25rem' }}>
+            <h1 style={{ color: 'var(--text-primary)', fontSize: 'clamp(1.5rem, 4vw, 2.25rem)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.2, margin: '0 0 0.5rem' }}>
               Frame Rate Comparison
             </h1>
-            <p style={{ ...BODY, fontSize: '1rem', marginBottom: '1.5rem' }}>
-              Compare any two frame rates side by side. Pick your FPS settings and watch the motion difference in real time.
+            <p style={{ ...BODY, fontSize: '1rem', margin: 0 }}>
+              Compare any two frame rates side by side and watch the motion difference in real time.
             </p>
-            <div style={{ marginBottom: '2rem' }}>
-              <QuickAnswer>
-                This frame rate comparison shows two FPS settings side by side at once, so you can see the difference in motion directly. Pick a rate for each panel, like 60 and 144, and watch them move together. If both look identical, your monitor is capped at the lower refresh rate.
-              </QuickAnswer>
-            </div>
           </div>
-          <div style={{ backgroundColor: 'var(--bg-secondary)' }}>
-            <div style={{ maxWidth: '860px', margin: '0 auto', padding: '0 1.25rem 2.5rem' }}>
-              <div style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '0.75rem', overflow: 'hidden' }}>
-                <FrameComparison />
-              </div>
+          <ToolStage fullscreen>
+            <div style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '0.75rem', overflow: 'hidden' }}>
+              <FrameComparison />
             </div>
+          </ToolStage>
+          <div style={{ ...WRAP, marginTop: '1.5rem' }}>
+            <QuickAnswer>
+              This frame rate comparison shows two FPS settings side by side at once, so you can see the difference in motion directly. Pick a rate for each panel, like 60 and 144, and watch them move together. If both look identical, your monitor is capped at the lower refresh rate.
+            </QuickAnswer>
           </div>
         </section>
 

@@ -67,7 +67,7 @@ const post: BlogPost = {
     {
       heading: 'Measure Your Gains',
       content:
-        'Press F3 in Minecraft to see your live FPS in the top left corner, then change one setting at a time and watch the number move. To get a baseline for how your system renders in general, run the free FPS test on this site before and after your tweaks. If your browser frame rate is also low, the issue is system-wide, not just Minecraft, and the driver and background-app fixes above will help everywhere.',
+        'Press F3 in Minecraft to see your live FPS in the top left corner, then change one setting at a time and watch the number move. To get a baseline for how your system renders in general, run the free [FPS test](/tools/fps-test) on this site before and after your tweaks. If your browser frame rate is also low, the issue is system-wide, not just Minecraft, and the driver and background-app fixes above will help everywhere.',
       image: {
         src: '/images/blog/fps-test-tool.webp',
         alt: 'Free FPS test tool to measure browser frame rate before and after Minecraft tweaks',

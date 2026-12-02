@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: '2026-06-17',
   lastModified: '2026-06-17',
   heroImage: '/images/blog/good-fps-for-valorant.webp',
-  heroAlt: 'FPS reaction time test for measuring Valorant reflexes and aim',
+  heroAlt: 'Good FPS targets for Valorant on 144Hz and 240Hz for competitive aim',
   showInlineTool: false,
   toolId: 'fps-test',
   quickAnswer:
@@ -66,7 +66,7 @@ const post: BlogPost = {
     {
       heading: 'Measure Your FPS',
       content:
-        'Enable Valorant built-in stats by going to Settings, Video, Stats, and turning on Client FPS. Then play and watch how your frame rate holds up in fights and smokes. For a quick system baseline you can run the free FPS test on this site, which also reports your 1% low and frame time so you can see how consistent your rendering is overall.',
+        'Enable Valorant built-in stats by going to Settings, Video, Stats, and turning on Client FPS. Then play and watch how your frame rate holds up in fights and smokes. For a quick system baseline you can run the free [FPS test](/tools/fps-test) on this site, which also reports your 1% low and frame time so you can see how consistent your rendering is overall.',
       image: {
         src: '/images/blog/fps-test-tool.webp',
         alt: 'Free FPS test and benchmark tool to measure frame rate for Valorant',

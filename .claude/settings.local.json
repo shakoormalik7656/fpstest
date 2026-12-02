@@ -42,7 +42,8 @@
       "Bash(git stash *)",
       "Bash(npx eslint *)",
       "PowerShell(npm run *)",
-      "PowerShell(git *)"
+      "PowerShell(git *)",
+      "Bash(git rm *)"
     ]
   }
 }

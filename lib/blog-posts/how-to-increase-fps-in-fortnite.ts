@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: '2026-06-17',
   lastModified: '2026-06-17',
   heroImage: '/images/blog/how-to-increase-fps-in-fortnite.webp',
-  heroAlt: 'FPS comparison tool to check your Fortnite frame rate side by side',
+  heroAlt: 'Best Fortnite settings and Performance Mode to boost your FPS',
   showInlineTool: false,
   toolId: 'fps-test',
   quickAnswer:
@@ -68,7 +68,7 @@ const post: BlogPost = {
     {
       heading: 'Check Your Frame Rate',
       content:
-        'Turn on Fortnite built-in counter in Settings, Video, by enabling Show FPS. Play a match and watch both your average and how low it dips during builds and fights. For a system baseline, run the free FPS test on this site. If your browser frame rate is also weak, the fix is system-wide and the driver and background-app steps above will help across every game.',
+        'Turn on Fortnite built-in counter in Settings, Video, by enabling Show FPS. Play a match and watch both your average and how low it dips during builds and fights. For a system baseline, run the free [FPS test](/tools/fps-test) on this site. If your browser frame rate is also weak, the fix is system-wide and the driver and background-app steps above will help across every game.',
       image: {
         src: '/images/blog/fps-test-tool.webp',
         alt: 'Free FPS test tool to benchmark frame rate for Fortnite',

@@ -24,7 +24,7 @@ export const ROUTE_LAST_MODIFIED: Record<string, string> = {
   '/blog': UPDATED,
   '/about': UPDATED,
   '/contact': UPDATED,
-  '/privacy-policy': LEGACY,
+  '/privacy-policy': UPDATED,
   '/terms-of-service': LEGACY,
   '/tools/fps-test': UPDATED,
   '/tools/ufo-test': UPDATED,

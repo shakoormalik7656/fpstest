@@ -66,6 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(post.lastModified),
     changeFrequency: 'monthly' as const,
     priority: 0.7,
+    images: [`${BASE_URL}${post.heroImage}`],
   }))
 
   return [...staticRoutes, ...toolRoutes, ...blogRoutes]

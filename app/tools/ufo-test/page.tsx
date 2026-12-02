@@ -279,6 +279,9 @@ export default function UFOTestPage() {
               <p style={BODY}><strong style={{ color: 'var(--text-primary)' }}>Bright white halo ahead of it:</strong> overdrive overshoot. Your setting is too high, so lower it one step.</p>
               <p style={BODY}><strong style={{ color: 'var(--text-primary)' }}>All tracks look identical:</strong> your monitor is capped at 60Hz. Check Windows display settings and your cable, then run our <Link href="/tools/hz-detector" style={{ color: 'var(--accent)' }}>monitor Hz detector</Link> to confirm your real refresh rate.</p>
             </div>
+            <p style={{ ...BODY, marginTop: '1.5rem' }}>
+              Stuck at 60 FPS even after checking your monitor? Read our full guide on <Link href="/blog/ufo-fps-test" style={{ color: 'var(--accent)' }}>why your UFO test is stuck at 60 FPS</Link> for every fix in order.
+            </p>
           </div>
         </section>
 

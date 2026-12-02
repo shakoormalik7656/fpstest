@@ -73,6 +73,38 @@ const BODY_S: CSSProperties = {
   margin: '0 0 0.875rem',
 }
 
+// Renders inline markdown-style links in body copy: [label](/internal) uses a
+// Next Link, [label](https://external) opens in a new tab with rel="noopener".
+// Plain text passes through untouched.
+function renderRichText(text: string): React.ReactNode[] {
+  const parts: React.ReactNode[] = []
+  const regex = /\[([^\]]+)\]\(([^)]+)\)/g
+  let lastIndex = 0
+  let i = 0
+  let match: RegExpExecArray | null
+  while ((match = regex.exec(text)) !== null) {
+    if (match.index > lastIndex) parts.push(text.slice(lastIndex, match.index))
+    const [, label, href] = match
+    if (href.startsWith('/')) {
+      parts.push(
+        <Link key={i} href={href} style={{ color: 'var(--accent)' }}>
+          {label}
+        </Link>,
+      )
+    } else {
+      parts.push(
+        <a key={i} href={href} target="_blank" rel="noopener" style={{ color: 'var(--accent)' }}>
+          {label}
+        </a>,
+      )
+    }
+    lastIndex = regex.lastIndex
+    i++
+  }
+  if (lastIndex < text.length) parts.push(text.slice(lastIndex))
+  return parts
+}
+
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params
   const post = getBlogPost(slug)
@@ -196,7 +228,7 @@ export default async function BlogPostPage({ params }: Props) {
           >
             <div style={WRAP}>
               <h2 style={H2_S}>{section.heading}</h2>
-              <p style={BODY_S}>{section.content}</p>
+              <p style={BODY_S}>{renderRichText(section.content)}</p>
 
               {section.image && (
                 <figure style={{ margin: '1.5rem 0 0.5rem' }}>
@@ -236,7 +268,7 @@ export default async function BlogPostPage({ params }: Props) {
               {section.subSections?.map((sub, j) => (
                 <div key={j}>
                   <h3 style={H3_S}>{sub.heading}</h3>
-                  <p style={BODY_S}>{sub.content}</p>
+                  <p style={BODY_S}>{renderRichText(sub.content)}</p>
                 </div>
               ))}
 

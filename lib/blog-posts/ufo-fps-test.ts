@@ -2,70 +2,28 @@ import type { BlogPost } from './types'
 
 const post: BlogPost = {
   slug: 'ufo-fps-test',
-  title: 'UFO FPS Test: What It Is and How to Use It',
-  metaTitle: 'UFO FPS Test: See 30 vs 60 vs 144 FPS Visually',
+  title: 'Why Is My UFO Test Stuck at 60 FPS? Results Explained',
+  metaTitle: 'UFO Test Stuck at 60 FPS? Fixes and Results',
   metaDescription:
-    'The UFO FPS test shows moving objects at 30, 60, 120, and 144 FPS so you can see exactly how smooth your monitor really is. Free online tool, no download needed.',
+    'Is your UFO test stuck at 60 FPS on a faster monitor? Learn the common causes, the step by step fixes, and how to read your UFO test results the right way.',
   publishedAt: '2025-05-25',
-  lastModified: '2025-05-25',
+  lastModified: '2026-12-02',
   heroImage: '/images/blog/ufo-fps-test.webp',
   heroAlt: 'UFO FPS test showing motion blur difference at 30, 60, 120 and 144 FPS',
   showInlineTool: false,
   toolId: 'ufo-test',
   excerpt:
-    'The UFO FPS test is the internet standard for seeing exactly how smooth your monitor really is. Here is how it works and what your results mean.',
+    'Stuck at 60 FPS on a monitor you know is faster? Here is why the UFO test caps out, how to fix it, and how to read your results once it runs right.',
   sections: [
-    {
-      heading: 'What Is the UFO FPS Test?',
-      content:
-        'A UFO FPS test is a motion test that animates objects across the screen at several frame rates simultaneously, so you can see with your own eyes how much smoother high FPS looks. The format was popularized by Blur Busters, whose TestUFO site made it the internet standard for display motion testing. Our free UFO motion test uses the same idea: four tracks running at 30, 60, 120, and 144 FPS, plus live detection of your real refresh rate. Unlike software FPS counters that tell you what your GPU produces, a UFO test shows you what your eyes actually see. That is a crucial difference. You can have a GPU pushing 200 FPS, but if your monitor is set to 60Hz, every track will look identical because your screen physically cannot show more than 60 unique frames per second.',
-    },
-    {
-      heading: 'The Science Behind the Test',
-      content:
-        'On our UFO test the objects move at the same on-screen speed on every track (720 pixels per second by default, adjustable from 240 to 1920), while each track commits position updates at its own frame rate. At 30 FPS each update is visible for 33 milliseconds, which creates clearly visible steps and blur as your eyes track the object. At 144 FPS updates arrive every 6.9 milliseconds and the motion looks far cleaner. The science involves three concepts working together.',
-      subSections: [
-        {
-          heading: 'Sample and Hold',
-          content:
-            'Modern LCD and OLED displays hold each frame stationary until the next refresh cycle. Your eyes move continuously but the image stays frozen. This mismatch between continuous eye movement and discrete frame updates is what creates retinal blur at lower frame rates.',
-        },
-        {
-          heading: 'Persistence of Vision',
-          content:
-            'Your visual system blends images together when they appear in rapid sequence. At 30 FPS the gap between frames is long enough that your brain perceives the motion as choppy. At 144 FPS the gaps are so short the motion appears fluid and continuous.',
-        },
-        {
-          heading: 'Motion Picture Response Time',
-          content:
-            'MPRT, a measurement pioneered by Blur Busters, describes how much blur a human eye perceives during motion. This is different from the GtG (Gray-to-Gray) response time you see on monitor spec sheets. MPRT is what actually matters for gaming feel, and watching a moving object on a UFO-style test is the easiest way to see the effect it describes, even though a browser test cannot measure MPRT numerically.',
-        },
-      ],
-    },
-    {
-      heading: 'FPS vs Hz: Why Your Monitor Is the Bottleneck',
-      content:
-        'FPS measures how many frames your GPU generates per second. Hz measures how many times your monitor physically refreshes per second. Your monitor is the final gatekeeper. A 60Hz monitor can only show 60 unique frames per second no matter how powerful your GPU is. This is why the UFO test caps at 60 on a 60Hz monitor even if your PC is producing 300 FPS. The GPU frames queue up but the monitor can only display 60 of them each second. The other 240 are wasted.',
-      table: {
-        headers: ['Refresh Rate', 'Max Visible FPS', 'Frame Time', 'Perceived Motion'],
-        rows: [
-          ['60Hz', '60 FPS', '16.7ms', 'Noticeable blur and stepping'],
-          ['120Hz', '120 FPS', '8.3ms', 'Much sharper'],
-          ['144Hz', '144 FPS', '6.9ms', 'Very sharp'],
-          ['240Hz', '240 FPS', '4.2ms', 'Near-perfect clarity'],
-          ['360Hz', '360 FPS', '2.8ms', 'Elite clarity'],
-        ],
-      },
-    },
     {
       heading: 'Why Is My UFO Test Stuck at 60 FPS?',
       content:
-        'This is the most common question about the UFO test. If your monitor is rated at 144Hz but the UFO test only shows 60 FPS, here are all the possible causes in order of likelihood.',
+        'If your UFO FPS test is stuck at 60 FPS on a monitor you know is faster, you are not alone, and it is almost always a settings problem rather than a broken screen. This guide walks through the fixes in order of likelihood, then shows you how to read your results once the test runs correctly. Run the [UFO FPS test](/tools/ufo-test) first, note the number it reports, then work down this list. The most common causes of a 60 FPS cap are Windows display settings, the wrong cable, battery or browser throttling, and outdated GPU drivers.',
       subSections: [
         {
           heading: 'Windows Display Settings',
           content:
-            'Right click your desktop and select Display Settings. Scroll to Advanced Display. Check the refresh rate shown. Windows often defaults to 60Hz even on high refresh monitors. Change it to your monitor maximum and retest.',
+            'Right click your desktop and select Display Settings. Scroll to Advanced Display. Check the refresh rate shown. Windows often defaults to 60Hz even on high refresh monitors. Change it to your monitor maximum and retest. Microsoft explains the steps on its own display settings support page if you cannot find the option.',
         },
         {
           heading: 'Wrong Cable Type',
@@ -87,7 +45,7 @@ const post: BlogPost = {
     {
       heading: 'What the UFO Test Results Actually Mean',
       content:
-        'When you run the UFO FPS test, look at each track carefully. The spacing between UFO positions tells you the frame rate. Identical spacing across all tracks means your monitor is capped at one refresh rate. You should see clearly different spacing and blur amounts on each track.',
+        'Once the test runs at your real refresh rate, look at each track carefully. The spacing between UFO positions tells you the frame rate. Identical spacing across all tracks means your monitor is capped at one refresh rate. You should see clearly different spacing and blur amounts on each track. Here is how to read the common patterns.',
       subSections: [
         {
           heading: 'Bright Halos Around the UFO',
@@ -102,7 +60,49 @@ const post: BlogPost = {
         {
           heading: 'All Tracks Look Identical',
           content:
-            'If 60, 120, and 144 FPS tracks all look the same, your monitor is almost certainly capped at 60Hz. Check your Windows display settings first. This is the most common fix.',
+            'If 60, 120, and 144 FPS tracks all look the same, your monitor is almost certainly capped at 60Hz. Check your Windows display settings first. This is the most common fix. You can confirm your real refresh rate with the [monitor Hz detector](/tools/hz-detector).',
+        },
+      ],
+    },
+    {
+      heading: 'What Is the UFO FPS Test?',
+      content:
+        'A UFO FPS test is a motion test that animates objects across the screen at several frame rates at once, so you can see with your own eyes how much smoother high FPS looks. The format was popularized by Blur Busters, whose TestUFO site made it the internet standard for display motion testing (see [testufo.com](https://www.testufo.com)). Our free UFO motion test uses the same idea: four tracks running at 30, 60, 120, and 144 FPS, plus live detection of your real refresh rate. Unlike software FPS counters that tell you what your GPU produces, a UFO test shows you what your eyes actually see. You can have a GPU pushing 200 FPS, but if your monitor is set to 60Hz, every track will look identical because your screen physically cannot show more than 60 unique frames per second.',
+    },
+    {
+      heading: 'FPS vs Hz: Why Your Monitor Is the Bottleneck',
+      content:
+        'FPS measures how many frames your GPU generates per second. Hz measures how many times your monitor physically refreshes per second. Your monitor is the final gatekeeper. A 60Hz monitor can only show 60 unique frames per second no matter how powerful your GPU is. This is why the UFO test caps at 60 on a 60Hz monitor even if your PC is producing 300 FPS. The GPU frames queue up but the monitor can only display 60 of them each second. The other 240 are wasted.',
+      table: {
+        headers: ['Refresh Rate', 'Max Visible FPS', 'Frame Time', 'Perceived Motion'],
+        rows: [
+          ['60Hz', '60 FPS', '16.7ms', 'Noticeable blur and stepping'],
+          ['120Hz', '120 FPS', '8.3ms', 'Much sharper'],
+          ['144Hz', '144 FPS', '6.9ms', 'Very sharp'],
+          ['240Hz', '240 FPS', '4.2ms', 'Near-perfect clarity'],
+          ['360Hz', '360 FPS', '2.8ms', 'Elite clarity'],
+        ],
+      },
+    },
+    {
+      heading: 'The Science Behind the Test',
+      content:
+        'On our UFO test the objects move at the same on-screen speed on every track (720 pixels per second by default, adjustable from 240 to 1920), while each track commits position updates at its own frame rate. At 30 FPS each update is visible for 33 milliseconds, which creates clearly visible steps and blur as your eyes track the object. At 144 FPS updates arrive every 6.9 milliseconds and the motion looks far cleaner. The science involves three concepts working together.',
+      subSections: [
+        {
+          heading: 'Sample and Hold',
+          content:
+            'Modern LCD and OLED displays hold each frame stationary until the next refresh cycle. Your eyes move continuously but the image stays frozen. This mismatch between continuous eye movement and discrete frame updates is what creates retinal blur at lower frame rates.',
+        },
+        {
+          heading: 'Persistence of Vision',
+          content:
+            'Your visual system blends images together when they appear in rapid sequence. At 30 FPS the gap between frames is long enough that your brain perceives the motion as choppy. At 144 FPS the gaps are so short the motion appears fluid and continuous.',
+        },
+        {
+          heading: 'Motion Picture Response Time',
+          content:
+            'MPRT, a measurement pioneered by Blur Busters ([blurbusters.com](https://blurbusters.com)), describes how much blur a human eye perceives during motion. This is different from the GtG (Gray-to-Gray) response time you see on monitor spec sheets. MPRT is what actually matters for gaming feel, and watching a moving object on a UFO-style test is the easiest way to see the effect it describes, even though a browser test cannot measure MPRT numerically.',
         },
       ],
     },
@@ -136,14 +136,14 @@ const post: BlogPost = {
   ],
   faqs: [
     {
-      question: 'What is the UFO FPS test?',
-      answer:
-        'A UFO FPS test shows animated objects moving at different frame rates simultaneously, so you can visually compare how smooth 30, 60, 120, and 144 FPS look on your actual monitor. The format was popularized by Blur Busters, and our free browser version adds live refresh rate detection.',
-    },
-    {
       question: 'Why does my UFO test show only 60 FPS on a 144Hz monitor?',
       answer:
         'The most common cause is Windows display settings being set to 60Hz. Right click your desktop, go to Display Settings, then Advanced Display, and change your refresh rate to 144Hz. Also check your cable type as older HDMI cables can cap refresh rates.',
+    },
+    {
+      question: 'What is the UFO FPS test?',
+      answer:
+        'A UFO FPS test shows animated objects moving at different frame rates simultaneously, so you can visually compare how smooth 30, 60, 120, and 144 FPS look on your actual monitor. The format was popularized by Blur Busters, and our free browser version adds live refresh rate detection.',
     },
     {
       question: 'What is the difference between the UFO test and a regular FPS counter?',

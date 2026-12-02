@@ -9,6 +9,31 @@ const ICON_MAP: Record<string, LucideIcon> = {
   Gauge, Monitor, BarChart2, Zap, Tv, MousePointer,
 }
 
+// Two-sentence description per tool: what it measures, and when to use it.
+const TOOL_DETAILS: Record<string, string> = {
+  'fps-test':
+    'Measures your real browser frame rate with average FPS, 1% low, frame time, jitter, and a stability score. Start here if you want a full benchmark of how smoothly your system renders.',
+  'ufo-test':
+    'Animates objects at 30, 60, 120, and 144 FPS at once so you can see the smoothness difference and detect your real refresh rate. Use it when you want to see high FPS with your own eyes or check for ghosting.',
+  'frame-comparison':
+    'Shows any two frame rates side by side so you can compare the motion directly. Use it to decide whether a jump from 60 to 144 FPS is worth it for you.',
+  'fps-reaction-test':
+    'Measures your visual reaction time in milliseconds across five rounds. Use it to benchmark your reflexes and track improvement over time.',
+  'hz-detector':
+    "Detects your monitor's real refresh rate in a few seconds, in any browser. Use it when your screen feels slow or you are not sure a 144Hz display is actually running at 144Hz.",
+  'input-lag-test':
+    'Measures the delay between your click and the next rendered frame in your browser. Use it to get a rough feel for your display and system responsiveness.',
+}
+
+const WHICH_TEST: { goal: string; tool: string; href: string }[] = [
+  { goal: 'Check my real frame rate',        tool: 'FPS Test',            href: '/tools/fps-test' },
+  { goal: 'See high FPS with my own eyes',   tool: 'UFO Motion Test',     href: '/tools/ufo-test' },
+  { goal: 'Compare two frame rates',         tool: 'Frame Comparison',    href: '/tools/frame-comparison' },
+  { goal: 'Test my gaming reflexes',         tool: 'FPS Reaction Test',   href: '/tools/fps-reaction-test' },
+  { goal: 'Find my monitor refresh rate',    tool: 'Monitor Hz Detector', href: '/tools/hz-detector' },
+  { goal: 'Measure response latency',        tool: 'Input Lag Test',      href: '/tools/input-lag-test' },
+]
+
 export const metadata: Metadata = {
   title: 'All FPS Testing Tools — Free Browser Gaming Tests',
   description:
@@ -37,6 +62,15 @@ const COLLECTION_SCHEMA = {
   name: 'Free FPS Testing Tools',
   description: 'Six free browser-based FPS and gaming performance tools.',
   url: 'https://fpstest.pro/tools',
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: TOOLS.map((tool, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: tool.name,
+      url: `https://fpstest.pro${tool.href}`,
+    })),
+  },
   hasPart: TOOLS.map(tool => ({
     '@type': 'WebApplication',
     name: tool.name,
@@ -53,6 +87,10 @@ const CARD: CSSProperties = {
   border: '1px solid var(--border-color)',
   borderRadius: '0.75rem',
 }
+const H2: CSSProperties = { color: 'var(--text-primary)', fontSize: 'clamp(1.25rem, 3vw, 1.625rem)', fontWeight: 700, letterSpacing: '-0.02em', margin: '0 0 1rem' }
+const BODY: CSSProperties = { color: 'var(--text-secondary)', lineHeight: 1.75, fontSize: '0.9375rem', margin: '0 0 1rem' }
+const TH: CSSProperties = { color: 'var(--accent)', fontWeight: 600, padding: '0.75rem 1rem', textAlign: 'left', borderBottom: '1px solid var(--border-color)', whiteSpace: 'nowrap' as const, backgroundColor: 'var(--bg-card)' }
+const TD: CSSProperties = { color: 'var(--text-secondary)', padding: '0.625rem 1rem', borderBottom: '1px solid var(--border-color)', fontSize: '0.9rem' }
 
 export default function ToolsPage() {
   return (
@@ -72,17 +110,14 @@ export default function ToolsPage() {
           >
             Free FPS Testing Tools
           </h1>
-          <p
-            style={{
-              color: 'var(--text-secondary)',
-              fontSize: '1rem',
-              lineHeight: 1.7,
-              maxWidth: '600px',
-              margin: 0,
-            }}
-          >
-            All tools run in your browser. No download, no signup, instant results.
-          </p>
+          <div style={{ maxWidth: '720px' }}>
+            <p style={BODY}>
+              These six tools measure different parts of how your games look and feel, and they all run free in your browser with no download or signup. Frame rate, refresh rate, reaction time, and input lag are related but separate: your GPU produces frames, your monitor decides how many of them you actually see, and the delay between your click and the screen shapes how responsive everything feels. Measuring each one tells you where your setup is strong and where it holds you back.
+            </p>
+            <p style={{ ...BODY, margin: 0 }}>
+              If you are not sure where to begin, start with the <Link href="/tools/fps-test" style={{ color: 'var(--accent)' }}>FPS Test</Link>. It gives you the fullest picture of how smoothly your system renders, including the 1% low frame rate that reveals stutter the average hides. From there, use the UFO Motion Test to see the difference high frame rates make, the Monitor Hz Detector to confirm your screen&apos;s real refresh rate, and the reaction and input lag tests to measure the human and hardware delays on top. The table lower down maps common goals to the right tool.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -124,12 +159,38 @@ export default function ToolsPage() {
                         margin: 0,
                       }}
                     >
-                      {tool.desc}
+                      {TOOL_DETAILS[tool.id] ?? tool.desc}
                     </p>
                   </div>
                 </Link>
               )
             })}
+          </div>
+        </div>
+      </section>
+
+      <section style={{ padding: '0 0 3.5rem' }}>
+        <div style={WRAP}>
+          <h2 style={H2}>Which Test Should You Run?</h2>
+          <p style={{ ...BODY, maxWidth: '720px' }}>
+            Pick your goal and go straight to the tool that answers it. You can always run the others afterward to fill in the full picture of your setup.
+          </p>
+          <div style={{ overflowX: 'auto' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem', minWidth: '420px' }}>
+              <thead>
+                <tr>{['Your Goal', 'Tool to Use'].map(h => <th key={h} style={TH}>{h}</th>)}</tr>
+              </thead>
+              <tbody>
+                {WHICH_TEST.map((row, i) => (
+                  <tr key={row.goal} style={{ backgroundColor: i % 2 === 0 ? 'var(--bg-primary)' : 'var(--bg-card)' }}>
+                    <td style={TD}>{row.goal}</td>
+                    <td style={{ ...TD, fontWeight: 600 }}>
+                      <Link href={row.href} style={{ color: 'var(--accent)' }}>{row.tool}</Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>

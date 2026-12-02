@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import type { CSSProperties } from 'react'
+import Link from 'next/link'
 import FPSReactionTest from '@/components/tools/FPSReactionTest'
 import RelatedTools from '@/components/ui/RelatedTools'
 import { buildWebApplicationSchema } from '@/lib/schema'
@@ -50,6 +51,21 @@ const FAQ_ITEMS = [
     answer:
       'Yes. Higher FPS means your game shows you updated frames more frequently, which reduces the time between an event happening and you seeing it on screen. This is why competitive players use 144Hz and 240Hz monitors.',
   },
+  {
+    question: 'What is the average human reaction time?',
+    answer:
+      'The average human visual reaction time is about 250 milliseconds. Trained gamers often reach 180 to 220 ms, and professional esports players can average 150 to 180 ms. Scores under 150 ms are rare and considered elite.',
+  },
+  {
+    question: 'Does a 144Hz or 240Hz monitor really make me react faster?',
+    answer:
+      'It helps at the margins. A higher refresh rate shows you new frames sooner, cutting up to 10 ms of delay compared to 60Hz. That does not speed up your nervous system, but it means you see the enemy earlier, so your total time to respond drops.',
+  },
+  {
+    question: 'Why is my reaction time slower on some days?',
+    answer:
+      'Reaction time swings with sleep, focus, hydration, caffeine timing, and how warmed up you are. Being tired or cold can add 20 to 50 ms. Test a few rounds and use your best average rather than a single cold attempt.',
+  },
 ]
 
 const FAQ_SCHEMA = {
@@ -79,6 +95,29 @@ const BENCHMARKS = [
   { range: '250-300ms',   rating: 'Average',      level: 'Normal human range' },
   { range: '300-400ms',   rating: 'Below average',level: 'Keep practicing' },
   { range: '400ms+',      rating: 'Slow',         level: 'Try again after rest' },
+]
+
+const TIERS = [
+  { tier: 'Elite',       range: 'Under 150ms', meaning: 'Pro esports level, very rare' },
+  { tier: 'Competitive', range: '150-200ms',   meaning: 'Fast enough for ranked FPS play' },
+  { tier: 'Average',     range: '200-250ms',   meaning: 'Typical for most players' },
+  { tier: 'Slow',        range: '250ms+',      meaning: 'Normal when tired, train to improve' },
+]
+
+const HZ_DELAY = [
+  { hz: '60Hz',  frameTime: '16.7ms', note: 'Up to 16.7ms before a new frame shows' },
+  { hz: '144Hz', frameTime: '6.9ms',  note: 'Less than half the delay of 60Hz' },
+  { hz: '240Hz', frameTime: '4.2ms',  note: 'Favored by pro players for the edge' },
+]
+
+const IMPROVE_TIPS = [
+  'Warm up with 20 to 30 reps before you play, the same way you would stretch before sport.',
+  'Sleep 7 to 9 hours; tired reflexes are slower and less consistent.',
+  'Raise your frame rate and refresh rate so new information reaches your eyes sooner.',
+  'Lower your display and system input lag with a wired mouse and game mode on.',
+  'Keep your eyes near the center of the screen where your reaction is fastest.',
+  'Stay hydrated and avoid heavy meals right before a session.',
+  'Practice a little every day; most gains come in the first few weeks of regular testing.',
 ]
 
 const WRAP: CSSProperties  = { maxWidth: '860px', margin: '0 auto', padding: '0 1.25rem' }
@@ -181,6 +220,78 @@ export default function FPSReactionTestPage() {
             <p style={{ ...BODY, maxWidth: '720px' }}>
               Higher FPS reduces the time between your input and the visual feedback on screen. At 60 FPS the maximum frame delay is 16.7ms. At 144 FPS it drops to 6.9ms. This means you can physically react faster because the game shows you updated information more often. Pro players use 240Hz monitors to minimize this delay to 4.2ms.
             </p>
+          </div>
+        </section>
+
+        {/* What is a good reaction time */}
+        <section style={{ ...SEC, backgroundColor: 'var(--bg-secondary)' }}>
+          <div style={WRAP}>
+            <h2 style={H2}>What Is a Good Reaction Time for FPS Games?</h2>
+            <p style={{ ...BODY, maxWidth: '720px', marginBottom: '1.5rem' }}>
+              Typical human visual reaction time averages about 250 milliseconds, the time it takes to see a change and click. In FPS games a good reaction time is anything under 200 ms, and a competitive one sits between 150 and 200 ms. Scores under 150 ms are elite and rare. Where you land depends on sleep, focus, and how warmed up you are, so test a few times and use your best average rather than a single round.
+            </p>
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem', minWidth: '380px' }}>
+                <thead>
+                  <tr>{['Tier', 'Reaction Time', 'What It Means'].map(h => <th key={h} style={TH}>{h}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {TIERS.map((row, i) => (
+                    <tr key={row.tier} style={{ backgroundColor: i % 2 === 0 ? 'var(--bg-primary)' : 'var(--bg-card)' }}>
+                      <td style={{ ...TD, color: 'var(--text-primary)', fontWeight: 600 }}>{row.tier}</td>
+                      <td style={TD_A}>{row.range}</td>
+                      <td style={TD}>{row.meaning}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        {/* How Hz and FPS affect reaction time */}
+        <section style={SEC}>
+          <div style={WRAP}>
+            <h2 style={H2}>How Monitor Hz and FPS Affect Your Reaction Time</h2>
+            <p style={{ ...BODY, maxWidth: '720px', marginBottom: '1.5rem' }}>
+              Your reflexes are only part of the chain. Before you can react, the game has to draw the new frame and your monitor has to show it. The higher your frame rate and refresh rate, the sooner that frame reaches your eyes. At 60Hz a new frame can take up to 16.7 ms to appear. At 144Hz that drops to 6.9 ms, and at 240Hz to 4.2 ms. On its own each delay looks tiny, but it adds on top of your own reaction time and the delay stacks across every shot in a match, which is why pros chase high refresh rates.
+            </p>
+            <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem', minWidth: '380px' }}>
+                <thead>
+                  <tr>{['Refresh Rate', 'Frame Time', 'Added Delay'].map(h => <th key={h} style={TH}>{h}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {HZ_DELAY.map((row, i) => (
+                    <tr key={row.hz} style={{ backgroundColor: i % 2 === 0 ? 'var(--bg-primary)' : 'var(--bg-card)' }}>
+                      <td style={TD_A}>{row.hz}</td>
+                      <td style={{ ...TD, color: 'var(--text-primary)', fontWeight: 600 }}>{row.frameTime}</td>
+                      <td style={TD}>{row.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p style={{ ...BODY, maxWidth: '720px' }}>
+              Check what your screen actually runs at with the <Link href="/tools/hz-detector" style={{ color: 'var(--accent)' }}>monitor Hz detector</Link>, and measure the rendering delay on your setup with the <Link href="/tools/input-lag-test" style={{ color: 'var(--accent)' }}>input lag test</Link>.
+            </p>
+          </div>
+        </section>
+
+        {/* How to improve */}
+        <section style={{ ...SEC, backgroundColor: 'var(--bg-secondary)' }}>
+          <div style={WRAP}>
+            <h2 style={H2}>How to Improve Your Reaction Time</h2>
+            <p style={{ ...BODY, maxWidth: '720px', marginBottom: '1.5rem' }}>
+              You cannot change your raw nervous system by much, but you can remove the things slowing you down and train for consistency. Work through these in order.
+            </p>
+            <ol style={{ margin: 0, paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.625rem', maxWidth: '720px' }}>
+              {IMPROVE_TIPS.map(tip => (
+                <li key={tip} style={{ color: 'var(--text-secondary)', fontSize: '0.9375rem', lineHeight: 1.6, paddingLeft: '0.25rem' }}>
+                  {tip}
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 

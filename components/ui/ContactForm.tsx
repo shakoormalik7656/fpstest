@@ -221,14 +221,21 @@ export default function ContactForm() {
         }),
       })
       const data = await res.json()
-      if (!data.success) throw new Error(data.message ?? 'Failed to send')
-      setFormState('success')
-    } catch (err) {
+      if (data.success) {
+        setFormState('success')
+      } else {
+        // Web3Forms responded but rejected the submission (bad key, spam, etc.)
+        setFormState('error')
+        setErrorMsg(
+          data.message ||
+            'We could not send your message. Please try again or email us directly at hello@fpstest.pro',
+        )
+      }
+    } catch {
+      // Network error, CSP block, or the request never reached Web3Forms.
       setFormState('error')
       setErrorMsg(
-        err instanceof Error && err.message
-          ? err.message
-          : 'Something went wrong. Please try again or email us directly at hello@fpstest.pro',
+        'Could not reach the mail service. Please check your connection and try again, or email us directly at hello@fpstest.pro',
       )
     }
   }

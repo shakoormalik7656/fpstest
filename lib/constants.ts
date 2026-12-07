@@ -17,6 +17,9 @@ export const SITE_CONFIG = {
 // untouched keep their earlier date. Blog posts use their own post.lastModified.
 const UPDATED = '2026-12-02'
 const LEGACY = '2026-05-26'
+// Routes reworked in the 2026-12-07 growth pass (UFO page, frame comparison,
+// FPS reaction test).
+const GROWTH = '2026-12-07'
 
 export const ROUTE_LAST_MODIFIED: Record<string, string> = {
   '/': UPDATED,
@@ -27,9 +30,9 @@ export const ROUTE_LAST_MODIFIED: Record<string, string> = {
   '/privacy-policy': UPDATED,
   '/terms-of-service': LEGACY,
   '/tools/fps-test': UPDATED,
-  '/tools/ufo-test': UPDATED,
-  '/tools/frame-comparison': UPDATED,
-  '/tools/fps-reaction-test': UPDATED,
+  '/tools/ufo-test': GROWTH,
+  '/tools/frame-comparison': GROWTH,
+  '/tools/fps-reaction-test': GROWTH,
   '/tools/hz-detector': UPDATED,
   '/tools/input-lag-test': UPDATED,
 }

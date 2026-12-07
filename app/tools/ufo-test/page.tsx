@@ -8,7 +8,7 @@ import ToolStage from '@/components/ui/ToolStage'
 import { buildWebApplicationSchema, buildHowToSchema } from '@/lib/schema'
 
 const HOW_TO_STEPS = [
-  'Watch all four tracks at once',
+  'Watch all four lanes at once (30, 60, 120 and 144 FPS)',
   'Notice the smoothness difference between 30 FPS and 144 FPS',
   'If 60 and 144 look identical to you, your monitor may be capped at 60Hz',
   'Use our Monitor Hz Detector to check your screen refresh rate',
@@ -19,9 +19,9 @@ const HOWTO_SCHEMA = buildHowToSchema(
   HOW_TO_STEPS.map(s => ({ name: s, text: s })),
 )
 
-const META_TITLE = 'UFO FPS Test: See 30 vs 60 vs 144 FPS'
+const META_TITLE = 'UFO Test: Alien FPS and Refresh Rate Test (60 to 240Hz)'
 const META_DESC =
-  'Free UFO FPS test. Watch objects move at 30, 60, 120 and 144 FPS, detect your real refresh rate, and check for ghosting and motion blur. No download needed.'
+  'Free UFO test, also the alien test. Watch motion at 30, 60, 120 and 144 FPS, see your refresh rate, motion blur and ghosting. Works in your browser.'
 const CANONICAL = 'https://fpstest.pro/tools/ufo-test'
 
 export const metadata: Metadata = {
@@ -44,31 +44,26 @@ export const metadata: Metadata = {
 }
 
 const WEB_APP_SCHEMA = buildWebApplicationSchema({
-  name: 'UFO FPS Test',
+  name: 'UFO Test',
   url: CANONICAL,
   description: META_DESC,
 })
 
 const FAQ_ITEMS = [
   {
-    question: 'What is a UFO FPS test?',
+    question: 'Is the UFO test free?',
     answer:
-      'A UFO FPS test shows moving objects at different frame rates simultaneously so you can compare how smooth 30, 60, 120, and 144 FPS look side by side in real time.',
+      'Yes. The UFO test on this page is completely free, with no download, no signup, and no ads. Open the page and it starts running in your browser right away.',
   },
   {
-    question: 'Can I see the difference between 60 and 144 FPS?',
+    question: 'What does the UFO test at 120Hz show?',
     answer:
-      'Yes, most people can see the difference, especially during fast motion. The 144 FPS track looks noticeably smoother and has less motion blur than the 60 FPS track.',
+      'The 120 FPS lane updates every 8.3 milliseconds, twice as often as the 60 FPS lane, so on a 120Hz or faster screen it looks clearly smoother with less motion blur. If the 60 and 120 lanes look identical, your monitor is capped at 60Hz and cannot show the extra frames.',
   },
   {
-    question: 'Why does 30 FPS look choppy?',
+    question: 'Can the UFO test show multiple frame rates at once?',
     answer:
-      'At 30 FPS each frame is displayed for 33 milliseconds. This gap between frames is long enough for your eye to detect discontinuous motion, which appears as choppiness or stutter.',
-  },
-  {
-    question: 'What if 60 and 144 look the same to me?',
-    answer:
-      'Your monitor refresh rate may be capped at 60Hz. The UFO test detects your real refresh rate at the top of the tool, and you can also use the Monitor Hz Detector on this site to confirm your actual screen refresh rate.',
+      'Yes. It runs four lanes side by side at 30, 60, 120, and 144 FPS so you can compare smoothness directly. Each lane is labeled with its frame rate, and they all move at the same on-screen speed so only the frame rate changes.',
   },
   {
     question: 'How does the UFO test detect my refresh rate?',
@@ -81,9 +76,19 @@ const FAQ_ITEMS = [
       'Ghosting is a faint trail left behind the moving UFO because your monitor pixels cannot change color fast enough. A short, subtle trail is normal. A long dark smear means a slow panel, and a bright halo ahead of the UFO means your overdrive setting is too high.',
   },
   {
-    question: 'Is the UFO test the same as the alien or ovni FPS test?',
+    question: 'Does the UFO test work on a phone or tablet?',
     answer:
-      'Yes. Alien FPS test and ovni FPS test (ovni is the Spanish and French word for UFO) are just other names for the same motion test. They all show objects moving at different frame rates so you can compare smoothness.',
+      'Yes. It runs in any modern mobile browser with no app to install. Keep the screen bright and the phone charging, because battery savers quietly lower the refresh rate on a lot of phones and tablets.',
+  },
+  {
+    question: 'Is the UFO test the same as the alien or ovni test?',
+    answer:
+      'Yes. Alien FPS test and ovni FPS test (ovni is the Spanish and Portuguese word for UFO) are just other names for the same motion test. They all show objects moving at different frame rates so you can compare smoothness.',
+  },
+  {
+    question: 'Is this the same tool as TestUFO?',
+    answer:
+      'No. This is an independent UFO motion test and is not affiliated with TestUFO by Blur Busters. It is our own free tool that runs the same kind of moving-object test so you can check frame rates, your refresh rate, and ghosting.',
   },
 ]
 
@@ -103,7 +108,7 @@ const BREADCRUMB_SCHEMA = {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://fpstest.pro' },
     { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://fpstest.pro/tools' },
-    { '@type': 'ListItem', position: 3, name: 'UFO FPS Test', item: 'https://fpstest.pro/tools/ufo-test' },
+    { '@type': 'ListItem', position: 3, name: 'UFO Test', item: 'https://fpstest.pro/tools/ufo-test' },
   ],
 }
 
@@ -114,6 +119,22 @@ const TRACKS = [
   { track: '4', fps: '144 FPS', frameTime: '6.9ms',  bestFor: 'Competitive gaming' },
 ]
 
+// Why a UFO test can read the wrong Hz. Practical fixes only, no invented stats.
+const WRONG_HZ = [
+  ['Windows display settings', 'Windows often defaults a new monitor to 60Hz. Go to Settings, System, Display, Advanced display and set the refresh rate to its highest option.'],
+  ['Your cable', 'An old or cheap HDMI cable can cap high refresh rates. Use the DisplayPort cable, or a certified high-speed HDMI cable, that came with the monitor.'],
+  ['The right port', 'Plug into your graphics card, not the motherboard video output, and skip cheap adapters that limit bandwidth.'],
+  ['Power saving', 'Laptops and phones drop the refresh rate on battery to save power. Plug in and switch to a high performance power mode.'],
+  ['Browser and other tabs', 'Heavy tabs, screen recording, or a laggy extension can drag the measured rate down. Close them and run the test again.'],
+  ['V-Sync or a frame cap', 'A cap set in your GPU control panel or a game can hold the browser to 60. Check your driver settings and turn off any global frame limit.'],
+]
+
+// === OWNER'S OWN RESULT ===
+// Fill in your real monitor result below and it renders in a highlighted box.
+// Leave the string empty to render nothing. Example:
+//   const OWNER_RESULT = 'On my LG 27GP850 the UFO test read 144 Hz and the 144 FPS lane was clearly smoother than 60, with only a faint trail.'
+const OWNER_RESULT: string = '' // [YOUR RESULT HERE]
+
 const WRAP: CSSProperties  = { maxWidth: '860px', margin: '0 auto', padding: '0 1.25rem' }
 const H2:   CSSProperties  = { color: 'var(--text-primary)', fontSize: 'clamp(1.25rem, 3vw, 1.625rem)', fontWeight: 700, letterSpacing: '-0.02em', margin: '0 0 1rem' }
 const H3:   CSSProperties  = { color: 'var(--accent)', fontSize: '1.0625rem', fontWeight: 600, margin: '0 0 0.75rem' }
@@ -122,6 +143,7 @@ const SEC:  CSSProperties  = { padding: '2.5rem 0', borderBottom: '1px solid var
 const TH:   CSSProperties  = { color: 'var(--accent)', fontWeight: 600, padding: '0.75rem 1rem', textAlign: 'left', borderBottom: '1px solid var(--border-color)', whiteSpace: 'nowrap' as const, backgroundColor: 'var(--bg-card)' }
 const TD:   CSSProperties  = { color: 'var(--text-secondary)', padding: '0.625rem 1rem', borderBottom: '1px solid var(--border-color)', fontSize: '0.9rem' }
 const TD_A: CSSProperties  = { ...TD, color: 'var(--text-primary)', fontWeight: 600 }
+const LINK: CSSProperties  = { color: 'var(--accent)' }
 
 const STEP_NUM: CSSProperties = {
   width: '1.75rem', height: '1.75rem', borderRadius: '50%', flexShrink: 0,
@@ -144,10 +166,10 @@ export default function UFOTestPage() {
         <section style={{ borderBottom: '1px solid var(--border-color)', padding: '1.5rem 0 2rem' }}>
           <div style={{ ...WRAP, marginBottom: '1.25rem' }}>
             <h1 style={{ color: 'var(--text-primary)', fontSize: 'clamp(1.5rem, 4vw, 2.25rem)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.2, margin: '0 0 0.5rem' }}>
-              UFO FPS Test — See 30, 60, 120 and 144 FPS
+              UFO Test: Check Your FPS and Refresh Rate
             </h1>
             <p style={{ ...BODY, fontSize: '1rem', margin: 0 }}>
-              Watch objects move at 30, 60, 120 and 144 FPS at once and see how much smoother high frame rates really look.
+              Watch objects move at 30, 60, 120 and 144 FPS at once, see your real refresh rate, and spot motion blur and ghosting.
             </p>
           </div>
           <ToolStage fullscreen>
@@ -157,17 +179,17 @@ export default function UFOTestPage() {
           </ToolStage>
           <div style={{ ...WRAP, marginTop: '1.5rem' }}>
             <QuickAnswer>
-              A UFO FPS test animates objects at 30, 60, 120, and 144 FPS at the same time so you can see how much smoother high frame rates look. It also detects your real refresh rate and reveals ghosting, so you can tell whether your monitor shows every frame your GPU sends.
+              The UFO test (also called the alien test) animates objects at 30, 60, 120, and 144 FPS at the same time so you can see how much smoother high frame rates look. It also detects your real refresh rate and reveals ghosting, so you can tell whether your monitor shows every frame your GPU sends.
             </QuickAnswer>
           </div>
         </section>
 
-        {/* What is UFO FPS Test */}
+        {/* What is the UFO Test */}
         <section style={SEC}>
           <div style={WRAP}>
-            <h2 style={H2}>What Is the UFO FPS Test?</h2>
+            <h2 style={H2}>What Is the UFO Test?</h2>
             <p style={BODY}>
-              The UFO FPS test shows four horizontal tracks with objects moving at different frame rates: 30, 60, 120, and 144 FPS. Each track travels at the same on-screen speed but updates at a different rate, so the visual difference between 30 and 144 FPS is immediately obvious. The test also detects your real monitor refresh rate live and helps you spot ghosting and motion blur. It is the fastest way to see why gamers chase high frame rates and whether your screen can actually display them. You may also see this test called the alien FPS test or, in Spanish and French, the ovni FPS test, but they all work the same way.
+              The UFO test shows four horizontal lanes with objects moving at different frame rates: 30, 60, 120, and 144 FPS. Each lane travels at the same on-screen speed but updates at a different rate, so the visual difference between 30 and 144 FPS is immediately obvious. The test also detects your real monitor refresh rate live and helps you spot ghosting and motion blur. It is the fastest way to see why gamers chase high frame rates and whether your screen can actually display them. You may also see this test called the alien FPS test or, in Spanish and Portuguese, the ovni test, but they all work the same way.
             </p>
           </div>
         </section>
@@ -190,11 +212,11 @@ export default function UFOTestPage() {
         {/* Track data */}
         <section style={SEC}>
           <div style={WRAP}>
-            <h2 style={H2}>What the FPS Tracks Mean</h2>
+            <h2 style={H2}>What the FPS Lanes Mean</h2>
             <div style={{ overflowX: 'auto', marginBottom: '2rem' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem', minWidth: '420px' }}>
                 <thead>
-                  <tr>{['Track', 'Frame Rate', 'Frame Time', 'Best For'].map(h => <th key={h} style={TH}>{h}</th>)}</tr>
+                  <tr>{['Lane', 'Frame Rate', 'Frame Time', 'Best For'].map(h => <th key={h} style={TH}>{h}</th>)}</tr>
                 </thead>
                 <tbody>
                   {TRACKS.map((row, i) => (
@@ -216,12 +238,22 @@ export default function UFOTestPage() {
           </div>
         </section>
 
-        {/* Refresh rate comparison */}
+        {/* UFO Test at 120Hz */}
         <section style={{ ...SEC, backgroundColor: 'var(--bg-secondary)' }}>
           <div style={WRAP}>
-            <h2 style={H2}>UFO Test: 60Hz vs 120Hz vs 144Hz vs 240Hz</h2>
+            <h2 style={H2}>UFO Test at 120Hz</h2>
+            <p style={BODY}>
+              At 120Hz your monitor draws a new frame every 8.3 milliseconds, twice as often as a 60Hz screen. In the UFO test the 120 FPS lane looks noticeably cleaner than the 60 FPS lane: the ball holds its shape instead of smearing, and the edges stay sharp while it moves. If you came here searching for &quot;ufo test 120 fps&quot;, push the speed slider higher and watch the 60 and 120 lanes next to each other, because the gap is easiest to see at high speed. If the 120 lane looks exactly like the 60 lane, your monitor is almost certainly running at 60Hz and cannot show the extra frames yet. Scroll down to the wrong-Hz section to fix that.
+            </p>
+          </div>
+        </section>
+
+        {/* UFO Test at 144Hz, 165Hz and 240Hz */}
+        <section style={SEC}>
+          <div style={WRAP}>
+            <h2 style={H2}>UFO Test at 144Hz, 165Hz and 240Hz</h2>
             <p style={{ ...BODY, marginBottom: '1.5rem' }}>
-              The higher your refresh rate, the shorter each frame stays on screen, and the less motion blur the UFO leaves behind. This is why a 240Hz monitor looks dramatically sharper in motion than a 60Hz one, even though the still image is identical.
+              Push past 120 and each step still shaves time off every frame. A 144Hz panel shows a frame every 6.9 ms, 165Hz every 6.1 ms, and 240Hz every 4.2 ms. The still image is identical at every rate. What changes is motion: the faster the refresh, the less the moving UFO blurs and the sharper fast flicks feel. The jump from 60 to 144 is obvious to most people, while 144 to 240 is subtle and you mostly feel it in fast games rather than see it in a demo like this. Match your in-game FPS to your refresh rate to get the full benefit, put any two rates head to head with the <Link href="/tools/frame-comparison" style={LINK}>frame rate comparison tool</Link>, and if you play a tactical shooter see our guide to <Link href="/blog/good-fps-for-valorant" style={LINK}>a good FPS for Valorant</Link>.
             </p>
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem', minWidth: '460px' }}>
@@ -233,8 +265,8 @@ export default function UFOTestPage() {
                     ['60Hz',  '16.7ms', 'Heavy blur',     'Web, video, casual gaming'],
                     ['120Hz', '8.3ms',  'Much sharper',   'Smooth gaming'],
                     ['144Hz', '6.9ms',  'Very sharp',     'Competitive gaming (most popular)'],
+                    ['165Hz', '6.1ms',  'Very sharp',     'Competitive gaming'],
                     ['240Hz', '4.2ms',  'Near-perfect',   'Esports and fast FPS'],
-                    ['360Hz', '2.8ms',  'Elite clarity',  'Pro tournaments'],
                   ].map((row, i) => (
                     <tr key={row[0]} style={{ backgroundColor: i % 2 === 0 ? 'var(--bg-primary)' : 'var(--bg-card)' }}>
                       <td style={{ ...TD, color: 'var(--accent)', fontWeight: 700 }}>{row[0]}</td>
@@ -246,6 +278,16 @@ export default function UFOTestPage() {
                 </tbody>
               </table>
             </div>
+          </div>
+        </section>
+
+        {/* Why it is called the alien test */}
+        <section style={{ ...SEC, backgroundColor: 'var(--bg-secondary)' }}>
+          <div style={WRAP}>
+            <h2 style={H2}>Why It Is Called the Alien Test</h2>
+            <p style={BODY}>
+              Ever searched &quot;alien test&quot; or &quot;alien fps test&quot; and landed on a page full of little flying saucers? That is this test. The moving object is a UFO, so people call it the alien test, the alien refresh rate test, or the alien Hz test. In Spanish and Portuguese it is the ovni test, because ovni is their word for UFO. It is all the same motion test. The name is not official and there is no actual alien involved, just a glowing disc that moves across the screen so your eyes have something to lock onto while you judge smoothness and ghosting.
+            </p>
           </div>
         </section>
 
@@ -281,6 +323,36 @@ export default function UFOTestPage() {
           </div>
         </section>
 
+        {/* Why my UFO test shows the wrong Hz */}
+        <section style={{ ...SEC, backgroundColor: 'var(--bg-secondary)' }}>
+          <div style={WRAP}>
+            <h2 style={H2}>Why My UFO Test Shows the Wrong Hz</h2>
+            <p style={{ ...BODY, marginBottom: '1.5rem' }}>
+              Seeing 60Hz when you paid for a 144Hz monitor? The test reads the real frame rate your browser is getting, so a wrong number almost always means something upstream is capping it. Work through these in order.
+            </p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem', maxWidth: '720px' }}>
+              {WRONG_HZ.map(([label, text]) => (
+                <p key={label} style={BODY}>
+                  <strong style={{ color: 'var(--text-primary)' }}>{label}:</strong> {text}
+                </p>
+              ))}
+            </div>
+            <p style={{ ...BODY, marginTop: '1.5rem' }}>
+              Still stuck at 60 after all of that? The full walkthrough is in our guide on <Link href="/blog/ufo-fps-test" style={LINK}>why your UFO test is stuck at 60 FPS</Link>, and you can confirm your real number with the <Link href="/tools/hz-detector" style={LINK}>monitor Hz detector</Link>.
+            </p>
+          </div>
+        </section>
+
+        {/* How to use on phone or tablet */}
+        <section style={SEC}>
+          <div style={WRAP}>
+            <h2 style={H2}>How to Use the UFO Test on a Phone or Tablet</h2>
+            <p style={BODY}>
+              The UFO test works right in your phone or tablet browser, no app needed. Open this page in Chrome, Safari, or any modern mobile browser and the test starts on its own. A few tips for mobile: turn the screen brightness up, because dark rooms and dim screens make ghosting much harder to judge. Leave the phone on charge or in performance mode, since battery savers quietly lower the refresh rate on a lot of phones. Many newer phones run 90Hz or 120Hz screens, so the smoother lanes should look noticeably cleaner than 60. Hold the device steady and watch one lane at a time. Want to also check your reflexes on that screen? Try the <Link href="/tools/fps-reaction-test" style={LINK}>FPS reaction test</Link> next.
+            </p>
+          </div>
+        </section>
+
         {/* How to read results */}
         <section style={{ ...SEC, backgroundColor: 'var(--bg-secondary)' }}>
           <div style={WRAP}>
@@ -290,13 +362,19 @@ export default function UFOTestPage() {
               <p style={BODY}><strong style={{ color: 'var(--text-primary)' }}>Faint shadow behind it:</strong> mild ghosting. Try raising your monitor overdrive setting one level in the OSD menu.</p>
               <p style={BODY}><strong style={{ color: 'var(--text-primary)' }}>Long dark smear:</strong> heavy ghosting, common on slow VA panels. Increase overdrive or consider a faster monitor.</p>
               <p style={BODY}><strong style={{ color: 'var(--text-primary)' }}>Bright white halo ahead of it:</strong> overdrive overshoot. Your setting is too high, so lower it one step.</p>
-              <p style={BODY}><strong style={{ color: 'var(--text-primary)' }}>All tracks look identical:</strong> your monitor is capped at 60Hz. Check Windows display settings and your cable, then run our <Link href="/tools/hz-detector" style={{ color: 'var(--accent)' }}>monitor Hz detector</Link> to confirm your real refresh rate.</p>
+              <p style={BODY}><strong style={{ color: 'var(--text-primary)' }}>All lanes look identical:</strong> your monitor is capped at 60Hz. Check Windows display settings and your cable, then run our <Link href="/tools/hz-detector" style={LINK}>monitor Hz detector</Link> to confirm your real refresh rate.</p>
             </div>
-            <p style={{ ...BODY, marginTop: '1.5rem' }}>
-              Stuck at 60 FPS even after checking your monitor? Read our full guide on <Link href="/blog/ufo-fps-test" style={{ color: 'var(--accent)' }}>why your UFO test is stuck at 60 FPS</Link> for every fix in order.
-            </p>
           </div>
         </section>
+
+        {OWNER_RESULT && (
+          <section style={SEC}>
+            <div style={WRAP}>
+              <h2 style={H2}>My Own UFO Test Result</h2>
+              <p style={BODY}>{OWNER_RESULT}</p>
+            </div>
+          </section>
+        )}
 
         {/* FAQ */}
         <section style={{ ...SEC, backgroundColor: 'var(--bg-secondary)', borderBottom: 'none' }}>

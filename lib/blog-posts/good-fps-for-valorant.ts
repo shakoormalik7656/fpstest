@@ -2,7 +2,7 @@ import type { BlogPost } from './types'
 
 const post: BlogPost = {
   slug: 'good-fps-for-valorant',
-  title: 'Good FPS for Valorant: Is 60, 144 or 240 Enough?',
+  title: 'What Is a Good FPS for Valorant?',
   metaTitle: 'Good FPS for Valorant: Is 60, 144 or 240 Enough?',
   metaDescription:
     'What is a good FPS for Valorant? 60 is the floor, 144 matches most monitors, and 240+ is ideal for ranked. Here is how much FPS you actually need and why.',

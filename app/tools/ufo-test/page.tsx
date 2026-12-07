@@ -90,6 +90,21 @@ const FAQ_ITEMS = [
     answer:
       'No. This is an independent UFO motion test and is not affiliated with TestUFO by Blur Busters. It is our own free tool that runs the same kind of moving-object test so you can check frame rates, your refresh rate, and ghosting.',
   },
+  {
+    question: 'Why does my UFO test show only 60 FPS on a 144Hz monitor?',
+    answer:
+      'The most common cause is Windows display settings being set to 60Hz. Right click your desktop, go to Display Settings, then Advanced Display, and set your refresh rate to 144Hz. Also check your cable, since older HDMI cables can cap the refresh rate.',
+  },
+  {
+    question: 'What is the difference between the UFO test and a regular FPS counter?',
+    answer:
+      'A software FPS counter like MSI Afterburner shows what your GPU produces. The UFO test shows what your monitor actually displays and what your eyes perceive. You can have 300 FPS from your GPU but still only see 60 on a 60Hz monitor.',
+  },
+  {
+    question: 'Why does my FPS drop when I move my mouse during the test?',
+    answer:
+      'High polling rate mice (1000Hz and above) can flood the CPU with interrupt requests and disrupt the browser rendering thread. Lower your mouse polling rate to 500Hz for the test, or run it without moving the mouse.',
+  },
 ]
 
 const FAQ_SCHEMA = {
@@ -122,8 +137,9 @@ const TRACKS = [
 // Why a UFO test can read the wrong Hz. Practical fixes only, no invented stats.
 const WRONG_HZ = [
   ['Windows display settings', 'Windows often defaults a new monitor to 60Hz. Go to Settings, System, Display, Advanced display and set the refresh rate to its highest option.'],
-  ['Your cable', 'An old or cheap HDMI cable can cap high refresh rates. Use the DisplayPort cable, or a certified high-speed HDMI cable, that came with the monitor.'],
+  ['Your cable', 'HDMI 2.0 can cap you at 120Hz at 1080p, so for 144Hz and above use DisplayPort 1.4 or HDMI 2.1. The cheap cable in the box is often the culprit.'],
   ['The right port', 'Plug into your graphics card, not the motherboard video output, and skip cheap adapters that limit bandwidth.'],
+  ['Outdated GPU drivers', 'Old Nvidia or AMD drivers can output the wrong refresh rate. Update to the latest version and confirm the rate in your GPU control panel.'],
   ['Power saving', 'Laptops and phones drop the refresh rate on battery to save power. Plug in and switch to a high performance power mode.'],
   ['Browser and other tabs', 'Heavy tabs, screen recording, or a laggy extension can drag the measured rate down. Close them and run the test again.'],
   ['V-Sync or a frame cap', 'A cap set in your GPU control panel or a game can hold the browser to 60. Check your driver settings and turn off any global frame limit.'],
@@ -338,7 +354,7 @@ export default function UFOTestPage() {
               ))}
             </div>
             <p style={{ ...BODY, marginTop: '1.5rem' }}>
-              Still stuck at 60 after all of that? The full walkthrough is in our guide on <Link href="/blog/ufo-fps-test" style={LINK}>why your UFO test is stuck at 60 FPS</Link>, and you can confirm your real number with the <Link href="/tools/hz-detector" style={LINK}>monitor Hz detector</Link>.
+              Still stuck at 60 after all of that? Confirm your real number with the <Link href="/tools/hz-detector" style={LINK}>monitor Hz detector</Link>, then check the accuracy tips lower down the page.
             </p>
           </div>
         </section>
@@ -363,6 +379,60 @@ export default function UFOTestPage() {
               <p style={BODY}><strong style={{ color: 'var(--text-primary)' }}>Long dark smear:</strong> heavy ghosting, common on slow VA panels. Increase overdrive or consider a faster monitor.</p>
               <p style={BODY}><strong style={{ color: 'var(--text-primary)' }}>Bright white halo ahead of it:</strong> overdrive overshoot. Your setting is too high, so lower it one step.</p>
               <p style={BODY}><strong style={{ color: 'var(--text-primary)' }}>All lanes look identical:</strong> your monitor is capped at 60Hz. Check Windows display settings and your cable, then run our <Link href="/tools/hz-detector" style={LINK}>monitor Hz detector</Link> to confirm your real refresh rate.</p>
+            </div>
+          </div>
+        </section>
+
+        {/* FPS vs Hz */}
+        <section style={SEC}>
+          <div style={WRAP}>
+            <h2 style={H2}>FPS vs Hz: Why Your Monitor Is the Bottleneck</h2>
+            <p style={BODY}>
+              FPS is how many frames your GPU generates each second. Hz is how many times your monitor physically refreshes each second. Your monitor is the final gatekeeper. A 60Hz screen can only show 60 unique frames per second no matter how powerful your GPU is, which is exactly why the UFO test caps at 60 on a 60Hz monitor even when your PC is pushing 300 FPS. The extra frames queue up and get thrown away. This is the difference between a UFO test and a software FPS counter: a counter like MSI Afterburner tells you what your GPU produced, while the UFO test shows you what your monitor actually displayed and what your eyes really saw.
+            </p>
+          </div>
+        </section>
+
+        {/* The science behind the test */}
+        <section style={{ ...SEC, backgroundColor: 'var(--bg-secondary)' }}>
+          <div style={WRAP}>
+            <h2 style={H2}>The Science Behind the Test</h2>
+            <p style={BODY}>
+              On this test the UFO moves at the same on-screen speed on every lane while each lane commits its position at its own frame rate. At 30 FPS each update is held for 33 milliseconds, long enough to create visible steps and blur as your eyes track it. At 144 FPS updates arrive every 6.9 milliseconds and the motion looks far cleaner. Three things are happening at once.
+            </p>
+            <h3 style={{ ...H3, marginTop: '1.5rem' }}>Sample and hold</h3>
+            <p style={BODY}>
+              Modern LCD and OLED screens hold each frame still until the next refresh. Your eyes move continuously but the image stays frozen, and that mismatch is what creates retinal blur at lower frame rates.
+            </p>
+            <h3 style={{ ...H3, marginTop: '1.25rem' }}>Persistence of vision</h3>
+            <p style={BODY}>
+              Your visual system blends images that appear in rapid sequence. At 30 FPS the gap between frames is long enough that motion looks choppy. At 144 FPS the gaps are so short the motion looks fluid and continuous.
+            </p>
+            <h3 style={{ ...H3, marginTop: '1.25rem' }}>Motion picture response time</h3>
+            <p style={BODY}>
+              MPRT describes how much blur your eye perceives during motion, which is different from the Gray-to-Gray (GtG) response time on monitor spec sheets. MPRT is what actually matters for how a game feels, and the display engineers at <a href="https://blurbusters.com" target="_blank" rel="noopener" style={LINK}>Blur Busters</a> have documented it in depth. A browser test cannot measure MPRT as a number, but watching a moving object is the easiest way to see the effect it describes.
+            </p>
+          </div>
+        </section>
+
+        {/* Mouse polling rate */}
+        <section style={SEC}>
+          <div style={WRAP}>
+            <h2 style={H2}>Why FPS Drops When You Move the Mouse</h2>
+            <p style={BODY}>
+              Noticed the frame rate dip while you move the mouse during the test? That is a real, documented issue, not a glitch on your end. High polling rate mice (1000Hz and above) fire a lot of interrupt requests at the CPU every second, and on some systems that overhead disrupts the browser rendering thread and causes frame drops during movement. Microsoft shipped Windows 11 updates to improve high-frequency mouse input handling. If you see it, lower your mouse polling rate to 500Hz for the test, or simply let the UFO run without touching the mouse.
+            </p>
+          </div>
+        </section>
+
+        {/* Accuracy tips */}
+        <section style={{ ...SEC, backgroundColor: 'var(--bg-secondary)' }}>
+          <div style={WRAP}>
+            <h2 style={H2}>How to Get the Most Accurate UFO Test Results</h2>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem', maxWidth: '720px' }}>
+              <p style={BODY}><strong style={{ color: 'var(--text-primary)' }}>Turn off G-Sync or FreeSync:</strong> variable refresh rate adjusts your monitor on the fly, which can make the spacing between UFO positions uneven and harder to read. Disable it before testing.</p>
+              <p style={BODY}><strong style={{ color: 'var(--text-primary)' }}>Close background tabs and apps:</strong> Discord, Spotify, and other programs eating CPU or GPU time can throw off frame pacing and skew the result.</p>
+              <p style={BODY}><strong style={{ color: 'var(--text-primary)' }}>Plug in your laptop:</strong> battery saver throttles both CPU and GPU, which directly caps your browser frame rate. Always test on power.</p>
             </div>
           </div>
         </section>

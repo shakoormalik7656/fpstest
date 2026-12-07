@@ -16,7 +16,6 @@
 - [How to Increase FPS in Minecraft](https://fpstest.pro/blog/how-to-increase-fps-in-minecraft): Boost Minecraft frame rate with the best video settings, Sodium or Optifine, allocated RAM and driver fixes.
 - [How to Increase FPS in Fortnite](https://fpstest.pro/blog/how-to-increase-fps-in-fortnite): Boost Fortnite FPS with the best video settings, Performance Mode and driver fixes.
 - [What Is a Good FPS for Valorant?](https://fpstest.pro/blog/good-fps-for-valorant): Aim for 144+ FPS in Valorant, with target frame rates and the best settings for crisp aim.
-- [Why Is My UFO Test Stuck at 60 FPS? Results Explained](https://fpstest.pro/blog/ufo-fps-test): Common causes of a 60 FPS cap on a faster monitor, the step by step fixes, and how to read your UFO test results.
 
 ## About
 - [About](https://fpstest.pro/about)

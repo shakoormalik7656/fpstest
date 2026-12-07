@@ -177,6 +177,25 @@ section appears automatically. An example is in the comment just above it.
   full/half/quarter of the detected rate; the fixed labels are better for the
   "ufo test 120 fps" / "144" queries, so this was kept on purpose.
 
+## Post-merge addendum (ship pass)
+
+- Valorant H1 restored to "What Is a Good FPS for Valorant?"; new SEO meta
+  title kept.
+- `/blog/ufo-fps-test` merged into `/tools/ufo-test`. New non-duplicate
+  sections moved onto the tool page: "FPS vs Hz: Why Your Monitor Is the
+  Bottleneck", "The Science Behind the Test" (sample and hold, persistence of
+  vision, MPRT), "Why FPS Drops When You Move the Mouse", "How to Get the Most
+  Accurate UFO Test Results" (G-Sync/FreeSync off, close apps, plug in). The
+  wrong-Hz list gained an outdated-GPU-drivers entry and sharper cable detail.
+  3 non-duplicate FAQs added (60 FPS on 144Hz, UFO test vs FPS counter, mouse
+  polling). Duplicate sections/FAQs were dropped. FAQ schema still matches
+  visible text.
+- The post file was deleted, removed from `lib/blog-posts/index.ts` (so it
+  drops out of the generated sitemap) and from `public/llms.txt`. A permanent
+  redirect `/blog/ufo-fps-test -> /tools/ufo-test` was added in
+  `next.config.ts`. Orphan hero image left in `public/images/blog/` (unused,
+  harmless).
+
 ## Needs owner action
 
 1. Fill `OWNER_RESULT` in `app/tools/ufo-test/page.tsx` with your real monitor

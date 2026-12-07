@@ -81,6 +81,16 @@ const FAQ_ITEMS = [
     answer:
       'Reaction time swings with sleep, focus, hydration, caffeine timing, and how warmed up you are. Being tired or cold can add 20 to 50 ms. Test a few rounds and use your best average rather than a single cold attempt.',
   },
+  {
+    question: 'Is this the same as a generic reaction time test?',
+    answer:
+      'It uses the same core idea, clicking the moment the screen changes, but it is built for FPS gaming. The benchmarks, tiers, and tips here are framed for shooters, and the page explains how your monitor refresh rate and frame rate add delay on top of your own reaction time.',
+  },
+  {
+    question: 'Can I use this to warm up before ranked?',
+    answer:
+      'Yes. Many players run a handful of reaction reps before queueing, the same way you would stretch before sport. Do 20 to 30 clicks, take your best average, and treat a slow cold score as normal rather than your real level.',
+  },
 ]
 
 const FAQ_SCHEMA = {
@@ -305,6 +315,16 @@ export default function FPSReactionTestPage() {
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        {/* Why FPS reaction time is its own thing */}
+        <section style={SEC}>
+          <div style={WRAP}>
+            <h2 style={H2}>Why FPS Reaction Time Is Its Own Thing</h2>
+            <p style={{ ...BODY, maxWidth: '720px' }}>
+              A plain reaction test just measures how fast you can click when a color changes. That is a useful baseline, but it is not the full picture for shooters. In an FPS your reaction is the last link in a chain: the server sends an update, your GPU draws the frame, your monitor shows it, and only then do your eyes and hand respond. That is why this test is framed around FPS games. A fast raw reaction still gets wasted if your frame rate is low or your monitor is slow, because the enemy appears on your screen later than on a 144Hz or 240Hz setup. Train the click speed here, then remove the delays around it: raise your frame rate, confirm your real refresh rate with the <Link href="/tools/ufo-test" style={{ color: 'var(--accent)' }}>UFO test</Link>, and dial in your settings with our guide to <Link href="/blog/good-fps-for-valorant" style={{ color: 'var(--accent)' }}>a good FPS for Valorant</Link>.
+            </p>
           </div>
         </section>
 

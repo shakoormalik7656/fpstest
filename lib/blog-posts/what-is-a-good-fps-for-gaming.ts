@@ -3,11 +3,11 @@ import type { BlogPost } from './types'
 const post: BlogPost = {
   slug: 'what-is-a-good-fps-for-gaming',
   title: 'What Is a Good FPS for Gaming?',
-  metaTitle: 'What Is a Good FPS for Gaming? 30 vs 60 vs 120 vs 144',
+  metaTitle: 'What Is a Good FPS for Gaming? 30 vs 60 vs 144 FPS',
   metaDescription:
     'What is a good FPS for gaming? 60 FPS is the smooth baseline, 144 FPS is the competitive sweet spot. Here is what each frame rate feels like and how to check yours.',
   publishedAt: '2026-06-17',
-  lastModified: '2026-06-17',
+  lastModified: '2026-12-07',
   heroImage: '/images/blog/what-is-a-good-fps-for-gaming.webp',
   heroAlt: 'Chart comparing 30, 60, 120, 144 and 240 FPS for gaming smoothness',
   showInlineTool: false,
@@ -17,6 +17,21 @@ const post: BlogPost = {
   excerpt:
     'Short answer: 60 FPS is the smooth baseline, 144 FPS is the competitive sweet spot, and 240 FPS is for pros. Here is what a good FPS really means for your setup.',
   sections: [
+    {
+      heading: 'Good FPS for Gaming at a Glance',
+      content:
+        'Want the short answer? Here is how each common frame rate stacks up. Scroll down for what each one actually feels like and how to check what you are getting.',
+      table: {
+        headers: ['FPS', 'Verdict'],
+        rows: [
+          ['30 FPS', 'Playable but choppy, fine for slow or console games'],
+          ['60 FPS', 'The smooth baseline for most games'],
+          ['120 FPS', 'A clear step up in responsiveness for fast games'],
+          ['144 FPS', 'The competitive sweet spot on a 144Hz monitor'],
+          ['240 FPS', 'For esports and pros on a 240Hz screen'],
+        ],
+      },
+    },
     {
       heading: 'What Is a Good FPS for Gaming?',
       content:
@@ -67,12 +82,12 @@ const post: BlogPost = {
     {
       heading: 'Your Monitor Sets the Ceiling',
       content:
-        'A good FPS is only useful if your monitor can display it. Frame rate is how many frames your GPU produces, and refresh rate (Hz) is how many your monitor can show each second. A 60Hz monitor displays at most 60 of them, so 200 FPS on a 60Hz screen mostly goes to waste. Match your FPS target to your refresh rate: aim for around 60 FPS on a 60Hz panel, 144 FPS on a 144Hz panel, and so on. If you are not sure what your screen runs at, the [monitor Hz detector](/tools/hz-detector) on this site measures it in a few seconds.',
+        'A good FPS is only useful if your monitor can display it. Frame rate is how many frames your GPU produces, and refresh rate (Hz) is how many your monitor can show each second. A 60Hz monitor displays at most 60 of them, so 200 FPS on a 60Hz screen mostly goes to waste. Match your FPS target to your refresh rate: aim for around 60 FPS on a 60Hz panel, 144 FPS on a 144Hz panel, and so on. If you are not sure what your screen runs at, the [monitor Hz detector](/tools/hz-detector) on this site measures it in a few seconds, and the [UFO test](/tools/ufo-test) lets you see how much smoother each refresh rate looks.',
     },
     {
       heading: 'Average FPS Is Not the Whole Story',
       content:
-        'Two systems can both average 100 FPS and feel completely different. What separates them is the 1% low and 0.1% low, which are the average of your slowest 1% and 0.1% of frames. These dips are the stutters and hitches you feel in a firefight. A good FPS result has a 1% low that stays close to the average. If your average is 120 but your 1% low is 40, you have a frame pacing problem that raw FPS will not fix. When you measure your own frame rate, watch the 1% low as closely as the average.',
+        'Two systems can both average 100 FPS and feel completely different. What separates them is the [1% low and 0.1% low](/blog/1-percent-low-fps), which are the average of your slowest 1% and 0.1% of frames. These dips are the stutters and hitches you feel in a firefight. A good FPS result has a 1% low that stays close to the average. If your average is 120 but your 1% low is 40, you have a frame pacing problem that raw FPS will not fix. When you measure your own frame rate, watch the 1% low as closely as the average.',
     },
     {
       heading: 'How to Check Your FPS',

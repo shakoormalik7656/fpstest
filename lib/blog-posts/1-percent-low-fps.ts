@@ -2,12 +2,12 @@ import type { BlogPost } from './types'
 
 const post: BlogPost = {
   slug: '1-percent-low-fps',
-  title: 'What Is 1% Low FPS and Why It Matters',
-  metaTitle: 'What Is 1% Low FPS? 1% and 0.1% Lows Explained',
+  title: 'What Is 1% Low FPS? What Good 1% Lows Look Like',
+  metaTitle: 'What Is 1% Low FPS? What Good 1% Lows Look Like',
   metaDescription:
     '1% low FPS is the average of your slowest 1% of frames. It predicts stutter better than average FPS. Here is what 1% and 0.1% lows mean and how to measure them.',
   publishedAt: '2026-06-17',
-  lastModified: '2026-06-17',
+  lastModified: '2026-12-07',
   heroImage: '/images/blog/1-percent-low-fps.webp',
   heroAlt: 'Frame time graph highlighting 1% low and 0.1% low FPS dips',
   showInlineTool: false,
@@ -20,7 +20,14 @@ const post: BlogPost = {
     {
       heading: 'What Is 1% Low FPS?',
       content:
-        'The 1% low FPS is the average frame rate of your slowest 1% of frames during a test, and the 0.1% low is the average of your slowest 0.1%. They exist because average FPS is misleading. You can average 120 FPS and still feel constant stutter if your frame rate keeps dropping to 40 for short bursts. Those drops are exactly what the 1% and 0.1% lows capture. They are the dips, hitches, and micro-stutters your eyes notice in fast gameplay, which is why experienced players watch them more closely than the average.',
+        'The 1% low FPS is the average frame rate of your slowest 1% of frames during a test, and the 0.1% low is the average of your slowest 0.1%. In plain terms: your average tells you the headline number, while your 1% low tells you how bad the worst moments get. They exist because average FPS is misleading. You can average 120 FPS and still feel constant stutter if your frame rate keeps dropping to 40 for short bursts. Those drops are exactly what the 1% and 0.1% lows capture: the dips, hitches, and micro-stutters your eyes notice in fast gameplay, which is why experienced players watch them more closely than the average. Here is a quick example of why two PCs with the same average can feel completely different.',
+      table: {
+        headers: ['PC', 'Average FPS', '1% Low', 'How It Feels'],
+        rows: [
+          ['PC A', '120 FPS', '95 FPS', 'Smooth and consistent'],
+          ['PC B', '120 FPS', '45 FPS', 'Same average, but stutters in fights'],
+        ],
+      },
     },
     {
       heading: 'How 1% Low Is Calculated',
@@ -40,7 +47,7 @@ const post: BlogPost = {
     {
       heading: 'Why 1% Low Matters More Than Average FPS',
       content:
-        'Smoothness is about consistency, not just peak numbers. Two PCs can both average 100 FPS and feel completely different in a game. The one with a 1% low of 90 feels buttery, while the one with a 1% low of 35 feels like it stutters every few seconds. The closer your 1% low sits to your average, the smoother and more predictable your gameplay. A large gap between average and 1% low is the signature of a frame pacing problem, and it often comes from background apps, thermal throttling, a CPU bottleneck, or storage stutter rather than a weak GPU.',
+        'Smoothness is about consistency, not just peak numbers. Two PCs can both average 100 FPS and feel completely different in a game. The one with a 1% low of 90 feels buttery, while the one with a 1% low of 35 feels like it stutters every few seconds. The closer your 1% low sits to your average, the smoother and more predictable your gameplay. A large gap between average and 1% low is the signature of a frame pacing problem, and it often comes from background apps, thermal throttling, a CPU bottleneck, or storage stutter rather than a weak GPU. This is also why a high average alone does not tell you whether you have [a good FPS for gaming](/blog/what-is-a-good-fps-for-gaming).',
     },
     {
       heading: 'What Causes Low 1% Lows',
@@ -72,7 +79,7 @@ const post: BlogPost = {
     {
       heading: 'How to Test Your 1% Low FPS',
       content:
-        'You do not need heavy software to see your lows. The free [FPS test](/tools/fps-test) on this site records every frame in your browser and reports your average FPS, 1% low, 0.1% low, frame time, jitter, and a performance score, all in about ten seconds with no download. For in-game measurement, tools like [CapFrameX](https://www.capframex.com), [MSI Afterburner](https://www.msi.com/Landing/afterburner/graphics-cards) with RivaTuner, or the built-in benchmarks in many games will report 1% and 0.1% lows over a longer session. Whichever you use, the goal is the same: get your 1% low as close to your average as possible.',
+        'You do not need heavy software to see your lows. The free [FPS test](/tools/fps-test) on this site records every frame in your browser and reports your average FPS, 1% low, 0.1% low, frame time, jitter, and a performance score, all in about ten seconds with no download. Want to see frame pacing with your own eyes? The [UFO test](/tools/ufo-test) makes stutter and uneven motion obvious at a glance, and the [frame rate comparison](/tools/frame-comparison) shows how a smooth rate should look. For in-game measurement, tools like [CapFrameX](https://www.capframex.com), [MSI Afterburner](https://www.msi.com/Landing/afterburner/graphics-cards) with RivaTuner, or the built-in benchmarks in many games will report 1% and 0.1% lows over a longer session. Whichever you use, the goal is the same: get your 1% low as close to your average as possible.',
     },
   ],
   faqs: [

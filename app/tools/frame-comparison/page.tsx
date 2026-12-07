@@ -101,6 +101,13 @@ const COMPARISONS = [
   { comparison: '240 vs 360 FPS', difference: 'Nearly invisible',   who: 'Almost no one' },
 ]
 
+const RATE_CHANGES = [
+  { fps: '30 FPS',  frameTime: '33.3ms', see: 'Visible choppiness in fast motion', bestFor: 'Slow or console games' },
+  { fps: '60 FPS',  frameTime: '16.7ms', see: 'Smooth for most games',             bestFor: 'Standard gaming' },
+  { fps: '120 FPS', frameTime: '8.3ms',  see: 'Noticeably sharper motion',          bestFor: 'Fast-paced smooth gaming' },
+  { fps: '144 FPS', frameTime: '6.9ms',  see: 'Very fluid with low blur',           bestFor: 'Competitive gaming' },
+]
+
 const WRAP: CSSProperties  = { maxWidth: '860px', margin: '0 auto', padding: '0 1.25rem' }
 const H2:   CSSProperties  = { color: 'var(--text-primary)', fontSize: 'clamp(1.25rem, 3vw, 1.625rem)', fontWeight: 700, letterSpacing: '-0.02em', margin: '0 0 1rem' }
 const H3:   CSSProperties  = { color: 'var(--accent)', fontSize: '1.0625rem', fontWeight: 600, margin: '0 0 0.75rem' }
@@ -198,6 +205,43 @@ export default function FrameComparisonPage() {
             <h3 style={H3}>Which FPS Is Right for You?</h3>
             <p style={{ ...BODY, maxWidth: '720px' }}>
               For casual gaming and browsing 60 FPS is perfectly fine. Competitive FPS players benefit most from 144 FPS and above. The returns diminish past 240 FPS for most people. Match your target FPS to your monitor refresh rate for best results. Not sure what your screen can show? Run the <Link href="/tools/hz-detector" style={{ color: 'var(--accent)' }}>refresh rate test</Link>, or see all four rates at once on the <Link href="/tools/ufo-test" style={{ color: 'var(--accent)' }}>UFO FPS test</Link>.
+            </p>
+          </div>
+        </section>
+
+        {/* What changes at each frame rate */}
+        <section style={{ ...SEC, backgroundColor: 'var(--bg-secondary)' }}>
+          <div style={WRAP}>
+            <h2 style={H2}>What Changes at Each Frame Rate</h2>
+            <p style={{ ...BODY, marginBottom: '1.5rem' }}>
+              Every jump in frame rate does the same two things: it shortens how long each frame stays on screen, and it narrows the gap between what happens in the game and what you see. The table below breaks down the four most common targets, 30 vs 60 vs 120 vs 144 FPS, and what actually changes as you climb. Frame time is simple math, one second divided by the frame rate, and it is the clearest way to understand why higher FPS feels more responsive.
+            </p>
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem', minWidth: '460px' }}>
+                <thead>
+                  <tr>{['Frame Rate', 'Frame Time', 'What You See', 'Best For'].map(h => <th key={h} style={TH}>{h}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {RATE_CHANGES.map((row, i) => (
+                    <tr key={row.fps} style={{ backgroundColor: i % 2 === 0 ? 'var(--bg-primary)' : 'var(--bg-card)' }}>
+                      <td style={{ ...TD, color: 'var(--accent)', fontWeight: 700 }}>{row.fps}</td>
+                      <td style={TD}>{row.frameTime}</td>
+                      <td style={TD}>{row.see}</td>
+                      <td style={TD}>{row.bestFor}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        {/* 60 vs 144 */}
+        <section style={SEC}>
+          <div style={WRAP}>
+            <h2 style={H2}>60 FPS vs 144 FPS: Is the Difference Worth It?</h2>
+            <p style={{ ...BODY, maxWidth: '720px' }}>
+              The most searched comparison is 60 FPS versus 144 FPS, and for good reason. It is the jump most gamers actually make when they upgrade a monitor. At 60 FPS each frame holds for 16.7 ms; at 144 that drops to 6.9 ms, so motion looks cleaner and your aim feels more connected. Set the left panel to 60 and the right to 144 above, then watch them move together. If both panels look identical, your screen is capped at 60Hz and cannot show the extra frames yet. To see all four rates moving at once instead of just two, open the <Link href="/tools/ufo-test" style={{ color: 'var(--accent)' }}>UFO test</Link>. To measure the real frame rate your browser is hitting right now, run the <Link href="/tools/fps-test" style={{ color: 'var(--accent)' }}>FPS test</Link>.
             </p>
           </div>
         </section>

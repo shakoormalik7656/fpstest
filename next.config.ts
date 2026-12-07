@@ -40,6 +40,12 @@ const nextConfig: NextConfig = {
         destination: 'https://fpstest.pro/:path*',
         permanent: true,
       },
+      {
+        // The UFO blog guide was merged into the tool page (growth-dec).
+        source: '/blog/ufo-fps-test',
+        destination: '/tools/ufo-test',
+        permanent: true,
+      },
     ]
   },
   async headers() {

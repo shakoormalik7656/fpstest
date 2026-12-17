@@ -19,9 +19,9 @@ const HOWTO_SCHEMA = buildHowToSchema(
   HOW_TO_STEPS.map(s => ({ name: s, text: s })),
 )
 
-const META_TITLE = 'UFO Test: Alien FPS and Refresh Rate Test (60 to 240Hz)'
+const META_TITLE = 'UFO Test – Alien FPS, 120Hz Refresh Rate & Ghosting Check'
 const META_DESC =
-  'Free UFO test, also the alien test. Watch motion at 30, 60, 120 and 144 FPS, see your refresh rate, motion blur and ghosting. Works in your browser.'
+  'Free UFO test: see your detected Hz instantly, compare 30 to 144 FPS lanes, and check ghosting and motion blur. Works on phone and monitor, no download.'
 const CANONICAL = 'https://fpstest.pro/tools/ufo-test'
 
 export const metadata: Metadata = {
@@ -182,10 +182,10 @@ export default function UFOTestPage() {
         <section style={{ borderBottom: '1px solid var(--border-color)', padding: '1.5rem 0 2rem' }}>
           <div style={{ ...WRAP, marginBottom: '1.25rem' }}>
             <h1 style={{ color: 'var(--text-primary)', fontSize: 'clamp(1.5rem, 4vw, 2.25rem)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.2, margin: '0 0 0.5rem' }}>
-              UFO Test: Check Your FPS and Refresh Rate
+              UFO Test: Check Your FPS, Refresh Rate and Ghosting
             </h1>
             <p style={{ ...BODY, fontSize: '1rem', margin: 0 }}>
-              Watch objects move at 30, 60, 120 and 144 FPS at once, see your real refresh rate, and spot motion blur and ghosting.
+              Watch objects move at 30, 60, 120 and 144 FPS at once, see your real refresh rate, and spot motion blur and ghosting. Then <Link href="/tools/hz-detector" style={LINK}>measure your exact refresh rate</Link> or put two rates head to head in the <Link href="/tools/frame-comparison" style={LINK}>frame rate comparison tool</Link>.
             </p>
           </div>
           <ToolStage fullscreen>
@@ -197,6 +197,25 @@ export default function UFOTestPage() {
             <QuickAnswer>
               The UFO test (also called the alien test) animates objects at 30, 60, 120, and 144 FPS at the same time so you can see how much smoother high frame rates look. It also detects your real refresh rate and reveals ghosting, so you can tell whether your monitor shows every frame your GPU sends.
             </QuickAnswer>
+            <nav aria-label="Jump to section" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginTop: '1rem' }}>
+              {[
+                { href: '#enable-120hz', label: '120Hz setup' },
+                { href: '#ghosting', label: 'Ghosting' },
+                { href: '#wrong-hz', label: 'Wrong Hz fixes' },
+              ].map(j => (
+                <a
+                  key={j.href}
+                  href={j.href}
+                  style={{
+                    color: 'var(--accent)', border: '1px solid var(--border-color)',
+                    borderRadius: '0.5rem', padding: '0.4rem 0.875rem', fontSize: '0.8125rem',
+                    fontWeight: 600, textDecoration: 'none',
+                  }}
+                >
+                  {j.label}
+                </a>
+              ))}
+            </nav>
           </div>
         </section>
 
@@ -255,7 +274,7 @@ export default function UFOTestPage() {
         </section>
 
         {/* UFO Test at 120Hz */}
-        <section style={{ ...SEC, backgroundColor: 'var(--bg-secondary)' }}>
+        <section id="enable-120hz" style={{ ...SEC, backgroundColor: 'var(--bg-secondary)', scrollMarginTop: '1.5rem' }}>
           <div style={WRAP}>
             <h2 style={H2}>UFO Test at 120Hz</h2>
             <p style={BODY}>
@@ -308,7 +327,7 @@ export default function UFOTestPage() {
         </section>
 
         {/* Ghosting & motion blur */}
-        <section style={SEC}>
+        <section id="ghosting" style={{ ...SEC, scrollMarginTop: '1.5rem' }}>
           <div style={WRAP}>
             <h2 style={H2}>Ghosting and Motion Blur: What to Look For</h2>
             <p style={BODY}>
@@ -340,7 +359,7 @@ export default function UFOTestPage() {
         </section>
 
         {/* Why my UFO test shows the wrong Hz */}
-        <section style={{ ...SEC, backgroundColor: 'var(--bg-secondary)' }}>
+        <section id="wrong-hz" style={{ ...SEC, backgroundColor: 'var(--bg-secondary)', scrollMarginTop: '1.5rem' }}>
           <div style={WRAP}>
             <h2 style={H2}>Why My UFO Test Shows the Wrong Hz</h2>
             <p style={{ ...BODY, marginBottom: '1.5rem' }}>

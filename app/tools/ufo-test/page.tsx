@@ -25,7 +25,7 @@ const META_DESC =
 const CANONICAL = 'https://fpstest.pro/tools/ufo-test'
 
 export const metadata: Metadata = {
-  title: META_TITLE,
+  title: { absolute: META_TITLE },
   description: META_DESC,
   alternates: { canonical: CANONICAL },
   openGraph: {

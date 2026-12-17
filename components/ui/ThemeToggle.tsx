@@ -1,41 +1,41 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 import { Sun, Moon } from 'lucide-react'
 
-export default function ThemeToggle() {
-  const [mounted, setMounted] = useState(false)
-  const [isDark, setIsDark] = useState(true)
+// Theme is stored in localStorage under 'theme'. Dark is the default unless the
+// value is explicitly 'light'. We read it through useSyncExternalStore so the
+// component derives state from the store instead of setting state in an effect.
+const listeners = new Set<() => void>()
 
-  useEffect(() => {
-    const stored = localStorage.getItem('theme')
-    const dark = stored !== 'light'
-    setIsDark(dark)
-    if (dark) {
-      document.documentElement.classList.add('dark')
-    } else {
-      document.documentElement.classList.remove('dark')
-    }
-    setMounted(true)
-  }, [])
-
-  const toggle = () => {
-    const next = !isDark
-    setIsDark(next)
-    if (next) {
-      document.documentElement.classList.add('dark')
-      localStorage.setItem('theme', 'dark')
-    } else {
-      document.documentElement.classList.remove('dark')
-      localStorage.setItem('theme', 'light')
-    }
+function subscribe(onChange: () => void) {
+  listeners.add(onChange)
+  window.addEventListener('storage', onChange)
+  return () => {
+    listeners.delete(onChange)
+    window.removeEventListener('storage', onChange)
   }
+}
 
-  if (!mounted) return <div style={{ width: 30, height: 30 }} />
+const getSnapshot = () => localStorage.getItem('theme') !== 'light'
+const getServerSnapshot = () => true
+
+function setTheme(dark: boolean) {
+  localStorage.setItem('theme', dark ? 'dark' : 'light')
+  listeners.forEach(l => l())
+}
+
+export default function ThemeToggle() {
+  const isDark = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
+
+  // Sync the <html> class with the current theme (an external system).
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDark)
+  }, [isDark])
 
   return (
     <button
-      onClick={toggle}
+      onClick={() => setTheme(!isDark)}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       style={{
         background: 'none',

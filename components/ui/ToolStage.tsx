@@ -1,7 +1,18 @@
 'use client'
 
-import { useRef, useState, useEffect, type ReactNode, type CSSProperties } from 'react'
+import { useRef, useSyncExternalStore, type ReactNode, type CSSProperties } from 'react'
 import { Maximize, Minimize } from 'lucide-react'
+
+// Fullscreen state is owned by the browser, so read it through
+// useSyncExternalStore rather than mirroring it into state inside an effect.
+function subscribeFullscreen(onChange: () => void) {
+  document.addEventListener('fullscreenchange', onChange)
+  return () => document.removeEventListener('fullscreenchange', onChange)
+}
+const getIsFull = () => Boolean(document.fullscreenElement)
+const getServerFalse = () => false
+const noopSubscribe = () => () => {}
+const getCanFull = () => typeof document !== 'undefined' && document.fullscreenEnabled
 
 const OUTER: CSSProperties = {
   width: '100%',
@@ -40,15 +51,8 @@ export default function ToolStage({
   fullscreen?: boolean
 }) {
   const stageRef = useRef<HTMLDivElement>(null)
-  const [isFull, setIsFull] = useState(false)
-  const [canFull, setCanFull] = useState(false)
-
-  useEffect(() => {
-    setCanFull(typeof document !== 'undefined' && document.fullscreenEnabled)
-    const onChange = () => setIsFull(Boolean(document.fullscreenElement))
-    document.addEventListener('fullscreenchange', onChange)
-    return () => document.removeEventListener('fullscreenchange', onChange)
-  }, [])
+  const isFull = useSyncExternalStore(subscribeFullscreen, getIsFull, getServerFalse)
+  const canFull = useSyncExternalStore(noopSubscribe, getCanFull, getServerFalse)
 
   const toggle = () => {
     const el = stageRef.current

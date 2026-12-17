@@ -28,7 +28,7 @@ export default function PrivacyPolicyPage() {
     <div style={{ backgroundColor: 'var(--bg-primary)' }}>
       <div style={WRAP}>
         <h1 style={H1}>Privacy Policy</h1>
-        <p style={MUTED}>Last updated: July 2026</p>
+        <p style={MUTED}>Last updated: December 17, 2026</p>
 
         <h2 style={H2}>Overview</h2>
         <p style={P}>
@@ -45,19 +45,23 @@ export default function PrivacyPolicyPage() {
           else.
         </p>
 
-        <h2 style={H2}>Analytics (Only With Your Consent)</h2>
+        <h2 style={H2}>Analytics (Cookieless Until You Consent)</h2>
         <p style={P}>
-          We use Google Analytics 4 to understand which tools people find useful. Google
-          Analytics does not run unless you click Accept on the consent banner. If you accept,
-          Google Analytics sets cookies and collects data such as your IP address (anonymized),
-          approximate location, browser and device type, and the pages you visit. This data is
-          processed by Google under their{' '}
+          We use Google Analytics 4 with Google Consent Mode to understand which tools people
+          find useful. The Google tag loads on every page, but until you click Accept on the
+          consent banner it runs in a cookieless mode: it sets no cookies and sends only
+          aggregated, non-identifying measurement signals (for example a page view), with no
+          advertising or analytics cookies and no cross-site identifiers.
+        </p>
+        <p style={P}>
+          If you accept, Google Analytics then sets cookies and collects data such as your IP
+          address (anonymized), approximate location, browser and device type, and the pages you
+          visit. This data is processed by Google under their{' '}
           <a href="https://policies.google.com/privacy" style={{ color: 'var(--accent)' }} rel="noopener noreferrer" target="_blank">
             privacy policy
           </a>
-          . If you decline, no analytics scripts load and no analytics cookies are set. You can
-          change your choice at any time by clearing this site&apos;s data in your browser
-          settings.
+          . If you decline, the tag stays in cookieless mode and sets no cookies. You can change
+          your choice at any time by clearing this site&apos;s data in your browser settings.
         </p>
 
         <h2 style={H2}>Local Storage</h2>
@@ -78,16 +82,42 @@ export default function PrivacyPolicyPage() {
 
         <h2 style={H2}>Advertising</h2>
         <p style={P}>
-          We do not currently serve ads. If we introduce advertising in the future (for example
-          Google AdSense), we will update this policy first, disclose the ad partner, and — where
-          required — ask for your consent before any advertising cookies are set.
+          We are preparing to show ads through Google AdSense to help keep these tools free.
+          Ads are not displayed on the site yet. When they are, Google is a third-party vendor
+          that uses cookies and similar technologies to serve ads based on your visits to this
+          and other sites.
+        </p>
+        <p style={P}>
+          Advertising and personalization cookies are governed by the same consent banner as
+          analytics. By default they are denied, and they are only enabled after you click
+          Accept. If you decline, Google does not set personalized advertising cookies. You can
+          change your choice at any time by clearing this site&apos;s data in your browser.
+        </p>
+        <p style={P}>
+          You can also manage or opt out of personalized advertising through{' '}
+          <a href="https://adssettings.google.com" style={{ color: 'var(--accent)' }} rel="noopener noreferrer" target="_blank">
+            Google Ads Settings
+          </a>
+          ,{' '}
+          <a href="https://optout.aboutads.info" style={{ color: 'var(--accent)' }} rel="noopener noreferrer" target="_blank">
+            aboutads.info
+          </a>
+          , or{' '}
+          <a href="https://www.youronlinechoices.eu" style={{ color: 'var(--accent)' }} rel="noopener noreferrer" target="_blank">
+            Your Online Choices
+          </a>
+          {' '}(EU). How Google uses advertising data is described in{' '}
+          <a href="https://policies.google.com/technologies/partner-sites" style={{ color: 'var(--accent)' }} rel="noopener noreferrer" target="_blank">
+            Google&apos;s partner sites policy
+          </a>
+          .
         </p>
 
         <h2 style={H2}>What We Do Not Collect</h2>
         <ul style={{ paddingLeft: '1.25rem', margin: '0 0 1rem' }}>
           <li style={LI}>No accounts, passwords, or personal profiles</li>
           <li style={LI}>No test results or hardware benchmarks sent to our servers</li>
-          <li style={LI}>No sale or sharing of personal data with third parties</li>
+          <li style={LI}>No sale of your personal data</li>
         </ul>
 
         <h2 style={H2}>Your Rights</h2>

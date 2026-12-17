@@ -343,7 +343,7 @@ export default function HomePage() {
                 FPS (frames per second) is how many frames your system produces. Refresh rate (measured in Hz) is how many times your monitor redraws the screen each second. They are not the same thing, and your monitor is the final bottleneck. A 60Hz monitor can only display 60 frames per second no matter how many your GPU pushes, so running 240 FPS on a 60Hz screen wastes most of those frames.
               </p>
               <p style={BODY_S}>
-                Want to see this with your own eyes? The <Link href="/tools/ufo-test" style={{ color: 'var(--accent)' }}>UFO FPS test</Link> animates objects at 30, 60, 120, and 144 FPS side by side so you can spot the difference instantly. To find your screen&apos;s real refresh rate, run the <Link href="/tools/hz-detector" style={{ color: 'var(--accent)' }}>monitor Hz detector</Link>. And if you care about the dips that cause stutter, the full <Link href="/tools/fps-test" style={{ color: 'var(--accent)' }}>FPS tester and benchmark</Link> reports your 1% low and 0.1% low frame rates.
+                Want to see this with your own eyes? The <Link href="/tools/ufo-test" style={{ color: 'var(--accent)' }}>UFO FPS test</Link> animates objects at 30, 60, 120, and 144 FPS side by side so you can spot the difference instantly. To find your screen&apos;s real refresh rate, run the <Link href="/tools/hz-detector" style={{ color: 'var(--accent)' }}>monitor Hz detector</Link>. And if you care about the dips that cause stutter, the full <Link href="/tools/fps-test" style={{ color: 'var(--accent)' }}>FPS tester and benchmark</Link> reports your 1% low and worst frame.
               </p>
             </div>
           </div>

@@ -53,7 +53,7 @@ const FAQ_ITEMS = [
   {
     question: 'Is the UFO test free?',
     answer:
-      'Yes. The UFO test on this page is completely free, with no download, no signup, and no ads. Open the page and it starts running in your browser right away.',
+      'Yes. The UFO test on this page is completely free, with no download and no signup. Open the page and it starts running in your browser right away.',
   },
   {
     question: 'What does the UFO test at 120Hz show?',

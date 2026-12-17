@@ -20,21 +20,24 @@ const LEGACY = '2026-05-26'
 // Routes reworked in the 2026-12-07 growth pass (UFO page, frame comparison,
 // FPS reaction test).
 const GROWTH = '2026-12-07'
+// Routes whose copy changed in the 2026-12-17 AdSense-fix pass (honesty and
+// consistency edits on the homepage, UFO/reaction/input-lag tools, privacy).
+const ADSENSE_FIX = '2026-12-17'
 
 export const ROUTE_LAST_MODIFIED: Record<string, string> = {
-  '/': UPDATED,
+  '/': ADSENSE_FIX,
   '/tools': UPDATED,
   '/blog': UPDATED,
   '/about': UPDATED,
   '/contact': UPDATED,
-  '/privacy-policy': UPDATED,
+  '/privacy-policy': ADSENSE_FIX,
   '/terms-of-service': LEGACY,
   '/tools/fps-test': UPDATED,
-  '/tools/ufo-test': GROWTH,
+  '/tools/ufo-test': ADSENSE_FIX,
   '/tools/frame-comparison': GROWTH,
-  '/tools/fps-reaction-test': GROWTH,
+  '/tools/fps-reaction-test': ADSENSE_FIX,
   '/tools/hz-detector': UPDATED,
-  '/tools/input-lag-test': UPDATED,
+  '/tools/input-lag-test': ADSENSE_FIX,
 }
 
 export const TOOLS: Tool[] = [

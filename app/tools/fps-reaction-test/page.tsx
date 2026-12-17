@@ -54,7 +54,7 @@ const FAQ_ITEMS = [
   {
     question: 'What is a good reaction time for FPS games?',
     answer:
-      'Under 200ms is considered good for competitive FPS games. Professional esports players typically average 150-180ms. The average person reacts in 250-300ms.',
+      'Under 200 ms is good for competitive FPS games, and 150 to 200 ms is a solid competitive range. Only the fastest pros dip under 150 ms, which is rare. The average person lands around 250 to 300 ms. These are rough guides, and the number you measure here also includes your display and input delay.',
   },
   {
     question: 'Can I improve my reaction time?',
@@ -69,7 +69,7 @@ const FAQ_ITEMS = [
   {
     question: 'What is the average human reaction time?',
     answer:
-      'The average human visual reaction time is about 250 milliseconds. Trained gamers often reach 180 to 220 ms, and professional esports players can average 150 to 180 ms. Scores under 150 ms are rare and considered elite.',
+      'The average human visual reaction time is around 250 to 300 milliseconds. Competitive players often reach 150 to 200 ms, and only the fastest pros dip under 150 ms, which is rare and considered elite. Treat these as rough guides, since the number you measure here also includes your display and input delay.',
   },
   {
     question: 'Does a 144Hz or 240Hz monitor really make me react faster?',
@@ -113,20 +113,17 @@ const BREADCRUMB_SCHEMA = {
   ],
 }
 
-const BENCHMARKS = [
-  { range: 'Under 150ms', rating: 'Inhuman',      level: 'Pro esports player' },
-  { range: '150-200ms',   rating: 'Excellent',    level: 'Competitive gamer' },
-  { range: '200-250ms',   rating: 'Above average',level: 'Casual FPS player' },
-  { range: '250-300ms',   rating: 'Average',      level: 'Normal human range' },
-  { range: '300-400ms',   rating: 'Below average',level: 'Keep practicing' },
-  { range: '400ms+',      rating: 'Slow',         level: 'Try again after rest' },
-]
-
-const TIERS = [
-  { tier: 'Elite',       range: 'Under 150ms', meaning: 'Pro esports level, very rare' },
-  { tier: 'Competitive', range: '150-200ms',   meaning: 'Fast enough for ranked FPS play' },
-  { tier: 'Average',     range: '200-250ms',   meaning: 'Typical for most players' },
-  { tier: 'Slow',        range: '250ms+',      meaning: 'Normal when tired, train to improve' },
+// One canonical set of reaction-time bands used everywhere on this page (quick
+// answer, both tables, prose and FAQ) so the numbers never contradict. These
+// are rough guides, not precise percentiles. The number you measure here also
+// includes your display and input delay, so it reads a little higher than a
+// pure nerve-to-click reaction.
+const REACTION_BANDS = [
+  { range: 'Under 150 ms', rating: 'Elite',         meaning: 'Pro esports level, very rare' },
+  { range: '150-200 ms',   rating: 'Competitive',   meaning: 'Fast enough for ranked FPS play' },
+  { range: '200-250 ms',   rating: 'Above average', meaning: 'Solid for casual FPS' },
+  { range: '250-300 ms',   rating: 'Average',       meaning: 'Typical human range' },
+  { range: 'Over 300 ms',  rating: 'Below average', meaning: 'Train and retest when rested' },
 ]
 
 const HZ_DELAY = [
@@ -188,7 +185,7 @@ export default function FPSReactionTestPage() {
           </ToolStage>
           <div style={{ ...WRAP, marginTop: '1.5rem' }}>
             <QuickAnswer>
-              How fast are your reflexes? This FPS reaction test measures your visual reaction time in milliseconds across five rounds. Click the moment the screen turns green, and you get an average score. Most people land around 250 ms, competitive gamers under 200 ms, and pros under 180 ms.
+              How fast are your reflexes? This FPS reaction test measures your visual reaction time in milliseconds across five rounds. Click the moment the screen turns green, and you get an average score. As a rough guide, most people land around 250 to 300 ms, competitive players come in under 200 ms, and only the fastest pros dip under 150 ms. The number you see here also includes your display and input delay, so it reads a little higher than a pure reaction time.
             </QuickAnswer>
           </div>
         </section>
@@ -228,11 +225,11 @@ export default function FPSReactionTestPage() {
                   <tr>{['Reaction Time', 'Rating', 'Level'].map(h => <th key={h} style={TH}>{h}</th>)}</tr>
                 </thead>
                 <tbody>
-                  {BENCHMARKS.map((row, i) => (
+                  {REACTION_BANDS.map((row, i) => (
                     <tr key={row.range} style={{ backgroundColor: i % 2 === 0 ? 'var(--bg-primary)' : 'var(--bg-card)' }}>
                       <td style={TD_A}>{row.range}</td>
                       <td style={{ ...TD, color: 'var(--text-primary)', fontWeight: 600 }}>{row.rating}</td>
-                      <td style={TD}>{row.level}</td>
+                      <td style={TD}>{row.meaning}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -251,7 +248,7 @@ export default function FPSReactionTestPage() {
           <div style={WRAP}>
             <h2 style={H2}>What Is a Good Reaction Time for FPS Games?</h2>
             <p style={{ ...BODY, maxWidth: '720px', marginBottom: '1.5rem' }}>
-              Typical human visual reaction time averages about 250 milliseconds, the time it takes to see a change and click. In FPS games a good reaction time is anything under 200 ms, and a competitive one sits between 150 and 200 ms. Scores under 150 ms are elite and rare. Where you land depends on sleep, focus, and how warmed up you are, so test a few times and use your best average rather than a single round.
+              Typical human visual reaction time is around 250 to 300 milliseconds, the time it takes to see a change and click. In FPS games a good reaction time is anything under 200 ms, and a competitive one sits between 150 and 200 ms. Scores under 150 ms are elite and rare. These are rough guides, not exact cutoffs, and the number you measure here also includes your display and input delay, so it reads a little higher than a pure reaction time. Where you land depends on sleep, focus, and how warmed up you are, so test a few times and use your best average rather than a single round.
             </p>
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem', minWidth: '380px' }}>
@@ -259,9 +256,9 @@ export default function FPSReactionTestPage() {
                   <tr>{['Tier', 'Reaction Time', 'What It Means'].map(h => <th key={h} style={TH}>{h}</th>)}</tr>
                 </thead>
                 <tbody>
-                  {TIERS.map((row, i) => (
-                    <tr key={row.tier} style={{ backgroundColor: i % 2 === 0 ? 'var(--bg-primary)' : 'var(--bg-card)' }}>
-                      <td style={{ ...TD, color: 'var(--text-primary)', fontWeight: 600 }}>{row.tier}</td>
+                  {REACTION_BANDS.map((row, i) => (
+                    <tr key={row.rating} style={{ backgroundColor: i % 2 === 0 ? 'var(--bg-primary)' : 'var(--bg-card)' }}>
+                      <td style={{ ...TD, color: 'var(--text-primary)', fontWeight: 600 }}>{row.rating}</td>
                       <td style={TD_A}>{row.range}</td>
                       <td style={TD}>{row.meaning}</td>
                     </tr>

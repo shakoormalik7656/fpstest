@@ -1,10 +1,19 @@
 'use client'
 
-import { useState, useEffect, type FormEvent } from 'react'
+import { useState, useEffect, useSyncExternalStore, type FormEvent } from 'react'
 import { Mail, GitBranch, Clock, Send, CheckCircle, AlertCircle, Loader2 } from 'lucide-react'
 import FAQAccordion from '@/components/ui/FAQAccordion'
 
 type FormState = 'idle' | 'submitting' | 'success' | 'error'
+
+const MOBILE_QUERY = '(max-width: 1023px)'
+function subscribeMobile(onChange: () => void) {
+  const mq = window.matchMedia(MOBILE_QUERY)
+  mq.addEventListener('change', onChange)
+  return () => mq.removeEventListener('change', onChange)
+}
+const getMobileSnapshot = () => window.matchMedia(MOBILE_QUERY).matches
+const getMobileServerSnapshot = () => false
 
 const SUBJECTS = [
   'Bug Report',
@@ -147,16 +156,8 @@ function InfoCard({
 export default function ContactForm() {
   const [formState, setFormState] = useState<FormState>('idle')
   const [errorMsg, setErrorMsg] = useState('')
-  const [isMobile, setIsMobile] = useState(false)
+  const isMobile = useSyncExternalStore(subscribeMobile, getMobileSnapshot, getMobileServerSnapshot)
   const formAvailable = Boolean(ACCESS_KEY)
-
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 1023px)')
-    setIsMobile(mq.matches)
-    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches)
-    mq.addEventListener('change', handler)
-    return () => mq.removeEventListener('change', handler)
-  }, [])
 
   useEffect(() => {
     if (!ACCESS_KEY) {

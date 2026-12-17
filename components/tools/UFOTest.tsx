@@ -53,7 +53,10 @@ export default function UFOTest() {
   const lastFrameRef  = useRef(0)
   const lastHzCalcRef = useRef(0)
 
-  speedRef.current = speed
+  // Keep the latest speed in a ref so the rAF loop reads it without restarting.
+  useEffect(() => {
+    speedRef.current = speed
+  }, [speed])
 
   const stop = useCallback(() => {
     if (rafRef.current !== null) {

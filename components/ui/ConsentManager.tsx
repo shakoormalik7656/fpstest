@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useSyncExternalStore } from 'react'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import Script from 'next/script'
@@ -17,6 +17,32 @@ const GRANTED_SIGNALS = {
   analytics_storage: 'granted',
 } as const
 
+// The stored consent choice is external state (localStorage), read through
+// useSyncExternalStore so we derive it rather than setting state in an effect.
+// decide() writes the value and notifies subscribers in the same tab.
+const consentListeners = new Set<() => void>()
+
+function subscribeConsent(onChange: () => void) {
+  consentListeners.add(onChange)
+  window.addEventListener('storage', onChange)
+  return () => {
+    consentListeners.delete(onChange)
+    window.removeEventListener('storage', onChange)
+  }
+}
+
+function readConsent(): Consent {
+  const stored = localStorage.getItem(STORAGE_KEY)
+  return stored === 'granted' || stored === 'denied' ? stored : 'unknown'
+}
+
+const readConsentServer = (): Consent => 'unknown'
+
+function storeConsent(value: 'granted' | 'denied') {
+  localStorage.setItem(STORAGE_KEY, value)
+  consentListeners.forEach(l => l())
+}
+
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void
@@ -32,14 +58,9 @@ const BTN_BASE: React.CSSProperties = {
 }
 
 export default function ConsentManager() {
-  const [consent, setConsent] = useState<Consent | null>(null)
+  const consent = useSyncExternalStore(subscribeConsent, readConsent, readConsentServer)
   const pathname = usePathname()
   const firstViewSkipped = useRef(false)
-
-  useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY)
-    setConsent(stored === 'granted' || stored === 'denied' ? stored : 'unknown')
-  }, [])
 
   // Flip Consent Mode to granted once the visitor has accepted. The denied
   // defaults are set in the root layout, so nothing Google-related sets a
@@ -66,8 +87,7 @@ export default function ConsentManager() {
   }, [pathname, consent])
 
   const decide = (value: 'granted' | 'denied') => {
-    localStorage.setItem(STORAGE_KEY, value)
-    setConsent(value)
+    storeConsent(value)
   }
 
   return (

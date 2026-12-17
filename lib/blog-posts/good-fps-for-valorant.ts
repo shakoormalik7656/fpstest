@@ -7,7 +7,7 @@ const post: BlogPost = {
   metaDescription:
     'What is a good FPS for Valorant? 60 is the floor, 144 matches most monitors, and 240+ is ideal for ranked. Here is how much FPS you actually need and why.',
   publishedAt: '2026-06-17',
-  lastModified: '2026-12-07',
+  lastModified: '2026-12-17',
   heroImage: '/images/blog/good-fps-for-valorant.webp',
   heroAlt: 'Good FPS targets for Valorant on 144Hz and 240Hz for competitive aim',
   showInlineTool: false,

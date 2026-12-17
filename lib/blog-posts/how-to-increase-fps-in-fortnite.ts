@@ -7,7 +7,7 @@ const post: BlogPost = {
   metaDescription:
     'Boost your Fortnite FPS with the best video settings, Performance Mode, driver fixes and competitive config. A simple step-by-step guide for smoother gameplay.',
   publishedAt: '2026-06-17',
-  lastModified: '2026-06-17',
+  lastModified: '2026-12-17',
   heroImage: '/images/blog/how-to-increase-fps-in-fortnite.webp',
   heroAlt: 'Best Fortnite settings and Performance Mode to boost your FPS',
   showInlineTool: false,

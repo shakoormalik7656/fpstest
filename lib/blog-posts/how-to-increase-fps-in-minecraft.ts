@@ -7,7 +7,7 @@ const post: BlogPost = {
   metaDescription:
     'Low FPS in Minecraft? Boost your frame rate with the best video settings, Optifine or Sodium, allocated RAM, and driver fixes. A simple step-by-step guide.',
   publishedAt: '2026-06-17',
-  lastModified: '2026-06-17',
+  lastModified: '2026-12-17',
   heroImage: '/images/blog/how-to-increase-fps-in-minecraft.webp',
   heroAlt: 'Free FPS testing tools to measure your Minecraft frame rate',
   showInlineTool: false,

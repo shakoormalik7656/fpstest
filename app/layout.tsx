@@ -110,6 +110,23 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_GRAPH) }}
         />
+        {/* Google Consent Mode v2 defaults. Must run before the AdSense and GA
+            tags so every Google tag starts with storage denied and sets no
+            cookies until the visitor accepts. The banner (ConsentManager)
+            flips these to granted on Accept. */}
+        <Script id="consent-default" strategy="beforeInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            window.gtag = gtag;
+            gtag('consent', 'default', {
+              ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied',
+              analytics_storage: 'denied',
+            });
+          `}
+        </Script>
         <Script
           id="adsbygoogle-loader"
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3049754600765037"

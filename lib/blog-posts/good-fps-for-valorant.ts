@@ -3,9 +3,9 @@ import type { BlogPost } from './types'
 const post: BlogPost = {
   slug: 'good-fps-for-valorant',
   title: 'What Is a Good FPS for Valorant?',
-  metaTitle: 'Good FPS for Valorant: Is 60, 144 or 240 Enough?',
+  metaTitle: 'Good FPS for Valorant: Is 60, 100, 144 or 200 Enough?',
   metaDescription:
-    'What is a good FPS for Valorant? 60 is the floor, 144 matches most monitors, and 240+ is ideal for ranked. Here is how much FPS you actually need and why.',
+    'A good FPS for Valorant is 144+ to match a 144Hz monitor. 60 is the playable floor, 100 is a solid step up, and 200+ is ideal for ranked. Here is each one.',
   publishedAt: '2026-06-17',
   lastModified: '2026-12-17',
   heroImage: '/images/blog/good-fps-for-valorant.webp',
@@ -41,6 +41,11 @@ const post: BlogPost = {
       heading: 'Is 60 FPS Good for Valorant?',
       content:
         '60 FPS is playable and totally fine for casual matches, but it holds you back in ranked. Valorant is light enough that most PCs beat 60 easily, so treat it as the floor, not the goal. At 60 FPS your input lag is higher and fast duels feel less connected than they do at 144. If you are stuck at 60 on a higher-Hz monitor, your frame rate or refresh rate is being capped somewhere. Run the [FPS test](/tools/fps-test) to see your real number, then work through the settings below.',
+    },
+    {
+      heading: 'Is 100 FPS Good for Valorant?',
+      content:
+        'Yes, 100 FPS is good for Valorant and a clear step up from 60. It feels noticeably more responsive with lower input lag, and it pairs well with a 100Hz or higher monitor. If you own a 144Hz screen, treat 100 as a stepping stone and push for a stable 144. Most PCs run Valorant well above 100, so if you are stuck there, something is capping your frame rate. Run the [FPS test](/tools/fps-test) to see your real number, then work through the settings below.',
     },
     {
       heading: 'Is 144 FPS Good for Valorant?',
@@ -119,6 +124,21 @@ const post: BlogPost = {
       question: 'Is 60 FPS enough for Valorant?',
       answer:
         '60 FPS is playable and fine for casual matches, but it puts you at a disadvantage in ranked. Competitive players run 144 FPS or more for lower input lag and smoother tracking, which makes a real difference in duels.',
+    },
+    {
+      question: 'Is 100 FPS good for Valorant?',
+      answer:
+        'Yes, 100 FPS is good and a clear step up from 60, with lower input lag and smoother tracking. It suits a 100Hz or higher monitor. If you have a 144Hz screen, aim past 100 for a stable 144.',
+    },
+    {
+      question: 'Is 144 FPS good for Valorant?',
+      answer:
+        'Yes, 144 FPS is the competitive sweet spot and matches the 144Hz monitors most players own. Hold at least 144 at all times, and push above it so your lows never dip below your refresh rate.',
+    },
+    {
+      question: 'Is 200 FPS good for Valorant?',
+      answer:
+        'Yes, 200 FPS is great and more than most players need. Above your refresh rate the extra frames mainly buy lower input lag and a steadier 1% low rather than visibly smoother motion, which pays off most on a 240Hz screen.',
     },
     {
       question: 'Should I cap or uncap FPS in Valorant?',

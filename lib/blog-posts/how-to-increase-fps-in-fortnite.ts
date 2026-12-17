@@ -68,7 +68,7 @@ const post: BlogPost = {
     {
       heading: 'Check Your Frame Rate',
       content:
-        'Turn on Fortnite built-in counter in Settings, Video, by enabling Show FPS. Play a match and watch both your average and how low it dips during builds and fights. For a system baseline, run the free [FPS test](/tools/fps-test) on this site. If your browser frame rate is also weak, the fix is system-wide and the driver and background-app steps above will help across every game.',
+        'Turn on Fortnite built-in counter in Settings, Video, by enabling Show FPS. Play a match and watch both your average and how low it dips during builds and fights. For a system baseline, run the free [FPS test](/tools/fps-test) on this site. If your browser frame rate is also weak, the fix is system-wide and the driver and background-app steps above will help across every game. Once your FPS climbs, see the smoothness jump for yourself on the [UFO test](/tools/ufo-test) and make sure your monitor is actually displaying those extra frames.',
       image: {
         src: '/images/blog/fps-test-tool.webp',
         alt: 'Screenshot of the FPS Test tool showing average FPS, 1% low and frame time',

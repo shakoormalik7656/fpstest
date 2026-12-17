@@ -19,13 +19,13 @@ const HOWTO_SCHEMA = buildHowToSchema(
   HOW_TO_STEPS.map(s => ({ name: s, text: s })),
 )
 
-const META_TITLE = 'UFO Test: Alien FPS and Refresh Rate Test (60 to 240Hz)'
+const META_TITLE = 'UFO Test – Alien FPS, 120Hz Refresh Rate & Ghosting Check'
 const META_DESC =
-  'Free UFO test, also the alien test. Watch motion at 30, 60, 120 and 144 FPS, see your refresh rate, motion blur and ghosting. Works in your browser.'
+  'Free UFO test: see your detected Hz instantly, compare 30 to 144 FPS lanes, and check ghosting and motion blur. Works on phone and monitor, no download.'
 const CANONICAL = 'https://fpstest.pro/tools/ufo-test'
 
 export const metadata: Metadata = {
-  title: META_TITLE,
+  title: { absolute: META_TITLE },
   description: META_DESC,
   alternates: { canonical: CANONICAL },
   openGraph: {
@@ -134,6 +134,27 @@ const TRACKS = [
   { track: '4', fps: '144 FPS', frameTime: '6.9ms',  bestFor: 'Competitive gaming' },
 ]
 
+// How to enable 120Hz output per device family. Generic steps only; no
+// specific model names or invented capability claims.
+const ENABLE_120: [string, string][] = [
+  ['Android', 'Open Settings, then Display, and set Smooth display, Motion smoothness, or Refresh rate to its highest option. Many phones hide this behind battery saver or drop it on low battery, so charge up and turn power saving off first.'],
+  ['iPhone (ProMotion models)', 'ProMotion screens run up to 120Hz on their own. In Settings, Accessibility, Motion, make sure Limit Frame Rate is off, because it caps the screen at 60Hz. Note that iOS can still frame-cap web content, so in Safari the lanes above 60 FPS may look similar even on a 120Hz iPhone.'],
+  ['PS5 and Xbox', 'Turn on 120Hz output in the console video settings, use an HDMI 2.1 port and cable, and choose a game mode that supports 120Hz. If any of the three is missing, the console falls back to 60Hz.'],
+  ['Gaming TV', 'Plug into the HDMI 2.1 or 4K120 labelled port, switch the picture mode to Game Mode, and turn on any auto low latency or instant game response option. The wrong port or a cinema picture mode caps the refresh rate and adds lag.'],
+]
+
+// Overdrive / response-time setting names by brand, so readers can find the
+// right menu. Vendor menu names only; no model-specific claims.
+const OVERDRIVE_NAMES: [string, string][] = [
+  ['ASUS', 'Trace Free'],
+  ['BenQ', 'AMA'],
+  ['Acer', 'OverDrive (OD)'],
+  ['LG', 'Response Time'],
+  ['Samsung', 'Response Time'],
+  ['Dell', 'Response Time / Overdrive'],
+  ['MSI', 'Response Time'],
+]
+
 // Why a UFO test can read the wrong Hz. Practical fixes only, no invented stats.
 const WRONG_HZ = [
   ['Windows display settings', 'Windows often defaults a new monitor to 60Hz. Go to Settings, System, Display, Advanced display and set the refresh rate to its highest option.'],
@@ -146,6 +167,7 @@ const WRONG_HZ = [
 ]
 
 // === OWNER'S OWN RESULT ===
+// TODO(owner-data): Phase 3 — replace with the owner's real monitor result.
 // Fill in your real monitor result below and it renders in a highlighted box.
 // Leave the string empty to render nothing. Example:
 //   const OWNER_RESULT = 'On my LG 27GP850 the UFO test read 144 Hz and the 144 FPS lane was clearly smoother than 60, with only a faint trail.'
@@ -182,10 +204,10 @@ export default function UFOTestPage() {
         <section style={{ borderBottom: '1px solid var(--border-color)', padding: '1.5rem 0 2rem' }}>
           <div style={{ ...WRAP, marginBottom: '1.25rem' }}>
             <h1 style={{ color: 'var(--text-primary)', fontSize: 'clamp(1.5rem, 4vw, 2.25rem)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.2, margin: '0 0 0.5rem' }}>
-              UFO Test: Check Your FPS and Refresh Rate
+              UFO Test: Check Your FPS, Refresh Rate and Ghosting
             </h1>
             <p style={{ ...BODY, fontSize: '1rem', margin: 0 }}>
-              Watch objects move at 30, 60, 120 and 144 FPS at once, see your real refresh rate, and spot motion blur and ghosting.
+              Watch objects move at 30, 60, 120 and 144 FPS at once, see your real refresh rate, and spot motion blur and ghosting. Then <Link href="/tools/hz-detector" style={LINK}>measure your exact refresh rate</Link> or put two rates head to head in the <Link href="/tools/frame-comparison" style={LINK}>frame rate comparison tool</Link>.
             </p>
           </div>
           <ToolStage fullscreen>
@@ -197,6 +219,25 @@ export default function UFOTestPage() {
             <QuickAnswer>
               The UFO test (also called the alien test) animates objects at 30, 60, 120, and 144 FPS at the same time so you can see how much smoother high frame rates look. It also detects your real refresh rate and reveals ghosting, so you can tell whether your monitor shows every frame your GPU sends.
             </QuickAnswer>
+            <nav aria-label="Jump to section" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginTop: '1rem' }}>
+              {[
+                { href: '#enable-120hz', label: '120Hz setup' },
+                { href: '#ghosting', label: 'Ghosting' },
+                { href: '#wrong-hz', label: 'Wrong Hz fixes' },
+              ].map(j => (
+                <a
+                  key={j.href}
+                  href={j.href}
+                  style={{
+                    color: 'var(--accent)', border: '1px solid var(--border-color)',
+                    borderRadius: '0.5rem', padding: '0.4rem 0.875rem', fontSize: '0.8125rem',
+                    fontWeight: 600, textDecoration: 'none',
+                  }}
+                >
+                  {j.label}
+                </a>
+              ))}
+            </nav>
           </div>
         </section>
 
@@ -255,12 +296,26 @@ export default function UFOTestPage() {
         </section>
 
         {/* UFO Test at 120Hz */}
-        <section style={{ ...SEC, backgroundColor: 'var(--bg-secondary)' }}>
+        <section id="enable-120hz" style={{ ...SEC, backgroundColor: 'var(--bg-secondary)', scrollMarginTop: '1.5rem' }}>
           <div style={WRAP}>
             <h2 style={H2}>UFO Test at 120Hz</h2>
             <p style={BODY}>
               At 120Hz your monitor draws a new frame every 8.3 milliseconds, twice as often as a 60Hz screen. In the UFO test the 120 FPS lane looks noticeably cleaner than the 60 FPS lane: the ball holds its shape instead of smearing, and the edges stay sharp while it moves. If you came here searching for &quot;ufo test 120 fps&quot;, push the speed slider higher and watch the 60 and 120 lanes next to each other, because the gap is easiest to see at high speed. If the 120 lane looks exactly like the 60 lane, your monitor is almost certainly running at 60Hz and cannot show the extra frames yet. Scroll down to the wrong-Hz section to fix that.
             </p>
+
+            <h3 style={{ ...H3, marginTop: '1.5rem' }}>How to Enable 120Hz on Your Device</h3>
+            <p style={{ ...BODY, marginBottom: '1rem' }}>
+              120Hz is often switched off by default. Turn it on for your device, then rerun the test so the 120 FPS lane can pull clearly ahead of 60.
+            </p>
+            {/* TODO(owner-data): Phase 3 — add the owner's own measured device
+                results here (e.g. phone model + detected Hz, console + TV port). */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem', maxWidth: '720px' }}>
+              {ENABLE_120.map(([label, text]) => (
+                <p key={label} style={BODY}>
+                  <strong style={{ color: 'var(--text-primary)' }}>{label}:</strong> {text}
+                </p>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -308,7 +363,7 @@ export default function UFOTestPage() {
         </section>
 
         {/* Ghosting & motion blur */}
-        <section style={SEC}>
+        <section id="ghosting" style={{ ...SEC, scrollMarginTop: '1.5rem' }}>
           <div style={WRAP}>
             <h2 style={H2}>Ghosting and Motion Blur: What to Look For</h2>
             <p style={BODY}>
@@ -336,11 +391,31 @@ export default function UFOTestPage() {
                 </tbody>
               </table>
             </div>
+
+            <h3 style={{ ...H3, marginTop: '1.75rem' }}>Overdrive Setting Names by Brand</h3>
+            <p style={{ ...BODY, maxWidth: '720px', marginBottom: '1rem' }}>
+              Overdrive speeds up pixel transitions to cut ghosting, but every brand hides it under a different menu name. Find yours below, change it one step at a time, and after each step switch the ghosting background toggle above (dark, light and grey) to re-check: you want the shortest trail with no bright halo running ahead of the UFO.
+            </p>
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem', minWidth: '320px' }}>
+                <thead>
+                  <tr>{['Brand', 'Overdrive Setting Name'].map(h => <th key={h} style={TH}>{h}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {OVERDRIVE_NAMES.map(([brand, name], i) => (
+                    <tr key={brand} style={{ backgroundColor: i % 2 === 0 ? 'var(--bg-primary)' : 'var(--bg-card)' }}>
+                      <td style={TD_A}>{brand}</td>
+                      <td style={TD}>{name}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
 
         {/* Why my UFO test shows the wrong Hz */}
-        <section style={{ ...SEC, backgroundColor: 'var(--bg-secondary)' }}>
+        <section id="wrong-hz" style={{ ...SEC, backgroundColor: 'var(--bg-secondary)', scrollMarginTop: '1.5rem' }}>
           <div style={WRAP}>
             <h2 style={H2}>Why My UFO Test Shows the Wrong Hz</h2>
             <p style={{ ...BODY, marginBottom: '1.5rem' }}>

@@ -127,6 +127,22 @@ export default function RootLayout({
             });
           `}
         </Script>
+        {/* Google Analytics 4 with Consent Mode. The tag loads on every page but,
+            because every signal above defaults to denied, it runs cookieless
+            (no GA or ad cookies) until the visitor accepts. This config call
+            sends exactly one initial page_view; ConsentManager sends a
+            page_view on each subsequent client-side navigation and flips
+            consent to granted on Accept. */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-4S4NSDV1SL"
+          strategy="afterInteractive"
+        />
+        <Script id="ga-config" strategy="afterInteractive">
+          {`
+            gtag('js', new Date());
+            gtag('config', 'G-4S4NSDV1SL', { anonymize_ip: true });
+          `}
+        </Script>
         <Script
           id="adsbygoogle-loader"
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3049754600765037"

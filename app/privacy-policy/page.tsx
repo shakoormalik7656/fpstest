@@ -28,7 +28,7 @@ export default function PrivacyPolicyPage() {
     <div style={{ backgroundColor: 'var(--bg-primary)' }}>
       <div style={WRAP}>
         <h1 style={H1}>Privacy Policy</h1>
-        <p style={MUTED}>Last updated: December 2026</p>
+        <p style={MUTED}>Last updated: December 17, 2026</p>
 
         <h2 style={H2}>Overview</h2>
         <p style={P}>
@@ -45,19 +45,23 @@ export default function PrivacyPolicyPage() {
           else.
         </p>
 
-        <h2 style={H2}>Analytics (Only With Your Consent)</h2>
+        <h2 style={H2}>Analytics (Cookieless Until You Consent)</h2>
         <p style={P}>
-          We use Google Analytics 4 to understand which tools people find useful. Google
-          Analytics does not run unless you click Accept on the consent banner. If you accept,
-          Google Analytics sets cookies and collects data such as your IP address (anonymized),
-          approximate location, browser and device type, and the pages you visit. This data is
-          processed by Google under their{' '}
+          We use Google Analytics 4 with Google Consent Mode to understand which tools people
+          find useful. The Google tag loads on every page, but until you click Accept on the
+          consent banner it runs in a cookieless mode: it sets no cookies and sends only
+          aggregated, non-identifying measurement signals (for example a page view), with no
+          advertising or analytics cookies and no cross-site identifiers.
+        </p>
+        <p style={P}>
+          If you accept, Google Analytics then sets cookies and collects data such as your IP
+          address (anonymized), approximate location, browser and device type, and the pages you
+          visit. This data is processed by Google under their{' '}
           <a href="https://policies.google.com/privacy" style={{ color: 'var(--accent)' }} rel="noopener noreferrer" target="_blank">
             privacy policy
           </a>
-          . If you decline, no analytics scripts load and no analytics cookies are set. You can
-          change your choice at any time by clearing this site&apos;s data in your browser
-          settings.
+          . If you decline, the tag stays in cookieless mode and sets no cookies. You can change
+          your choice at any time by clearing this site&apos;s data in your browser settings.
         </p>
 
         <h2 style={H2}>Local Storage</h2>

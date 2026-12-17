@@ -23,17 +23,20 @@ const GROWTH = '2026-12-07'
 // Routes whose copy changed in the 2026-12-17 AdSense-fix pass (honesty and
 // consistency edits on the homepage, UFO/reaction/input-lag tools, privacy).
 const ADSENSE_FIX = '2026-12-17'
+// Routes reworked in the growth-phase-2 UFO upgrade + CTR pass (same date as
+// ADSENSE_FIX; a separate name keeps the reason clear).
+const GROWTH_UFO = '2026-12-17'
 
 export const ROUTE_LAST_MODIFIED: Record<string, string> = {
   '/': ADSENSE_FIX,
-  '/tools': UPDATED,
+  '/tools': GROWTH_UFO,
   '/blog': UPDATED,
   '/about': UPDATED,
   '/contact': UPDATED,
   '/privacy-policy': ADSENSE_FIX,
   '/terms-of-service': LEGACY,
   '/tools/fps-test': UPDATED,
-  '/tools/ufo-test': ADSENSE_FIX,
+  '/tools/ufo-test': GROWTH_UFO,
   '/tools/frame-comparison': GROWTH,
   '/tools/fps-reaction-test': ADSENSE_FIX,
   '/tools/hz-detector': UPDATED,

@@ -134,6 +134,27 @@ const TRACKS = [
   { track: '4', fps: '144 FPS', frameTime: '6.9ms',  bestFor: 'Competitive gaming' },
 ]
 
+// How to enable 120Hz output per device family. Generic steps only; no
+// specific model names or invented capability claims.
+const ENABLE_120: [string, string][] = [
+  ['Android', 'Open Settings, then Display, and set Smooth display, Motion smoothness, or Refresh rate to its highest option. Many phones hide this behind battery saver or drop it on low battery, so charge up and turn power saving off first.'],
+  ['iPhone (ProMotion models)', 'ProMotion screens run up to 120Hz on their own. In Settings, Accessibility, Motion, make sure Limit Frame Rate is off, because it caps the screen at 60Hz. Note that iOS can still frame-cap web content, so in Safari the lanes above 60 FPS may look similar even on a 120Hz iPhone.'],
+  ['PS5 and Xbox', 'Turn on 120Hz output in the console video settings, use an HDMI 2.1 port and cable, and choose a game mode that supports 120Hz. If any of the three is missing, the console falls back to 60Hz.'],
+  ['Gaming TV', 'Plug into the HDMI 2.1 or 4K120 labelled port, switch the picture mode to Game Mode, and turn on any auto low latency or instant game response option. The wrong port or a cinema picture mode caps the refresh rate and adds lag.'],
+]
+
+// Overdrive / response-time setting names by brand, so readers can find the
+// right menu. Vendor menu names only; no model-specific claims.
+const OVERDRIVE_NAMES: [string, string][] = [
+  ['ASUS', 'Trace Free'],
+  ['BenQ', 'AMA'],
+  ['Acer', 'OverDrive (OD)'],
+  ['LG', 'Response Time'],
+  ['Samsung', 'Response Time'],
+  ['Dell', 'Response Time / Overdrive'],
+  ['MSI', 'Response Time'],
+]
+
 // Why a UFO test can read the wrong Hz. Practical fixes only, no invented stats.
 const WRONG_HZ = [
   ['Windows display settings', 'Windows often defaults a new monitor to 60Hz. Go to Settings, System, Display, Advanced display and set the refresh rate to its highest option.'],
@@ -146,6 +167,7 @@ const WRONG_HZ = [
 ]
 
 // === OWNER'S OWN RESULT ===
+// TODO(owner-data): Phase 3 — replace with the owner's real monitor result.
 // Fill in your real monitor result below and it renders in a highlighted box.
 // Leave the string empty to render nothing. Example:
 //   const OWNER_RESULT = 'On my LG 27GP850 the UFO test read 144 Hz and the 144 FPS lane was clearly smoother than 60, with only a faint trail.'
@@ -280,6 +302,20 @@ export default function UFOTestPage() {
             <p style={BODY}>
               At 120Hz your monitor draws a new frame every 8.3 milliseconds, twice as often as a 60Hz screen. In the UFO test the 120 FPS lane looks noticeably cleaner than the 60 FPS lane: the ball holds its shape instead of smearing, and the edges stay sharp while it moves. If you came here searching for &quot;ufo test 120 fps&quot;, push the speed slider higher and watch the 60 and 120 lanes next to each other, because the gap is easiest to see at high speed. If the 120 lane looks exactly like the 60 lane, your monitor is almost certainly running at 60Hz and cannot show the extra frames yet. Scroll down to the wrong-Hz section to fix that.
             </p>
+
+            <h3 style={{ ...H3, marginTop: '1.5rem' }}>How to Enable 120Hz on Your Device</h3>
+            <p style={{ ...BODY, marginBottom: '1rem' }}>
+              120Hz is often switched off by default. Turn it on for your device, then rerun the test so the 120 FPS lane can pull clearly ahead of 60.
+            </p>
+            {/* TODO(owner-data): Phase 3 — add the owner's own measured device
+                results here (e.g. phone model + detected Hz, console + TV port). */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem', maxWidth: '720px' }}>
+              {ENABLE_120.map(([label, text]) => (
+                <p key={label} style={BODY}>
+                  <strong style={{ color: 'var(--text-primary)' }}>{label}:</strong> {text}
+                </p>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -350,6 +386,26 @@ export default function UFOTestPage() {
                       <td style={TD_A}>{row[0]}</td>
                       <td style={TD}>{row[1]}</td>
                       <td style={TD}>{row[2]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <h3 style={{ ...H3, marginTop: '1.75rem' }}>Overdrive Setting Names by Brand</h3>
+            <p style={{ ...BODY, maxWidth: '720px', marginBottom: '1rem' }}>
+              Overdrive speeds up pixel transitions to cut ghosting, but every brand hides it under a different menu name. Find yours below, change it one step at a time, and after each step switch the ghosting background toggle above (dark, light and grey) to re-check: you want the shortest trail with no bright halo running ahead of the UFO.
+            </p>
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem', minWidth: '320px' }}>
+                <thead>
+                  <tr>{['Brand', 'Overdrive Setting Name'].map(h => <th key={h} style={TH}>{h}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {OVERDRIVE_NAMES.map(([brand, name], i) => (
+                    <tr key={brand} style={{ backgroundColor: i % 2 === 0 ? 'var(--bg-primary)' : 'var(--bg-card)' }}>
+                      <td style={TD_A}>{brand}</td>
+                      <td style={TD}>{name}</td>
                     </tr>
                   ))}
                 </tbody>

@@ -73,7 +73,7 @@ const FAQ_ITEMS = [
   {
     question: 'Is input lag the same as reaction time?',
     answer:
-      'No. Input lag is how long your system takes to respond to an input, while reaction time is how long you take to respond to what you see. This test includes your reaction speed, so for a pure reflex measurement try our reaction time test.',
+      'No. Input lag is how long your system takes to respond to an input, while reaction time is how long you take to respond to what you see. This test measures only the delay between your click and the next frame your browser draws, not your reaction speed. For a pure reflex measurement try our reaction time test.',
   },
 ]
 

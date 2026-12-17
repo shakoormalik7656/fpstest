@@ -104,8 +104,8 @@ const post: BlogPost = {
         'Enable Valorant built-in stats by going to Settings, Video, Stats, and turning on Client FPS. Then play and watch how your frame rate holds up in fights and smokes. For a quick system baseline you can run the free [FPS test](/tools/fps-test) on this site, which also reports your 1% low and frame time so you can see how consistent your rendering is overall.',
       image: {
         src: '/images/blog/fps-test-tool.webp',
-        alt: 'Free FPS test and benchmark tool to measure frame rate for Valorant',
-        caption: 'Our free FPS test reports 1% low and frame time so you can check consistency.',
+        alt: 'Screenshot of the FPS Test tool showing average FPS, 1% low and frame time',
+        caption: 'A screenshot of our free FPS test, which reports 1% low and frame time so you can check consistency.',
       },
     },
   ],

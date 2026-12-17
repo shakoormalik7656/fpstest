@@ -95,8 +95,8 @@ const post: BlogPost = {
         'You can check your frame rate in seconds without installing anything. Run the free [FPS test](/tools/fps-test) on this site to measure your browser frame rate, 1% low, frame time, jitter, and a performance score. For in-game FPS, most titles have a built-in counter: enable the Steam overlay with Shift+Tab, type /fps in the Valorant console, or turn on Show FPS in Fortnite video settings. Tools like [MSI Afterburner](https://www.msi.com/Landing/afterburner/graphics-cards) and the Windows Xbox Game Bar (Win+G) also overlay FPS on any game. Test, compare against the targets above, then tweak your settings to close the gap.',
       image: {
         src: '/images/blog/fps-test-tool.webp',
-        alt: 'Free online FPS tester and benchmark tool measuring frame rate in the browser',
-        caption: 'Our free FPS tester reports average FPS, 1% low, frame time and a performance score.',
+        alt: 'Screenshot of the FPS Test tool showing average FPS, 1% low and frame time',
+        caption: 'A screenshot of our free FPS test, which reports average FPS, 1% low, frame time and a performance score.',
       },
     },
   ],

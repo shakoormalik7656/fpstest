@@ -194,7 +194,7 @@ export default function FPSMeter() {
       frameCountRef.current++
       intervalFramesRef.current++
 
-      // Per-frame frame time, used for 1% low / 0.1% low / jitter.
+      // Per-frame frame time, used for 1% low / worst frame / jitter.
       const dt = ts - lastFrameTsRef.current
       lastFrameTsRef.current = ts
       if (dt > 0 && dt < MAX_FRAME_GAP_MS) frameTimesRef.current.push(dt)

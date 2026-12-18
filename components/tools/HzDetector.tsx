@@ -297,7 +297,7 @@ export default function HzDetector() {
                 Frame time across the run
               </p>
               <ResponsiveContainer width="100%" height={180}>
-                <LineChart data={graphData} margin={{ top: 8, right: 16, left: 0, bottom: 0 }}>
+                <LineChart data={graphData} margin={{ top: 8, right: 52, left: 0, bottom: 0 }}>
                   <CartesianGrid stroke="var(--border-color)" strokeOpacity={0.5} vertical={false} />
                   <XAxis dataKey="i" hide />
                   <YAxis

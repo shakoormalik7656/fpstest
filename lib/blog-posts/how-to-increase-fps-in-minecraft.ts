@@ -7,7 +7,7 @@ const post: BlogPost = {
   metaDescription:
     'Low FPS in Minecraft? Boost your frame rate with the best video settings, Optifine or Sodium, allocated RAM, and driver fixes. A simple step-by-step guide.',
   publishedAt: '2026-06-17',
-  lastModified: '2026-12-17',
+  lastModified: '2026-12-18',
   heroImage: '/images/blog/how-to-increase-fps-in-minecraft.webp',
   heroAlt: 'Free FPS testing tools to measure your Minecraft frame rate',
   showInlineTool: false,
@@ -67,7 +67,7 @@ const post: BlogPost = {
     {
       heading: 'Measure Your Gains',
       content:
-        'Press F3 in Minecraft to see your live FPS in the top left corner, then change one setting at a time and watch the number move. To get a baseline for how your system renders in general, run the free [FPS test](/tools/fps-test) on this site before and after your tweaks. If your browser frame rate is also low, the issue is system-wide, not just Minecraft, and the driver and background-app fixes above will help everywhere. If Minecraft still feels choppy at a high FPS number, your monitor may be the limit, so confirm its real refresh rate with the [monitor Hz detector](/tools/hz-detector).',
+        'Press F3 in Minecraft to see your live FPS in the top left corner, then change one setting at a time and watch the number move. To get a baseline for how your system renders in general, run the free [quick FPS check](/) on this site before and after your tweaks. If your browser frame rate is also low, the issue is system-wide, not just Minecraft, and the driver and background-app fixes above will help everywhere. If Minecraft still feels choppy at a high FPS number, your monitor may be the limit, so confirm its real refresh rate with the [monitor Hz detector](/tools/hz-detector).',
       image: {
         src: '/images/blog/fps-test-tool.webp',
         alt: 'Screenshot of the FPS Test tool showing average FPS, 1% low and frame time',

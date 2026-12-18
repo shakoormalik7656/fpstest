@@ -7,7 +7,7 @@ const post: BlogPost = {
   metaDescription:
     '1% low FPS is the average of your slowest 1% of frames. It predicts stutter better than average FPS. Here is what 1% and 0.1% lows mean and how to measure them.',
   publishedAt: '2026-06-17',
-  lastModified: '2026-12-07',
+  lastModified: '2026-12-18',
   heroImage: '/images/blog/1-percent-low-fps.webp',
   heroAlt: 'Frame time graph highlighting 1% low and 0.1% low FPS dips',
   showInlineTool: false,
@@ -79,7 +79,7 @@ const post: BlogPost = {
     {
       heading: 'How to Test Your 1% Low FPS',
       content:
-        'You do not need heavy software to see your lows. The free [FPS test](/tools/fps-test) on this site records every frame in your browser and reports your average FPS, 1% low, 0.1% low, frame time, jitter, and a performance score, all in about ten seconds with no download. Want to see frame pacing with your own eyes? The [UFO test](/tools/ufo-test) makes stutter and uneven motion obvious at a glance, and the [frame rate comparison](/tools/frame-comparison) shows how a smooth rate should look. For in-game measurement, tools like [CapFrameX](https://www.capframex.com), [MSI Afterburner](https://www.msi.com/Landing/afterburner/graphics-cards) with RivaTuner, or the built-in benchmarks in many games will report 1% and 0.1% lows over a longer session. Whichever you use, the goal is the same: get your 1% low as close to your average as possible.',
+        'You do not need heavy software to see your lows. The free [FPS benchmark](/tools/fps-test) on this site records every frame in your browser and reports your average FPS, 1% low, 0.1% low, frame time, jitter, and a performance score, all in about ten seconds with no download. Want to see frame pacing with your own eyes? The [UFO test](/tools/ufo-test) makes stutter and uneven motion obvious at a glance, and the [frame rate comparison](/tools/frame-comparison) shows how a smooth rate should look. For in-game measurement, tools like [CapFrameX](https://www.capframex.com), [MSI Afterburner](https://www.msi.com/Landing/afterburner/graphics-cards) with RivaTuner, or the built-in benchmarks in many games will report 1% and 0.1% lows over a longer session. Whichever you use, the goal is the same: get your 1% low as close to your average as possible.',
     },
   ],
   faqs: [

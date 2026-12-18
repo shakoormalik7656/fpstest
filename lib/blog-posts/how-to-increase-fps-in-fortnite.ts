@@ -7,7 +7,7 @@ const post: BlogPost = {
   metaDescription:
     'Boost your Fortnite FPS with the best video settings, Performance Mode, driver fixes and competitive config. A simple step-by-step guide for smoother gameplay.',
   publishedAt: '2026-06-17',
-  lastModified: '2026-12-17',
+  lastModified: '2026-12-18',
   heroImage: '/images/blog/how-to-increase-fps-in-fortnite.webp',
   heroAlt: 'Best Fortnite settings and Performance Mode to boost your FPS',
   showInlineTool: false,
@@ -68,7 +68,7 @@ const post: BlogPost = {
     {
       heading: 'Check Your Frame Rate',
       content:
-        'Turn on Fortnite built-in counter in Settings, Video, by enabling Show FPS. Play a match and watch both your average and how low it dips during builds and fights. For a system baseline, run the free [FPS test](/tools/fps-test) on this site. If your browser frame rate is also weak, the fix is system-wide and the driver and background-app steps above will help across every game. Once your FPS climbs, see the smoothness jump for yourself on the [UFO test](/tools/ufo-test) and make sure your monitor is actually displaying those extra frames.',
+        'Turn on Fortnite built-in counter in Settings, Video, by enabling Show FPS. Play a match and watch both your average and how low it dips during builds and fights. For a system baseline, run the free [quick FPS check](/) on this site. If your browser frame rate is also weak, the fix is system-wide and the driver and background-app steps above will help across every game. Once your FPS climbs, see the smoothness jump for yourself on the [UFO test](/tools/ufo-test) and make sure your monitor is actually displaying those extra frames.',
       image: {
         src: '/images/blog/fps-test-tool.webp',
         alt: 'Screenshot of the FPS Test tool showing average FPS, 1% low and frame time',

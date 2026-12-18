@@ -7,7 +7,7 @@ const post: BlogPost = {
   metaDescription:
     'A good FPS for Valorant is 144+ to match a 144Hz monitor. 60 is the playable floor, 100 is a solid step up, and 200+ is ideal for ranked. Here is each one.',
   publishedAt: '2026-06-17',
-  lastModified: '2026-12-17',
+  lastModified: '2026-12-18',
   heroImage: '/images/blog/good-fps-for-valorant.webp',
   heroAlt: 'Good FPS targets for Valorant on 144Hz and 240Hz for competitive aim',
   showInlineTool: false,
@@ -40,17 +40,17 @@ const post: BlogPost = {
     {
       heading: 'Is 60 FPS Good for Valorant?',
       content:
-        '60 FPS is playable and totally fine for casual matches, but it holds you back in ranked. Valorant is light enough that most PCs beat 60 easily, so treat it as the floor, not the goal. At 60 FPS your input lag is higher and fast duels feel less connected than they do at 144. If you are stuck at 60 on a higher-Hz monitor, your frame rate or refresh rate is being capped somewhere. Run the [FPS test](/tools/fps-test) to see your real number, then work through the settings below.',
+        '60 FPS is playable and totally fine for casual matches, but it holds you back in ranked. Valorant is light enough that most PCs beat 60 easily, so treat it as the floor, not the goal. At 60 FPS your input lag is higher and fast duels feel less connected than they do at 144. If you are stuck at 60 on a higher-Hz monitor, your frame rate or refresh rate is being capped somewhere. Run the [quick FPS check](/) to see your real number, then work through the settings below.',
     },
     {
       heading: 'Is 100 FPS Good for Valorant?',
       content:
-        'Yes, 100 FPS is good for Valorant and a clear step up from 60. It feels noticeably more responsive with lower input lag, and it pairs well with a 100Hz or higher monitor. If you own a 144Hz screen, treat 100 as a stepping stone and push for a stable 144. Most PCs run Valorant well above 100, so if you are stuck there, something is capping your frame rate. Run the [FPS test](/tools/fps-test) to see your real number, then work through the settings below.',
+        'Yes, 100 FPS is good for Valorant and a clear step up from 60. It feels noticeably more responsive with lower input lag, and it pairs well with a 100Hz or higher monitor. If you own a 144Hz screen, treat 100 as a stepping stone and push for a stable 144. Most PCs run Valorant well above 100, so if you are stuck there, something is capping your frame rate. [Check your real FPS](/) with the quick test, then work through the settings below.',
     },
     {
       heading: 'Is 144 FPS Good for Valorant?',
       content:
-        'Yes. 144 FPS is the competitive sweet spot for Valorant and pairs perfectly with the 144Hz monitors most players own. At 144 your crosshair tracks smoothly, flicks land more consistently, and input lag drops noticeably compared to 60. If you own a 144Hz screen, aim to hold at least 144 FPS at all times, and ideally push above it so your lows never dip under your refresh rate. Not sure your monitor is actually running at 144Hz? The [UFO test](/tools/ufo-test) shows your real refresh rate in a couple of seconds.',
+        'Yes. 144 FPS is the competitive sweet spot for Valorant and pairs perfectly with the 144Hz monitors most players own. At 144 your crosshair tracks smoothly, flicks land more consistently, and input lag drops noticeably compared to 60. If you own a 144Hz screen, aim to hold at least 144 FPS at all times, and ideally push above it so your lows never dip under your refresh rate. Not sure your monitor is actually running at 144Hz? The [refresh rate test](/tools/hz-detector) shows your real refresh rate in a couple of seconds.',
     },
     {
       heading: 'Is 200 FPS Good for Valorant?',
@@ -106,7 +106,7 @@ const post: BlogPost = {
     {
       heading: 'Measure Your FPS',
       content:
-        'Enable Valorant built-in stats by going to Settings, Video, Stats, and turning on Client FPS. Then play and watch how your frame rate holds up in fights and smokes. For a quick system baseline you can run the free [FPS test](/tools/fps-test) on this site, which also reports your 1% low and frame time so you can see how consistent your rendering is overall.',
+        'Enable Valorant built-in stats by going to Settings, Video, Stats, and turning on Client FPS. Then play and watch how your frame rate holds up in fights and smokes. You can also run the free [FPS benchmark](/tools/fps-test) on this site, which reports your 1% low and frame time so you can see how consistent your rendering is overall.',
       image: {
         src: '/images/blog/fps-test-tool.webp',
         alt: 'Screenshot of the FPS Test tool showing average FPS, 1% low and frame time',

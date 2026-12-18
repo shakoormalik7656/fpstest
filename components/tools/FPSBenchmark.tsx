@@ -463,13 +463,13 @@ export default function FPSBenchmark() {
           </div>
 
           <p style={{ color: 'var(--text-muted)', fontSize: '0.8125rem', lineHeight: 1.65, textAlign: 'center', maxWidth: '560px', margin: '0 auto 1.5rem' }}>
-            Your browser rendered an average of {stats.average} FPS over this {stats.duration} second
+            Your browser rendered an average of {stats.average} FPS over this {stats.duration}-second
             benchmark. Dropped frames counts refresh intervals that ran long enough to miss a frame;
             p95 and p99 are the frame times your slowest 5% and 1% of frames hit. This measures
             browser rendering, not in-game FPS, and cannot exceed your display&apos;s refresh rate.
           </p>
 
-          {history.length > 1 && <div style={{ marginBottom: '1.5rem' }}><RunHistory history={history} /></div>}
+          {history.length > 0 && <div style={{ marginBottom: '1.5rem' }}><RunHistory history={history} /></div>}
 
           <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             <button onClick={startTest} style={BTN_STYLE} onMouseEnter={e => (e.currentTarget.style.opacity = '0.85')} onMouseLeave={e => (e.currentTarget.style.opacity = '1')}>
@@ -519,7 +519,9 @@ function RunHistory({ history }: { history: RunRecord[] }) {
         </table>
       </div>
       <p style={{ color: 'var(--text-muted)', fontSize: '0.6875rem', marginTop: '0.5rem', textAlign: 'center' }}>
-        Kept in memory for this session only. Nothing is saved or uploaded.
+        {history.length === 1
+          ? 'Kept in memory for this session only. Run the benchmark again to compare runs side by side.'
+          : 'Kept in memory for this session only. Nothing is saved or uploaded.'}
       </p>
     </div>
   )

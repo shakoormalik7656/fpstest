@@ -432,7 +432,7 @@ export default function FPSMeter() {
 
           <p style={{ color: 'var(--text-muted)', fontSize: '0.8125rem', lineHeight: 1.65, textAlign: 'center', maxWidth: '520px', margin: '0 auto 1.5rem' }}>
             Your browser rendered an average of {stats.average} frames per second during this
-            10 second test. This measures browser rendering, not FPS inside a specific game,
+            10-second test. This measures browser rendering, not FPS inside a specific game,
             and it cannot exceed your display&apos;s refresh rate. Browser load, background
             apps, and power saving can all affect the result.
           </p>

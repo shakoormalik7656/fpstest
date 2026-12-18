@@ -17,29 +17,29 @@ export const SITE_CONFIG = {
 // untouched keep their earlier date. Blog posts use their own post.lastModified.
 const UPDATED = '2026-12-02'
 const LEGACY = '2026-05-26'
-// Routes reworked in the 2026-12-07 growth pass (UFO page, frame comparison,
-// FPS reaction test).
-const GROWTH = '2026-12-07'
 // Routes whose copy changed in the 2026-12-17 AdSense-fix pass (honesty and
 // consistency edits on the homepage, UFO/reaction/input-lag tools, privacy).
 const ADSENSE_FIX = '2026-12-17'
 // Routes reworked in the growth-phase-2 UFO upgrade + CTR pass (same date as
 // ADSENSE_FIX; a separate name keeps the reason clear).
 const GROWTH_UFO = '2026-12-17'
+// Routes reworked in the growth-phase-3 pass: refresh-rate rebuild (hz-detector),
+// homepage/fps-test benchmark differentiation, frame-comparison presets.
+const GROWTH_HZ_FPS = '2026-12-18'
 
 export const ROUTE_LAST_MODIFIED: Record<string, string> = {
-  '/': ADSENSE_FIX,
+  '/': GROWTH_HZ_FPS,
   '/tools': GROWTH_UFO,
   '/blog': UPDATED,
   '/about': UPDATED,
   '/contact': UPDATED,
   '/privacy-policy': ADSENSE_FIX,
   '/terms-of-service': LEGACY,
-  '/tools/fps-test': UPDATED,
+  '/tools/fps-test': GROWTH_HZ_FPS,
   '/tools/ufo-test': GROWTH_UFO,
-  '/tools/frame-comparison': GROWTH,
+  '/tools/frame-comparison': GROWTH_HZ_FPS,
   '/tools/fps-reaction-test': ADSENSE_FIX,
-  '/tools/hz-detector': UPDATED,
+  '/tools/hz-detector': GROWTH_HZ_FPS,
   '/tools/input-lag-test': ADSENSE_FIX,
 }
 

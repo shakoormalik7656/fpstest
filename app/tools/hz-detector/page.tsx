@@ -8,24 +8,24 @@ import ToolStage from '@/components/ui/ToolStage'
 import { buildWebApplicationSchema, buildHowToSchema } from '@/lib/schema'
 
 const HOW_TO_STEPS = [
-  'Click Detect My Hz',
-  'Wait 3 seconds while the tool counts your screen refresh cycles',
-  'See your detected refresh rate',
-  "Compare it to your monitor's advertised spec",
+  'Click Start Refresh Rate Test',
+  'Wait 5 seconds while the tool samples your screen refresh timing',
+  'Read your median Hz (to two decimals), jitter, and standard-rate verdict',
+  'Retest after changing a setting and compare the runs in your session history',
 ]
 
 const HOWTO_SCHEMA = buildHowToSchema(
-  'How to Use the Monitor Hz Detector',
+  'How to Use the Refresh Rate Test',
   HOW_TO_STEPS.map(s => ({ name: s, text: s })),
 )
 
-const META_TITLE = 'Refresh Rate Test: Check Your Monitor Hz Online'
+const META_TITLE = 'Refresh Rate Test – Check Your Monitor Hz Online'
 const META_DESC =
-  'Free refresh rate test and monitor Hz test. Detect your real screen refresh rate (60, 120, 144, 240, 360Hz) in seconds. Works in any browser, no download needed.'
+  'Free refresh rate test. Measure your exact monitor Hz to two decimals, see timing jitter, and run a frame-skipping check. Works on phone, monitor and TV, no download.'
 const CANONICAL = 'https://fpstest.pro/tools/hz-detector'
 
 export const metadata: Metadata = {
-  title: META_TITLE,
+  title: { absolute: META_TITLE },
   description: META_DESC,
   alternates: { canonical: CANONICAL },
   openGraph: {
@@ -68,7 +68,17 @@ const FAQ_ITEMS = [
   {
     question: 'How accurate is this online Hz test?',
     answer:
-      'It is usually accurate to within a few Hz on a healthy, unthrottled system, and it shows you both the raw measurement and the matched standard rate so you can judge for yourself. It measures how fast your browser renders frames, which normally equals your refresh rate but can read lower if your laptop is on battery saver, the browser is throttling, or variable refresh rate is active. For the best reading, keep the tab active, close heavy apps, and plug in your laptop.',
+      'It is usually accurate to within a fraction of a Hz on a healthy, unthrottled system. It samples your frame timing for 5 seconds and reports the median refresh rate to two decimals plus timing jitter, so you can judge consistency for yourself. It measures how fast your browser renders frames, which normally equals your refresh rate but can read lower if your laptop is on battery saver, the browser is throttling, or variable refresh rate is active. For the best reading, keep the tab active, close heavy apps, and plug in your laptop.',
+  },
+  {
+    question: 'What is jitter in the refresh rate test?',
+    answer:
+      'Jitter is the standard deviation of the time between frames, in milliseconds. A steady display delivers frames at an even pace, so jitter stays low. High jitter means uneven frame pacing, which you feel as micro-stutter. If your median Hz looks right but jitter is high, suspect background apps, a heavy browser extension, or variable refresh rate.',
+  },
+  {
+    question: 'How do I check for frame skipping?',
+    answer:
+      'Open the frame-skipping check below the test. It shows a block that advances one cell per rendered frame. Record it with your phone in slow motion (240fps or higher) and step through the video: if the block ever jumps two or more cells between displayed frames, your screen or browser is skipping frames. A browser cannot see the panel directly, so a slow-motion photo of the screen is the only reliable confirmation.',
   },
   {
     question: 'Why does the refresh rate test show 60Hz on my 144Hz monitor?',
@@ -145,7 +155,7 @@ export default function HzDetectorPage() {
               Refresh Rate Test (Monitor Hz Test)
             </h1>
             <p style={{ ...BODY, fontSize: '1rem', margin: 0 }}>
-              Detect your monitor Hz in 3 seconds. Works on any monitor, laptop or phone. No software, no download.
+              Measure your exact monitor Hz to two decimals, check timing jitter, and run a frame-skipping check. Works on any monitor, laptop, phone or TV. No software, no download.
             </p>
           </div>
           <ToolStage>
@@ -173,7 +183,7 @@ export default function HzDetectorPage() {
         {/* How to use */}
         <section style={{ ...SEC, backgroundColor: 'var(--bg-secondary)' }}>
           <div style={WRAP}>
-            <h2 style={H2}>How to Use the Monitor Hz Detector</h2>
+            <h2 style={H2}>How to Use the Refresh Rate Test</h2>
             <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.875rem', maxWidth: '640px' }}>
               {HOW_TO_STEPS.map((step, i) => (
                 <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.875rem' }}>
@@ -208,7 +218,28 @@ export default function HzDetectorPage() {
 
             <h3 style={H3}>Why Is My Detected Hz Lower Than Expected?</h3>
             <p style={{ ...BODY, maxWidth: '720px' }}>
-              If your monitor is rated at 144Hz but the detector shows 60Hz, check these things: your GPU cable (HDMI 1.4 caps at 60Hz for high res, use DisplayPort), your Windows display settings (right click desktop, Display Settings, Advanced Display, set refresh rate manually), and whether your GPU drivers are updated.
+              If your monitor is rated at 144Hz but the test reads 60Hz, the number almost always means something upstream is capping the rate. Work through the fixes in the next section.
+            </p>
+          </div>
+        </section>
+
+        {/* Why does it show 60Hz — device-specific fixes */}
+        <section style={SEC}>
+          <div style={WRAP}>
+            <h2 style={H2}>Why Does the Refresh Rate Test Show 60Hz?</h2>
+            <p style={{ ...BODY, marginBottom: '1.5rem', maxWidth: '720px' }}>
+              A 60Hz reading on a higher-rate screen is nearly always a setting or connection limit, not a fault in the test. Go through these in order and retest after each change. Use the session history to confirm the number moved.
+            </p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', maxWidth: '720px' }}>
+              <p style={BODY}><strong style={{ color: 'var(--text-primary)' }}>Windows advanced display:</strong> Right click the desktop, open Display Settings, scroll to Advanced Display, and set the Refresh Rate to its highest option. Windows often leaves a new monitor at 60Hz.</p>
+              <p style={BODY}><strong style={{ color: 'var(--text-primary)' }}>macOS:</strong> Open System Settings, go to Displays, hold Option and click Refresh Rate, then pick the highest rate your display supports.</p>
+              <p style={BODY}><strong style={{ color: 'var(--text-primary)' }}>Android smooth display:</strong> In Settings, Display, turn on the highest Refresh Rate, Smoothness, or Smooth Display option. Battery saver and low-battery modes quietly drop it back to 60Hz.</p>
+              <p style={BODY}><strong style={{ color: 'var(--text-primary)' }}>iPhone ProMotion and Safari:</strong> ProMotion models run up to 120Hz, but iOS can frame-cap web content, so Safari may read near 60 even on a 120Hz iPhone. Make sure Limit Frame Rate is off under Accessibility, Motion.</p>
+              <p style={BODY}><strong style={{ color: 'var(--text-primary)' }}>HDMI port and cable:</strong> An older HDMI port or cheap cable can cap high resolutions at 60Hz. For 144Hz and above use DisplayPort 1.4 or HDMI 2.1, and plug into the graphics card, not the motherboard output.</p>
+              <p style={BODY}><strong style={{ color: 'var(--text-primary)' }}>Browser window on the wrong monitor:</strong> In a mixed setup, the browser reports the refresh rate of whichever screen holds the window. Drag this tab fully onto your high-refresh monitor before testing.</p>
+            </div>
+            <p style={{ ...BODY, marginTop: '1.5rem', maxWidth: '720px' }}>
+              Want to see the difference a higher rate makes, and check your panel for trailing? Open the <Link href="/tools/ufo-test#ghosting" style={{ color: 'var(--accent)' }}>UFO test ghosting check</Link>.
             </p>
           </div>
         </section>

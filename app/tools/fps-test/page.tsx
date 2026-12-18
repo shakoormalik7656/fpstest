@@ -1,18 +1,19 @@
 import type { Metadata } from 'next'
 import type { CSSProperties } from 'react'
-import FPSMeter from '@/components/tools/FPSMeter'
+import Link from 'next/link'
+import FPSBenchmark from '@/components/tools/FPSBenchmark'
 import RelatedTools from '@/components/ui/RelatedTools'
 import QuickAnswer from '@/components/ui/QuickAnswer'
 import ToolStage from '@/components/ui/ToolStage'
 import { buildWebApplicationSchema } from '@/lib/schema'
 
-const META_TITLE = 'FPS Tester: Online FPS Benchmark with 1% Low'
+const META_TITLE = 'FPS Benchmark Test – 1% Low, Frame Time & Dropped Frames'
 const META_DESC =
-  'Free online FPS tester and benchmark. Measure average FPS, 1% low, worst frame, frame time, jitter, stability and a performance score in your browser. No download.'
+  'Free FPS benchmark. Run a 10 or 30 second test and measure average FPS, 1% low, dropped frames, p95 and p99 frame times, jitter and a stability score. No download.'
 const CANONICAL = 'https://fpstest.pro/tools/fps-test'
 
 export const metadata: Metadata = {
-  title: META_TITLE,
+  title: { absolute: META_TITLE },
   description: META_DESC,
   alternates: { canonical: CANONICAL },
   openGraph: {
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
 }
 
 const WEB_APP_SCHEMA = buildWebApplicationSchema({
-  name: 'FPS Tester',
+  name: 'FPS Benchmark Test',
   url: CANONICAL,
   description: META_DESC,
 })
@@ -45,12 +46,17 @@ const FAQ_ITEMS = [
   {
     question: 'What is 1% low FPS in this benchmark?',
     answer:
-      'The 1% low is the average frame rate of your slowest 1% of frames. It measures the dips and micro-stutters you actually feel. We also report your single worst frame; a 10 second test does not collect enough frames for a statistically valid 0.1% low, so we label that number honestly as the worst frame instead. If your 1% low is far below your average FPS, you have a frame pacing problem.',
+      'The 1% low is the average frame rate of your slowest 1% of frames. It measures the dips and micro-stutters you actually feel. We also report your single worst frame; even a 30 second browser run does not collect enough frames for a statistically valid 0.1% low, so we label that number honestly as the worst frame instead. If your 1% low is far below your average FPS, you have a frame pacing problem.',
   },
   {
     question: 'How does this FPS benchmark work?',
     answer:
-      'Click Start FPS Test on this page. The test counts every frame your browser renders over 10 seconds using requestAnimationFrame and shows live frame rate data including average, min, max, frame time, and stability. Keep the tab visible for the whole run; the test cancels itself if the tab is hidden because browsers pause rendering in background tabs.',
+      'Pick a 10 or 30 second run and click Start Benchmark. The test counts every frame your browser renders using requestAnimationFrame and shows live data including average, 1% low, frame time, dropped frames, and stability. The longer 30 second run collects more frames for steadier p95 and p99 numbers. Keep the tab visible for the whole run; the test cancels itself if the tab is hidden because browsers pause rendering in background tabs.',
+  },
+  {
+    question: 'What are dropped frames and p95 / p99 frame times?',
+    answer:
+      'Dropped frames counts refresh intervals that ran long enough to miss one or more frames; on a healthy run this stays at 0. p95 and p99 frame times are the millisecond frame times your slowest 5% and 1% of frames reach. They are the benchmark view of stutter: the closer p95 and p99 stay to your average frame time, the smoother the run. You can copy your full result to share or compare it.',
   },
   {
     question: 'Why is my FPS test score low?',
@@ -85,19 +91,21 @@ const BREADCRUMB_SCHEMA = {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://fpstest.pro' },
     { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://fpstest.pro/tools' },
-    { '@type': 'ListItem', position: 3, name: 'FPS Test Online', item: 'https://fpstest.pro/tools/fps-test' },
+    { '@type': 'ListItem', position: 3, name: 'FPS Benchmark Test', item: 'https://fpstest.pro/tools/fps-test' },
   ],
 }
 
 const STAT_TABLE = [
-  { stat: 'Average FPS',  measures: 'Mean frame rate across the full test',                          good: '60+' },
-  { stat: '1% Low FPS',   measures: 'Average of your slowest 1% of frames',                          good: 'Close to average' },
-  { stat: 'Worst Frame',  measures: 'Instantaneous FPS of your single slowest frame',                good: 'Above 30' },
-  { stat: 'Min / Max',    measures: 'Lowest and highest frame rate recorded',                        good: 'Min above 30' },
-  { stat: 'Frame Time',   measures: 'Measured average milliseconds per frame',                       good: 'Under 16.7ms' },
-  { stat: 'Jitter',       measures: 'Frame-to-frame timing variation',                               good: 'Under 2ms' },
-  { stat: 'Stability',    measures: 'How consistent FPS stays',                                      good: 'Above 90%' },
-  { stat: 'Score',        measures: 'Combined frame rate and consistency rating',                    good: '80+/100' },
+  { stat: 'Average FPS',    measures: 'Mean frame rate across the full run',                          good: '60+' },
+  { stat: '1% Low FPS',     measures: 'Average of your slowest 1% of frames',                         good: 'Close to average' },
+  { stat: 'Worst Frame',    measures: 'Instantaneous FPS of your single slowest frame',               good: 'Above 30' },
+  { stat: 'Dropped Frames', measures: 'Refresh intervals long enough to miss a frame',                good: '0' },
+  { stat: 'Frame Time',     measures: 'Measured average milliseconds per frame',                      good: 'Under 16.7ms' },
+  { stat: 'p95 Frame Time', measures: 'Frame time your slowest 5% of frames reach',                   good: 'Near average' },
+  { stat: 'p99 Frame Time', measures: 'Frame time your slowest 1% of frames reach',                   good: 'Near average' },
+  { stat: 'Jitter',         measures: 'Frame-to-frame timing variation',                              good: 'Under 2ms' },
+  { stat: 'Stability',      measures: 'How consistent FPS stays',                                     good: 'Above 90%' },
+  { stat: 'Score',          measures: 'Combined frame rate and consistency rating',                   good: '80+/100' },
 ]
 
 const RESULT_TABLE = [
@@ -138,20 +146,20 @@ export default function FPSTestPage() {
         <section style={{ borderBottom: '1px solid var(--border-color)', padding: '1.5rem 0 2rem' }}>
           <div style={{ ...WRAP, marginBottom: '1.25rem' }}>
             <h1 style={{ color: 'var(--text-primary)', fontSize: 'clamp(1.5rem, 4vw, 2.25rem)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.2, margin: '0 0 0.5rem' }}>
-              FPS Tester &amp; Benchmark
+              FPS Benchmark Test
             </h1>
             <p style={{ ...BODY, fontSize: '1rem', margin: 0 }}>
-              Benchmark your browser frame rate: average FPS, 1% low, worst frame, frame time, jitter and a stability score. No download.
+              A deep 10 or 30 second benchmark: average FPS, 1% low, dropped frames, p95 and p99 frame times, jitter and a stability score. Want a quick look instead? Run the <Link href="/" style={{ color: 'var(--accent)' }}>quick FPS check</Link> on the homepage.
             </p>
           </div>
           <ToolStage fullscreen>
             <div style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '0.75rem', overflow: 'hidden' }}>
-              <FPSMeter />
+              <FPSBenchmark />
             </div>
           </ToolStage>
           <div style={{ ...WRAP, marginTop: '1.5rem' }}>
             <QuickAnswer>
-              What is an FPS test? An FPS test measures how many frames per second your browser renders, using requestAnimationFrame. This tool reports your average FPS, 1% low, frame time, and a stability score in about ten seconds. Your result is capped at your monitor&apos;s refresh rate, so 60Hz reads near 60.
+              An FPS benchmark measures how many frames per second your browser renders over a sustained run, using requestAnimationFrame. This test runs for 10 or 30 seconds and reports your average FPS, 1% low, dropped frames, p95 and p99 frame times, and a stability score. Your result is capped at your monitor&apos;s refresh rate, so 60Hz reads near 60.
             </QuickAnswer>
           </div>
         </section>
@@ -159,9 +167,9 @@ export default function FPSTestPage() {
         {/* How it works */}
         <section style={SEC}>
           <div style={WRAP}>
-            <h2 style={H2}>How the FPS Test Works</h2>
+            <h2 style={H2}>How the FPS Benchmark Works</h2>
             <p style={BODY}>
-              This tool uses your browser&apos;s requestAnimationFrame API to count how many frames your system renders per second. Unlike software FPS counters that hook into game processes, this test measures your browser&apos;s actual rendering performance. It runs for 10 seconds and tracks every frame to give you current FPS, average FPS, minimum FPS, maximum FPS, frame time in milliseconds, and a stability percentage. Because browsers synchronize rendering to your screen, your result is capped at your display&apos;s refresh rate: a healthy 60Hz system tops out at 60 FPS, a 144Hz system at 144 FPS. The test is designed to reveal stutter, drops, and instability, not to push your GPU to its limit.
+              This tool uses your browser&apos;s requestAnimationFrame API to count how many frames your system renders per second. Unlike software FPS counters that hook into game processes, this benchmark measures your browser&apos;s actual rendering performance. Choose a 10 or 30 second run and it tracks every frame to give you average FPS, 1% low, worst frame, dropped frames, average, p95 and p99 frame times, jitter, and a stability percentage. The 30 second run gathers more frames, which steadies the percentile numbers. Because browsers synchronize rendering to your screen, your result is capped at your display&apos;s refresh rate: a healthy 60Hz system tops out at 60 FPS, a 144Hz system at 144 FPS. The benchmark is designed to reveal stutter, drops, and instability, not to push your GPU to its limit.
             </p>
           </div>
         </section>

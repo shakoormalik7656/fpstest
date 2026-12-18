@@ -5,6 +5,28 @@ import { useState, useRef, useEffect } from 'react'
 const FPS_OPTIONS = [30, 60, 120, 144, 240]
 const STD_RATES   = [50, 60, 75, 90, 100, 120, 144, 165, 200, 240, 280, 360, 480]
 
+// Preset matchups for the most searched "vs" queries. Buttons set both panels.
+const PRESETS: { label: string; a: number; b: number }[] = [
+  { label: '30 vs 60',   a: 30,  b: 60  },
+  { label: '60 vs 120',  a: 60,  b: 120 },
+  { label: '60 vs 144',  a: 60,  b: 144 },
+  { label: '120 vs 240', a: 120, b: 240 },
+]
+
+// Short, honest "which should you pick" guidance per preset pair. Keyed by the
+// sorted "lo-hi" pair so it matches regardless of panel order.
+const GUIDANCE: Record<string, string> = {
+  '30-60':   'The most obvious upgrade there is. 60 FPS halves the time each frame stays on screen versus 30, so motion stops looking choppy. Pick 60 for anything interactive; 30 is for slower console or cinematic games. Any 60Hz or faster screen can show the difference.',
+  '60-120':  'A clear step up in smoothness that most people notice right away, especially in fast motion. Worth it for action and shooter games. You need a 120Hz (or higher) display to actually see it; on a 60Hz screen both panels look identical.',
+  '60-144':  'The upgrade most gamers make with their first gaming monitor. 144 FPS feels noticeably sharper and more connected than 60. You must have a 144Hz display to benefit; on a 60Hz screen the 144 panel cannot show its extra frames.',
+  '120-240': 'A subtle, diminishing-returns jump that mainly helps competitive FPS players chasing the lowest motion blur. Casual players rarely see it. It needs a true 240Hz display, which is a demanding and pricier setup.',
+}
+
+function pairKey(a: number, b: number): string {
+  const [lo, hi] = a < b ? [a, b] : [b, a]
+  return `${lo}-${hi}`
+}
+
 // Ball speed in pixels per second — constant regardless of the panel's frame
 // rate, so the only visible difference between panels is update smoothness.
 const BALL_VX = 150
@@ -126,11 +148,43 @@ export default function FrameComparison() {
   const [leftFps,  setLeftFps]    = useState(60)
   const [rightFps, setRightFps]   = useState(144)
   const [detectedHz, setDetectedHz] = useState<number | null>(null)
+  const [copied, setCopied]       = useState(false)
 
   const rafRef        = useRef<number | null>(null)
   const deltasRef     = useRef<number[]>([])
   const lastFrameRef  = useRef(0)
   const lastCalcRef   = useRef(0)
+
+  // Shareable state: read ?a= and ?b= from the URL once on mount. Only values
+  // that are real options are accepted, so the canonical clean URL still owns
+  // indexing and no junk state can be injected.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const a = Number(params.get('a'))
+    const b = Number(params.get('b'))
+    const hasA = FPS_OPTIONS.includes(a)
+    const hasB = FPS_OPTIONS.includes(b)
+    if (!hasA && !hasB) return
+    // Apply after mount (not synchronously in the effect body) to avoid a
+    // cascading render; the panels pick up the shared state a frame later.
+    const id = requestAnimationFrame(() => {
+      if (hasA) setLeftFps(a)
+      if (hasB) setRightFps(b)
+    })
+    return () => cancelAnimationFrame(id)
+  }, [])
+
+  const applyPreset = (a: number, b: number) => { setLeftFps(a); setRightFps(b); setCopied(false) }
+
+  const copyLink = () => {
+    const url = `${window.location.origin}/tools/frame-comparison?a=${leftFps}&b=${rightFps}`
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(url).then(
+        () => { setCopied(true); setTimeout(() => setCopied(false), 2000) },
+        () => setCopied(false),
+      )
+    }
+  }
 
   // Detect the display refresh rate from raw rAF intervals so we can tell
   // users when a panel's requested frame rate exceeds what their screen shows.
@@ -173,6 +227,38 @@ export default function FrameComparison() {
         </p>
       </div>
 
+      {/* Preset matchups */}
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', justifyContent: 'center', marginBottom: '1.25rem' }}>
+        {PRESETS.map(p => {
+          const active = pairKey(leftFps, rightFps) === pairKey(p.a, p.b)
+          return (
+            <button
+              key={p.label}
+              onClick={() => applyPreset(p.a, p.b)}
+              style={{
+                backgroundColor: active ? 'var(--accent)' : 'transparent',
+                color: active ? 'var(--bg-primary)' : 'var(--text-secondary)',
+                border: `1px solid ${active ? 'var(--accent)' : 'var(--border-color)'}`,
+                borderRadius: '0.5rem', padding: '0.4rem 0.875rem',
+                fontSize: '0.8125rem', fontWeight: 700, cursor: 'pointer',
+              }}
+            >
+              {p.label}
+            </button>
+          )
+        })}
+        <button
+          onClick={copyLink}
+          style={{
+            backgroundColor: 'transparent', color: 'var(--text-secondary)',
+            border: '1px solid var(--border-color)', borderRadius: '0.5rem',
+            padding: '0.4rem 0.875rem', fontSize: '0.8125rem', fontWeight: 600, cursor: 'pointer',
+          }}
+        >
+          {copied ? 'Link copied ✓' : 'Copy link'}
+        </button>
+      </div>
+
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '1.5rem', marginBottom: '1.5rem' }}>
         <div style={{ minWidth: 0 }}>
           <label style={{ color: 'var(--text-muted)', fontSize: '0.75rem', display: 'block', marginBottom: '0.375rem' }}>Left Panel</label>
@@ -198,6 +284,13 @@ export default function FrameComparison() {
           <span style={{ color: 'var(--accent)', fontWeight: 700 }}>{higher} FPS</span> updates{' '}
           <span style={{ color: 'var(--accent)', fontWeight: 700 }}>{ratio}x</span> more often than{' '}
           <span style={{ fontWeight: 600 }}>{lower} FPS</span>
+        </p>
+      )}
+
+      {GUIDANCE[pairKey(leftFps, rightFps)] && (
+        <p style={{ color: 'var(--text-secondary)', fontSize: '0.8125rem', textAlign: 'center', lineHeight: 1.6, maxWidth: '620px', margin: '0 auto 0.75rem' }}>
+          <strong style={{ color: 'var(--text-primary)' }}>Which should you pick?</strong>{' '}
+          {GUIDANCE[pairKey(leftFps, rightFps)]}
         </p>
       )}
 

@@ -151,7 +151,7 @@ export default function FrameComparisonPage() {
           </ToolStage>
           <div style={{ ...WRAP, marginTop: '1.5rem' }}>
             <QuickAnswer>
-              This frame rate comparison shows two FPS settings side by side at once, so you can see the difference in motion directly. Pick a rate for each panel, like 60 and 144, and watch them move together. If both look identical, your monitor is capped at the lower refresh rate.
+              This frame rate comparison shows two FPS settings side by side at once, so you can see the difference in motion directly. Tap a preset like 60 vs 144 or pick a rate for each panel, then watch them move together and copy a shareable link to the exact matchup. If both look identical, your monitor is capped at the lower refresh rate.
             </QuickAnswer>
           </div>
         </section>

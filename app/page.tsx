@@ -192,31 +192,31 @@ export default function HomePage() {
               FPS Test: Check Your Real Browser Frame Rate Free
             </h1>
             <p style={{ ...BODY_S, fontSize: '1.0625rem', maxWidth: '640px', marginBottom: '2rem' }}>
-              A free browser-based FPS tester. See your live frame rate, frame time, min/max FPS, and stability score. No download, no signup, works on any device.
+              A free browser-based FPS tester. Run the quick check below for your live frame rate, frame time and stability score in seconds, or open the full benchmark for 1% low and dropped frames. No download, no signup, works on any device.
             </p>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1.75rem' }}>
-              <Link
-                href="/tools/fps-test"
+              <ScrollToButton
+                targetId="tool"
                 style={{
                   display: 'inline-flex', alignItems: 'center', gap: '0.375rem',
                   padding: '0.8rem 2rem', backgroundColor: 'var(--accent)', color: 'var(--bg-primary)',
-                  borderRadius: '0.5rem', fontWeight: 700, fontSize: '0.9375rem', textDecoration: 'none',
+                  borderRadius: '0.5rem', fontWeight: 700, fontSize: '0.9375rem', border: 'none', cursor: 'pointer',
                 }}
               >
                 Run FPS Test →
-              </Link>
-              <ScrollToButton
-                targetId="how-it-works"
+              </ScrollToButton>
+              <Link
+                href="/tools/fps-test"
                 style={{
                   display: 'inline-flex', alignItems: 'center',
                   padding: '0.8rem 1.5rem', border: '1px solid var(--border-color)',
                   color: 'var(--text-secondary)', borderRadius: '0.5rem',
-                  fontWeight: 500, fontSize: '0.9375rem', background: 'none', cursor: 'pointer',
+                  fontWeight: 500, fontSize: '0.9375rem', background: 'none', textDecoration: 'none',
                 }}
               >
-                How does it work?
-              </ScrollToButton>
+                Full FPS benchmark →
+              </Link>
             </div>
 
             {/* Trust badges */}
@@ -242,9 +242,9 @@ export default function HomePage() {
         </section>
 
         {/* ── S2: TOOL EMBED ────────────────────────────────── */}
-        <section className="section-pad" style={{ backgroundColor: 'var(--bg-secondary)' }}>
+        <section id="tool" className="section-pad" style={{ backgroundColor: 'var(--bg-secondary)', scrollMarginTop: '1.5rem' }}>
           <div style={{ ...WRAP, marginBottom: '1rem' }}>
-            <h2 style={H2_S}>Free FPS Tester - Live Results</h2>
+            <h2 style={H2_S}>Quick FPS Check - Live Results</h2>
           </div>
           <ToolStage fullscreen>
             <div style={{ ...CARD, overflow: 'hidden' }}>
@@ -253,7 +253,7 @@ export default function HomePage() {
           </ToolStage>
           <div style={{ ...WRAP, marginTop: '1.25rem' }}>
             <p style={{ ...BODY_S, maxWidth: '680px', fontSize: '0.875rem' }}>
-              This fps test uses requestAnimationFrame to measure your actual browser rendering speed. Results update in real time and include average fps, 1% low, worst frame, minimum fps, maximum fps, frame time in milliseconds, jitter, and a stability percentage. The full test runs for 10 seconds and gives you a final performance score. Because browsers sync rendering to your screen, the result is capped at your display&apos;s refresh rate. Want the deep version with every metric explained? Open the full <Link href="/tools/fps-test" style={{ color: 'var(--accent)' }}>FPS tester and benchmark</Link>.
+              This is the fast FPS check: requestAnimationFrame measures your actual browser rendering speed and results update in real time with average fps, 1% low, worst frame, minimum fps, maximum fps, frame time in milliseconds, jitter, and a stability percentage. It runs for 10 seconds and gives you a final performance score. Because browsers sync rendering to your screen, the result is capped at your display&apos;s refresh rate. Need dropped frames, p95 and p99 frame times, or a 30 second run? Open the <Link href="/tools/fps-test" style={{ color: 'var(--accent)' }}>full FPS benchmark</Link>.
             </p>
           </div>
         </section>
@@ -343,7 +343,7 @@ export default function HomePage() {
                 FPS (frames per second) is how many frames your system produces. Refresh rate (measured in Hz) is how many times your monitor redraws the screen each second. They are not the same thing, and your monitor is the final bottleneck. A 60Hz monitor can only display 60 frames per second no matter how many your GPU pushes, so running 240 FPS on a 60Hz screen wastes most of those frames.
               </p>
               <p style={BODY_S}>
-                Want to see this with your own eyes? The <Link href="/tools/ufo-test" style={{ color: 'var(--accent)' }}>UFO FPS test</Link> animates objects at 30, 60, 120, and 144 FPS side by side so you can spot the difference instantly. To find your screen&apos;s real refresh rate, run the <Link href="/tools/hz-detector" style={{ color: 'var(--accent)' }}>monitor Hz detector</Link>. And if you care about the dips that cause stutter, the full <Link href="/tools/fps-test" style={{ color: 'var(--accent)' }}>FPS tester and benchmark</Link> reports your 1% low and worst frame.
+                Want to see this with your own eyes? The <Link href="/tools/ufo-test" style={{ color: 'var(--accent)' }}>UFO FPS test</Link> animates objects at 30, 60, 120, and 144 FPS side by side so you can spot the difference instantly. To find your screen&apos;s real refresh rate, run the <Link href="/tools/hz-detector" style={{ color: 'var(--accent)' }}>monitor Hz detector</Link>. And if you care about the dips that cause stutter, the <Link href="/tools/fps-test" style={{ color: 'var(--accent)' }}>full FPS benchmark</Link> reports your 1% low, dropped frames and p99 frame time.
               </p>
             </div>
           </div>
